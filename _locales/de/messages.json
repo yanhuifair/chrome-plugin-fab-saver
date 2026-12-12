@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "Fab Megascans Import"
+  },
+  "extDesc": {
+    "message": "Fügt alle kostenlosen Quixel-Megascans-Listings (oder alle Gratis-Assets von Fab) gesammelt zur Fab-Bibliothek hinzu."
+  },
+  "panelTitle": {
+    "message": "Megascans Import"
+  },
+  "added": {
+    "message": "Hinzugefügt"
+  },
+  "owned": {
+    "message": "Vorhanden"
+  },
+  "failed": {
+    "message": "Fehler"
+  },
+  "start": {
+    "message": "Starten"
+  },
+  "resume": {
+    "message": "Fortsetzen"
+  },
+  "pause": {
+    "message": "Pause"
+  },
+  "reset": {
+    "message": "Fortschritt löschen"
+  },
+  "resetConfirm": {
+    "message": "Scanfortschritt löschen und neu beginnen?"
+  },
+  "scopeLabel": {
+    "message": "Umfang"
+  },
+  "rateLabel": {
+    "message": "Rate"
+  },
+  "rateUnit": {
+    "message": "/ Min."
+  },
+  "scopeMegascans": {
+    "message": "Quixel Megascans · {0}"
+  },
+  "scopeAllFree": {
+    "message": "Fab gratis · {0}"
+  },
+  "stateIdle": {
+    "message": "Nicht gestartet"
+  },
+  "stateIdleScanned": {
+    "message": "Nicht gestartet · {0} gescannt"
+  },
+  "stateRunning": {
+    "message": "Läuft · {0}/Min."
+  },
+  "statePreparing": {
+    "message": "Läuft · wird vorbereitet"
+  },
+  "statePaused": {
+    "message": "Pausiert · fortsetzbar"
+  },
+  "stateDone": {
+    "message": "Fertig"
+  },
+  "stateError": {
+    "message": "Gestoppt · prüfen"
+  },
+  "etaMin": {
+    "message": "ca. {0} Min. übrig"
+  },
+  "etaHM": {
+    "message": "ca. {0} Std. {1} Min. übrig"
+  },
+  "hintLogin": {
+    "message": "Zuerst fab.com öffnen und anmelden."
+  },
+  "hintNoScript": {
+    "message": "Skript nicht auf der Seite gefunden — fab.com neu laden."
+  },
+  "hintNote": {
+    "message": "Erfordert einen angemeldeten fab.com-Tab im Vordergrund."
+  },
+  "collapse": {
+    "message": "Einklappen"
+  },
+  "expand": {
+    "message": "Ausklappen"
+  },
+  "stReading": {
+    "message": "Anmeldung wird geprüft…"
+  },
+  "stRateLimited": {
+    "message": "Ratenlimit ({0}). Pause {1}s, dann {2}/Min."
+  },
+  "stSellerFallback": {
+    "message": "Verkäufer-ID-Filter leer — neuer Versuch über Verkäufernamen…"
+  },
+  "stMax": {
+    "message": "Limit von {0} für diesen Lauf erreicht — gestoppt."
+  },
+  "stSearchFail": {
+    "message": "Suche fehlgeschlagen: {0}"
+  },
+  "stStopped": {
+    "message": "Gestoppt — erneut starten, um am Cursor weiterzumachen."
+  },
+  "stDone": {
+    "message": "Fertig"
+  },
+  "stError": {
+    "message": "Fehler: {0}"
+  },
+  "stUnauthorized": {
+    "message": "Sitzung ungültig (401). fab.com neu laden, anmelden und zuerst ein Asset manuell hinzufügen."
+  },
+  "stAutoResume": {
+    "message": "Unvollständiger Lauf gefunden — Fortsetzung in 2 s…"
+  },
+  "stReset": {
+    "message": "Fortschritt gelöscht"
+  },
+  "stStopping": {
+    "message": "Wird gestoppt…"
+  },
+  "skippedPaid": {
+    "message": "nicht kostenlos übersprungen: {0}"
+  }
+}

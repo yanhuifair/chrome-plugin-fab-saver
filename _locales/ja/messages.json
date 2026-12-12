@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "Fab Megascans 一括追加"
+  },
+  "extDesc": {
+    "message": "Quixel Megascans（または Fab 全体）の無料アセットをまとめて Fab ライブラリに追加します。"
+  },
+  "panelTitle": {
+    "message": "Megascans 追加"
+  },
+  "added": {
+    "message": "追加済み"
+  },
+  "owned": {
+    "message": "所有済み"
+  },
+  "failed": {
+    "message": "失敗"
+  },
+  "start": {
+    "message": "開始"
+  },
+  "resume": {
+    "message": "再開"
+  },
+  "pause": {
+    "message": "一時停止"
+  },
+  "reset": {
+    "message": "進捗をリセット"
+  },
+  "resetConfirm": {
+    "message": "スキャン進捗を消して最初からやり直しますか？"
+  },
+  "scopeLabel": {
+    "message": "範囲"
+  },
+  "rateLabel": {
+    "message": "速度"
+  },
+  "rateUnit": {
+    "message": "件 / 分"
+  },
+  "scopeMegascans": {
+    "message": "Quixel Megascans · {0}"
+  },
+  "scopeAllFree": {
+    "message": "Fab 全無料 · {0}"
+  },
+  "stateIdle": {
+    "message": "未開始"
+  },
+  "stateIdleScanned": {
+    "message": "未開始 · {0} 件スキャン"
+  },
+  "stateRunning": {
+    "message": "実行中 · {0} 件/分"
+  },
+  "statePreparing": {
+    "message": "実行中 · 準備中"
+  },
+  "statePaused": {
+    "message": "一時停止 · 再開可"
+  },
+  "stateDone": {
+    "message": "すべて完了"
+  },
+  "stateError": {
+    "message": "停止 · 要確認"
+  },
+  "etaMin": {
+    "message": "残り約 {0} 分"
+  },
+  "etaHM": {
+    "message": "残り約 {0} 時間 {1} 分"
+  },
+  "hintLogin": {
+    "message": "先に fab.com を開いてログインしてから開始してください。"
+  },
+  "hintNoScript": {
+    "message": "ページにスクリプトが見つかりません。fab.com を再読み込みしてください。"
+  },
+  "hintNote": {
+    "message": "fab.com にログインし、このタブを前面に保ってください（背景では速度が落ちます）。"
+  },
+  "collapse": {
+    "message": "折りたたむ"
+  },
+  "expand": {
+    "message": "展開する"
+  },
+  "stReading": {
+    "message": "ログイン状態を確認中…"
+  },
+  "stRateLimited": {
+    "message": "レート制限（{0}）。{1} 秒待機し、{2}/分に減速します。"
+  },
+  "stSellerFallback": {
+    "message": "販売者 ID の絞り込みが空でした。販売者名で再試行します…"
+  },
+  "stMax": {
+    "message": "今回の上限 {0} 件に達したため停止しました。"
+  },
+  "stSearchFail": {
+    "message": "検索に失敗：{0}"
+  },
+  "stStopped": {
+    "message": "停止しました（再開で続きから実行します）。"
+  },
+  "stDone": {
+    "message": "すべて完了"
+  },
+  "stError": {
+    "message": "エラー：{0}"
+  },
+  "stUnauthorized": {
+    "message": "セッション無効（401）。fab.com を再読み込みしてログインし、先に 1 件を手動でライブラリに追加してください。"
+  },
+  "stAutoResume": {
+    "message": "未完了の進捗を検出しました。2 秒後に再開します…"
+  },
+  "stReset": {
+    "message": "進捗をクリアしました"
+  },
+  "stStopping": {
+    "message": "停止中…"
+  },
+  "skippedPaid": {
+    "message": "有料 {0} 件をスキップ"
+  }
+}

@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node (only used for local syntax checks)
+node_modules/
+package-lock.json
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+
+# Packaging / logs
+*.zip
+*.crx
+*.pem
+*.log
+
+# Local environment
+.env
+.env.*

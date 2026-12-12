@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "Fab Megascans 일괄 추가"
+  },
+  "extDesc": {
+    "message": "Quixel Megascans(또는 Fab 전체) 무료 애셋을 한 번에 Fab 라이브러리에 추가합니다."
+  },
+  "panelTitle": {
+    "message": "Megascans 추가"
+  },
+  "added": {
+    "message": "추가됨"
+  },
+  "owned": {
+    "message": "보유 중"
+  },
+  "failed": {
+    "message": "실패"
+  },
+  "start": {
+    "message": "시작"
+  },
+  "resume": {
+    "message": "계속"
+  },
+  "pause": {
+    "message": "일시정지"
+  },
+  "reset": {
+    "message": "진행 초기화"
+  },
+  "resetConfirm": {
+    "message": "스캔 진행을 지우고 처음부터 시작할까요?"
+  },
+  "scopeLabel": {
+    "message": "범위"
+  },
+  "rateLabel": {
+    "message": "속도"
+  },
+  "rateUnit": {
+    "message": "개 / 분"
+  },
+  "scopeMegascans": {
+    "message": "Quixel Megascans · {0}"
+  },
+  "scopeAllFree": {
+    "message": "Fab 전체 무료 · {0}"
+  },
+  "stateIdle": {
+    "message": "시작 안 함"
+  },
+  "stateIdleScanned": {
+    "message": "시작 안 함 · {0}개 스캔"
+  },
+  "stateRunning": {
+    "message": "실행 중 · {0}개/분"
+  },
+  "statePreparing": {
+    "message": "실행 중 · 준비 중"
+  },
+  "statePaused": {
+    "message": "일시정지 · 이어서 가능"
+  },
+  "stateDone": {
+    "message": "모두 완료"
+  },
+  "stateError": {
+    "message": "중지됨 · 확인 필요"
+  },
+  "etaMin": {
+    "message": "약 {0}분 남음"
+  },
+  "etaHM": {
+    "message": "약 {0}시간 {1}분 남음"
+  },
+  "hintLogin": {
+    "message": "먼저 fab.com을 열고 로그인한 뒤 시작하세요."
+  },
+  "hintNoScript": {
+    "message": "페이지에서 스크립트를 찾지 못했습니다. fab.com을 새로고침하세요."
+  },
+  "hintNote": {
+    "message": "fab.com 로그인 상태에서 이 탭을 전면에 두세요(백그라운드에서는 느려집니다)."
+  },
+  "collapse": {
+    "message": "접기"
+  },
+  "expand": {
+    "message": "펼치기"
+  },
+  "stReading": {
+    "message": "로그인 상태 확인 중…"
+  },
+  "stRateLimited": {
+    "message": "속도 제한({0}). {1}초 대기 후 {2}/분으로 낮춥니다."
+  },
+  "stSellerFallback": {
+    "message": "판매자 ID 필터 결과가 없습니다. 판매자 이름으로 재시도…"
+  },
+  "stMax": {
+    "message": "이번 실행 한도 {0}개에 도달해 중지했습니다."
+  },
+  "stSearchFail": {
+    "message": "검색 실패: {0}"
+  },
+  "stStopped": {
+    "message": "중지됨 — 다시 시작하면 이어서 진행합니다."
+  },
+  "stDone": {
+    "message": "모두 완료"
+  },
+  "stError": {
+    "message": "오류: {0}"
+  },
+  "stUnauthorized": {
+    "message": "세션이 유효하지 않습니다(401). fab.com을 새로고침하고 로그인한 뒤, 먼저 한 개를 수동으로 라이브러리에 추가하세요."
+  },
+  "stAutoResume": {
+    "message": "미완료 진행을 감지했습니다. 2초 후 자동 재개…"
+  },
+  "stReset": {
+    "message": "진행 기록을 지웠습니다"
+  },
+  "stStopping": {
+    "message": "중지 중…"
+  },
+  "skippedPaid": {
+    "message": "무료 아님 {0}개 건너뜀"
+  }
+}

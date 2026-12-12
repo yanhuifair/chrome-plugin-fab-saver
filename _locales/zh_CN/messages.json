@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "Fab Megascans 批量入库"
+  },
+  "extDesc": {
+    "message": "把 Quixel Megascans（或全站）免费资源批量加入你的 Fab 库：边扫边入库、限速自适应、断点续传。"
+  },
+  "panelTitle": {
+    "message": "Megascans 入库"
+  },
+  "added": {
+    "message": "已入库"
+  },
+  "owned": {
+    "message": "已拥有"
+  },
+  "failed": {
+    "message": "失败"
+  },
+  "start": {
+    "message": "开始入库"
+  },
+  "resume": {
+    "message": "继续入库"
+  },
+  "pause": {
+    "message": "暂停"
+  },
+  "reset": {
+    "message": "重置进度"
+  },
+  "resetConfirm": {
+    "message": "清空扫描进度并从头开始？"
+  },
+  "scopeLabel": {
+    "message": "范围"
+  },
+  "rateLabel": {
+    "message": "速率"
+  },
+  "rateUnit": {
+    "message": "条 / 分钟"
+  },
+  "scopeMegascans": {
+    "message": "Quixel Megascans · {0}"
+  },
+  "scopeAllFree": {
+    "message": "全站免费 · {0}"
+  },
+  "stateIdle": {
+    "message": "未开始"
+  },
+  "stateIdleScanned": {
+    "message": "未开始 · 已扫描 {0}"
+  },
+  "stateRunning": {
+    "message": "运行中 · {0} 条/分"
+  },
+  "statePreparing": {
+    "message": "运行中 · 准备中"
+  },
+  "statePaused": {
+    "message": "已暂停 · 可继续"
+  },
+  "stateDone": {
+    "message": "全部完成"
+  },
+  "stateError": {
+    "message": "已停止 · 需处理"
+  },
+  "etaMin": {
+    "message": "余 {0} 分钟"
+  },
+  "etaHM": {
+    "message": "余 {0} 小时 {1} 分"
+  },
+  "hintLogin": {
+    "message": "请先打开并登录 fab.com 页面，再从这里点开始。"
+  },
+  "hintNoScript": {
+    "message": "页面里没找到脚本，请刷新 fab.com 页面后重试。"
+  },
+  "hintNote": {
+    "message": "需 fab.com 已登录，并保持该标签页在前台（后台标签会被 Chrome 降速）。"
+  },
+  "collapse": {
+    "message": "折叠"
+  },
+  "expand": {
+    "message": "展开"
+  },
+  "stReading": {
+    "message": "读取登录状态…"
+  },
+  "stRateLimited": {
+    "message": "被限速（{0}），暂停 {1} 秒，之后 {2} 条/分"
+  },
+  "stSellerFallback": {
+    "message": "卖家 ID 过滤无结果，改用卖家名重试…"
+  },
+  "stMax": {
+    "message": "已达本次上限 {0} 条，已停止"
+  },
+  "stSearchFail": {
+    "message": "搜索失败：{0}"
+  },
+  "stStopped": {
+    "message": "已停止（再点开始可从断点继续）"
+  },
+  "stDone": {
+    "message": "全部完成"
+  },
+  "stError": {
+    "message": "出错：{0}"
+  },
+  "stUnauthorized": {
+    "message": "登录态无效（401）。请刷新 fab.com、确认已登录，并先在网页上手动入库一个资源。"
+  },
+  "stAutoResume": {
+    "message": "检测到未完成的进度，2 秒后自动继续…"
+  },
+  "stReset": {
+    "message": "进度已重置"
+  },
+  "stStopping": {
+    "message": "停止中…"
+  },
+  "skippedPaid": {
+    "message": "已跳过非免费 {0} 个"
+  }
+}

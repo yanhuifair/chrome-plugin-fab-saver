@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "Fab Megascans Importer"
+  },
+  "extDesc": {
+    "message": "Bulk-add every free Quixel Megascans listing (or all free Fab assets) to your Fab library."
+  },
+  "panelTitle": {
+    "message": "Megascans Importer"
+  },
+  "added": {
+    "message": "Added"
+  },
+  "owned": {
+    "message": "Owned"
+  },
+  "failed": {
+    "message": "Failed"
+  },
+  "start": {
+    "message": "Start import"
+  },
+  "resume": {
+    "message": "Resume import"
+  },
+  "pause": {
+    "message": "Pause"
+  },
+  "reset": {
+    "message": "Reset progress"
+  },
+  "resetConfirm": {
+    "message": "Clear scan progress and start over?"
+  },
+  "scopeLabel": {
+    "message": "Scope"
+  },
+  "rateLabel": {
+    "message": "Rate"
+  },
+  "rateUnit": {
+    "message": "/ min"
+  },
+  "scopeMegascans": {
+    "message": "Quixel Megascans · {0}"
+  },
+  "scopeAllFree": {
+    "message": "All free Fab · {0}"
+  },
+  "stateIdle": {
+    "message": "Not started"
+  },
+  "stateIdleScanned": {
+    "message": "Not started · {0} scanned"
+  },
+  "stateRunning": {
+    "message": "Running · {0}/min"
+  },
+  "statePreparing": {
+    "message": "Running · preparing"
+  },
+  "statePaused": {
+    "message": "Paused · resumable"
+  },
+  "stateDone": {
+    "message": "All done"
+  },
+  "stateError": {
+    "message": "Stopped · needs attention"
+  },
+  "etaMin": {
+    "message": "~{0} min left"
+  },
+  "etaHM": {
+    "message": "~{0} h {1} min left"
+  },
+  "hintLogin": {
+    "message": "Open and sign in to fab.com first."
+  },
+  "hintNoScript": {
+    "message": "Script not found on this page — reload fab.com and retry."
+  },
+  "hintNote": {
+    "message": "Needs a signed-in fab.com tab kept in the foreground."
+  },
+  "collapse": {
+    "message": "Collapse"
+  },
+  "expand": {
+    "message": "Expand"
+  },
+  "stReading": {
+    "message": "Checking sign-in…"
+  },
+  "stRateLimited": {
+    "message": "Rate limited ({0}). Pausing {1}s, then {2}/min."
+  },
+  "stSellerFallback": {
+    "message": "Seller id filter returned nothing — retrying by seller name…"
+  },
+  "stMax": {
+    "message": "Reached this run's cap ({0}) — stopped."
+  },
+  "stSearchFail": {
+    "message": "Search failed: {0}"
+  },
+  "stStopped": {
+    "message": "Stopped — start again to resume from the cursor."
+  },
+  "stDone": {
+    "message": "All done"
+  },
+  "stError": {
+    "message": "Error: {0}"
+  },
+  "stUnauthorized": {
+    "message": "Session invalid (401). Reload fab.com, sign in, and add one item manually first."
+  },
+  "stAutoResume": {
+    "message": "Unfinished run found — resuming in 2s…"
+  },
+  "stReset": {
+    "message": "Progress cleared"
+  },
+  "stStopping": {
+    "message": "Stopping…"
+  },
+  "skippedPaid": {
+    "message": "skipped non-free: {0}"
+  }
+}

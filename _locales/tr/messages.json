@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "Megascans İçe Aktarıcı"
+  },
+  "extDesc": {
+    "message": "Tüm ücretsiz Quixel Megascans (veya Fab geneli) varlıklarını topluca Fab kitaplığınıza ekler."
+  },
+  "panelTitle": {
+    "message": "Megascans Aktar"
+  },
+  "added": {
+    "message": "Eklendi"
+  },
+  "owned": {
+    "message": "Kütüphanede"
+  },
+  "failed": {
+    "message": "Hatalar"
+  },
+  "start": {
+    "message": "Başlat"
+  },
+  "resume": {
+    "message": "Devam"
+  },
+  "pause": {
+    "message": "Duraklat"
+  },
+  "reset": {
+    "message": "İlerlemeyi sıfırla"
+  },
+  "resetConfirm": {
+    "message": "Tarama ilerlemesi silinip baştan başlansın mı?"
+  },
+  "scopeLabel": {
+    "message": "Kapsam"
+  },
+  "rateLabel": {
+    "message": "Hız"
+  },
+  "rateUnit": {
+    "message": "/ dk"
+  },
+  "scopeMegascans": {
+    "message": "Quixel Megascans · {0}"
+  },
+  "scopeAllFree": {
+    "message": "Tüm ücretsiz Fab · {0}"
+  },
+  "stateIdle": {
+    "message": "Başlatılmadı"
+  },
+  "stateIdleScanned": {
+    "message": "Başlatılmadı · {0} tarandı"
+  },
+  "stateRunning": {
+    "message": "Çalışıyor · {0}/dk"
+  },
+  "statePreparing": {
+    "message": "Çalışıyor · hazırlanıyor"
+  },
+  "statePaused": {
+    "message": "Duraklatıldı · devam edilebilir"
+  },
+  "stateDone": {
+    "message": "Tamamlandı"
+  },
+  "stateError": {
+    "message": "Durduruldu · kontrol gerekli"
+  },
+  "etaMin": {
+    "message": "~{0} dk kaldı"
+  },
+  "etaHM": {
+    "message": "~{0} sa {1} dk kaldı"
+  },
+  "hintLogin": {
+    "message": "Önce fab.com'u açıp giriş yapın."
+  },
+  "hintNoScript": {
+    "message": "Sayfada betik bulunamadı — fab.com'u yenileyin."
+  },
+  "hintNote": {
+    "message": "Ön planda oturum açılmış bir fab.com sekmesi gerekir."
+  },
+  "collapse": {
+    "message": "Daralt"
+  },
+  "expand": {
+    "message": "Genişlet"
+  },
+  "stReading": {
+    "message": "Oturum kontrol ediliyor…"
+  },
+  "stRateLimited": {
+    "message": "Hız sınırı ({0}). {1} sn bekleyip {2}/dk hızına inilecek."
+  },
+  "stSellerFallback": {
+    "message": "Satıcı kimliği filtresi boş — satıcı adıyla yeniden denenecek…"
+  },
+  "stMax": {
+    "message": "Bu çalıştırma için {0} sınırına ulaşıldı — durduruldu."
+  },
+  "stSearchFail": {
+    "message": "Arama başarısız: {0}"
+  },
+  "stStopped": {
+    "message": "Durduruldu — imleçten devam etmek için yeniden başlatın."
+  },
+  "stDone": {
+    "message": "Tamamlandı"
+  },
+  "stError": {
+    "message": "Hata: {0}"
+  },
+  "stUnauthorized": {
+    "message": "Oturum geçersiz (401). fab.com'u yenileyin, giriş yapın ve önce bir öğeyi elle ekleyin."
+  },
+  "stAutoResume": {
+    "message": "Tamamlanmamış çalıştırma bulundu — 2 sn içinde devam edilecek…"
+  },
+  "stReset": {
+    "message": "İlerleme temizlendi"
+  },
+  "stStopping": {
+    "message": "Durduruluyor…"
+  },
+  "skippedPaid": {
+    "message": "ücretsiz olmayan atlandı: {0}"
+  }
+}

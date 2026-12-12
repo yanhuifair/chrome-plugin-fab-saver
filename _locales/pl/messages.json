@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "Importer Megascans"
+  },
+  "extDesc": {
+    "message": "Zbiorczo dodaje wszystkie darmowe zasoby Quixel Megascans (lub całego Fab) do Twojej biblioteki Fab."
+  },
+  "panelTitle": {
+    "message": "Import Megascans"
+  },
+  "added": {
+    "message": "Dodane"
+  },
+  "owned": {
+    "message": "Posiadane"
+  },
+  "failed": {
+    "message": "Błędy"
+  },
+  "start": {
+    "message": "Start"
+  },
+  "resume": {
+    "message": "Wznów"
+  },
+  "pause": {
+    "message": "Pauza"
+  },
+  "reset": {
+    "message": "Wyczyść postęp"
+  },
+  "resetConfirm": {
+    "message": "Wyczyścić postęp skanowania i zacząć od nowa?"
+  },
+  "scopeLabel": {
+    "message": "Zakres"
+  },
+  "rateLabel": {
+    "message": "Tempo"
+  },
+  "rateUnit": {
+    "message": "/ min"
+  },
+  "scopeMegascans": {
+    "message": "Quixel Megascans · {0}"
+  },
+  "scopeAllFree": {
+    "message": "Cały darmowy Fab · {0}"
+  },
+  "stateIdle": {
+    "message": "Nie uruchomiono"
+  },
+  "stateIdleScanned": {
+    "message": "Nie uruchomiono · przeskanowano {0}"
+  },
+  "stateRunning": {
+    "message": "Działa · {0}/min"
+  },
+  "statePreparing": {
+    "message": "Działa · przygotowanie"
+  },
+  "statePaused": {
+    "message": "Wstrzymane · można wznowić"
+  },
+  "stateDone": {
+    "message": "Gotowe"
+  },
+  "stateError": {
+    "message": "Zatrzymane · wymaga uwagi"
+  },
+  "etaMin": {
+    "message": "pozostało ~{0} min"
+  },
+  "etaHM": {
+    "message": "pozostało ~{0} godz. {1} min"
+  },
+  "hintLogin": {
+    "message": "Najpierw otwórz fab.com i się zaloguj."
+  },
+  "hintNoScript": {
+    "message": "Nie znaleziono skryptu na stronie — odśwież fab.com."
+  },
+  "hintNote": {
+    "message": "Wymaga zalogowanej karty fab.com na pierwszym planie."
+  },
+  "collapse": {
+    "message": "Zwiń"
+  },
+  "expand": {
+    "message": "Rozwiń"
+  },
+  "stReading": {
+    "message": "Sprawdzanie logowania…"
+  },
+  "stRateLimited": {
+    "message": "Limit zapytań ({0}). Pauza {1} s, potem {2}/min."
+  },
+  "stSellerFallback": {
+    "message": "Filtr po id sprzedawcy nic nie zwrócił — ponawiam po nazwie…"
+  },
+  "stMax": {
+    "message": "Osiągnięto limit {0} w tym uruchomieniu — zatrzymano."
+  },
+  "stSearchFail": {
+    "message": "Wyszukiwanie nie powiodło się: {0}"
+  },
+  "stStopped": {
+    "message": "Zatrzymano — uruchom ponownie, aby kontynuować od kursora."
+  },
+  "stDone": {
+    "message": "Gotowe"
+  },
+  "stError": {
+    "message": "Błąd: {0}"
+  },
+  "stUnauthorized": {
+    "message": "Sesja nieprawidłowa (401). Odśwież fab.com, zaloguj się i najpierw dodaj jeden zasób ręcznie."
+  },
+  "stAutoResume": {
+    "message": "Znaleziono niedokończone uruchomienie — wznowienie za 2 s…"
+  },
+  "stReset": {
+    "message": "Wyczyszczono postęp"
+  },
+  "stStopping": {
+    "message": "Zatrzymywanie…"
+  },
+  "skippedPaid": {
+    "message": "pominięto płatne: {0}"
+  }
+}

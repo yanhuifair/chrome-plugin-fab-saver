@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  /* 与 Fab 网站的 Epic Design System 保持同一套令牌（弹窗不是 fab.com 页面，故本地固化） */
+  :root {
+    --fg-1: hsla(0, 0%, 100%, .95);
+    --fg-2: hsla(0, 0%, 100%, .65);
+    --fg-3: hsla(0, 0%, 100%, .45);
+    --accent: #33bfff;
+    --accent-2: #69d0ff;
+    --on-accent: #0a2633;
+    --success: #5fe367;
+    --critical: #fd5e5e;
+    --surface: #18181c;
+    --fill-faint: hsla(0, 0%, 100%, .05);
+    --fill-subdued: hsla(0, 0%, 100%, .1);
+    --fill-subdued-hover: hsla(0, 0%, 100%, .15);
+    --fill-input: hsla(0, 0%, 100%, .05);
+    --line-soft: hsla(0, 0%, 100%, .05);
+    --line-strong: hsla(0, 0%, 100%, .35);
+    --radius: 6px;
+    --font: Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 296px; background: var(--surface);
+    font-family: var(--font); font-size: 12px; line-height: 1.5; color: var(--fg-1);
+  }
+  .hd { display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px;
+        border-bottom: 1px solid var(--line-soft); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--fg-3); }
+  .dot.on { background: var(--accent); }
+  .dot.err { background: var(--critical); }
+  .dot.done { background: var(--success); }
+  .ttl { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini { margin-left: auto; font-size: 11px; color: var(--fg-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .bd { padding: 11px 12px 12px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .st { background: var(--fill-faint); border-radius: var(--radius); padding: 6px 8px 5px; min-width: 0; }
+  .st b { display: block; font-size: 15px; font-weight: 600; line-height: 1.2;
+         font-variant-numeric: tabular-nums; color: var(--fg-1);
+         white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .st span { display: block; font-size: 10.5px; color: var(--fg-2); margin-top: 1px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .st.add b { color: var(--accent); }
+  .st.add.zero b, .st.own.zero b { color: var(--fg-3); }
+  .st.err b { color: var(--critical); }
+  .st.err.zero b { color: var(--fg-3); }
+
+  .bar { height: 5px; border-radius: 3px; background: var(--fill-subdued);
+         overflow: hidden; margin: 10px 0 7px; }
+  .fill { height: 100%; width: 0; border-radius: 3px; background: var(--accent);
+          transition: width .4s ease; }
+
+  .ln { display: flex; align-items: baseline; gap: 8px; font-size: 11px; color: var(--fg-2); }
+  .ln .s { margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ln .r { color: var(--fg-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .msg { margin-top: 4px; font-size: 10.5px; line-height: 1.45; color: var(--fg-2);
+         word-break: break-word; }
+  .msg:empty { display: none; }
+
+  .cfg { display: grid; grid-template-columns: auto 1fr; gap: 7px 8px; align-items: center;
+         margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line-soft); }
+  .cfg label { font-size: 11px; color: var(--fg-2); white-space: nowrap; }
+  .cfg select, .cfg input {
+    width: 100%; height: 28px; padding: 0 8px; font-family: inherit; font-size: 11.5px;
+    color: var(--fg-1); background: var(--fill-input); border: 1px solid var(--line-strong);
+    border-radius: var(--radius); outline: none; transition: border-color .15s, background .15s;
+  }
+  .cfg select:hover, .cfg input:hover { border-color: hsla(0, 0%, 100%, .65); }
+  .cfg select:focus, .cfg input:focus { border-color: #fff; background: var(--fill-subdued); }
+  .cfg select {
+    appearance: none; -webkit-appearance: none; padding-right: 24px; cursor: pointer;
+    text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a6a6a6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 9px center;
+  }
+  .rate { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .rate input { width: 54px; text-align: center; font-variant-numeric: tabular-nums; flex: 0 0 auto; }
+  .rate em { font-style: normal; font-size: 11px; color: var(--fg-2); white-space: nowrap;
+             overflow: hidden; text-overflow: ellipsis; }
+
+  .acts { display: grid; grid-template-columns: 1fr 32px; gap: 6px; margin-top: 10px; }
+  .acts button { height: 30px; border: 0; border-radius: var(--radius); font-family: inherit;
+                 font-size: 12px; font-weight: 500; color: var(--fg-1);
+                 background: var(--fill-subdued); cursor: pointer; transition: background .15s;
+                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .acts button:hover { background: var(--fill-subdued-hover); }
+  #start { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  #start:hover { background: var(--accent-2); }
+  #reset { font-size: 14px; padding: 0; }
+
+  .hint { margin-top: 10px; font-size: 10.5px; line-height: 1.5; color: var(--fg-3); }
+  .hint b { color: var(--fg-2); font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="hd">
+    <span class="dot" id="dot"></span>
+    <span class="ttl" id="ttl"></span>
+    <span class="mini" id="mini"></span>
+  </div>
+
+  <div class="bd">
+    <div class="stats">
+      <div class="st add zero" id="card-added"><b id="n-added">0</b><span id="k-added"></span></div>
+      <div class="st own zero" id="card-owned"><b id="n-owned">0</b><span id="k-owned"></span></div>
+      <div class="st err zero" id="card-failed"><b id="n-failed">0</b><span id="k-failed"></span></div>
+    </div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="ln"><span class="s" id="status"></span><span class="r" id="eta"></span></div>
+    <div class="msg" id="msg"></div>
+
+    <div class="cfg">
+      <label for="scope" id="k-scope"></label>
+      <select id="scope">
+        <option value="megascans" id="o-mega"></option>
+        <option value="allfree" id="o-all"></option>
+      </select>
+      <label for="rate" id="k-rate"></label>
+      <div class="rate"><input id="rate" type="number" min="20" max="100" step="5" /><em id="k-unit"></em></div>
+    </div>
+
+    <div class="acts">
+      <button id="start"></button>
+      <button id="reset">↺</button>
+    </div>
+
+    <div class="hint" id="hint"></div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

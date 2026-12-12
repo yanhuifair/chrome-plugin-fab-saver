@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "Fab Megascans 批次入庫"
+  },
+  "extDesc": {
+    "message": "把 Quixel Megascans（或全站）免費資源批次加入你的 Fab 庫：邊掃邊入庫、限速自動調整、可續傳。"
+  },
+  "panelTitle": {
+    "message": "Megascans 入庫"
+  },
+  "added": {
+    "message": "已入庫"
+  },
+  "owned": {
+    "message": "已擁有"
+  },
+  "failed": {
+    "message": "失敗"
+  },
+  "start": {
+    "message": "開始入庫"
+  },
+  "resume": {
+    "message": "繼續入庫"
+  },
+  "pause": {
+    "message": "暫停"
+  },
+  "reset": {
+    "message": "重設進度"
+  },
+  "resetConfirm": {
+    "message": "清除掃描進度並從頭開始？"
+  },
+  "scopeLabel": {
+    "message": "範圍"
+  },
+  "rateLabel": {
+    "message": "速率"
+  },
+  "rateUnit": {
+    "message": "筆 / 分鐘"
+  },
+  "scopeMegascans": {
+    "message": "Quixel Megascans · {0}"
+  },
+  "scopeAllFree": {
+    "message": "全站免費 · {0}"
+  },
+  "stateIdle": {
+    "message": "未開始"
+  },
+  "stateIdleScanned": {
+    "message": "未開始 · 已掃描 {0}"
+  },
+  "stateRunning": {
+    "message": "執行中 · {0} 筆/分"
+  },
+  "statePreparing": {
+    "message": "執行中 · 準備中"
+  },
+  "statePaused": {
+    "message": "已暫停 · 可繼續"
+  },
+  "stateDone": {
+    "message": "全部完成"
+  },
+  "stateError": {
+    "message": "已停止 · 需處理"
+  },
+  "etaMin": {
+    "message": "剩 {0} 分鐘"
+  },
+  "etaHM": {
+    "message": "剩 {0} 小時 {1} 分"
+  },
+  "hintLogin": {
+    "message": "請先開啟並登入 fab.com 頁面，再從這裡開始。"
+  },
+  "hintNoScript": {
+    "message": "頁面找不到腳本，請重新整理 fab.com 後再試。"
+  },
+  "hintNote": {
+    "message": "需 fab.com 已登入，並讓該分頁保持在前景（背景分頁會被 Chrome 降速）。"
+  },
+  "collapse": {
+    "message": "收合"
+  },
+  "expand": {
+    "message": "展開"
+  },
+  "stReading": {
+    "message": "讀取登入狀態…"
+  },
+  "stRateLimited": {
+    "message": "被限速（{0}），暫停 {1} 秒，之後 {2} 筆/分"
+  },
+  "stSellerFallback": {
+    "message": "賣家 ID 過濾無結果，改用賣家名稱重試…"
+  },
+  "stMax": {
+    "message": "已達本次上限 {0} 筆，已停止"
+  },
+  "stSearchFail": {
+    "message": "搜尋失敗：{0}"
+  },
+  "stStopped": {
+    "message": "已停止（再按開始可從斷點繼續）"
+  },
+  "stDone": {
+    "message": "全部完成"
+  },
+  "stError": {
+    "message": "發生錯誤：{0}"
+  },
+  "stUnauthorized": {
+    "message": "登入狀態失效（401）。請重新整理 fab.com、確認已登入，並先在網頁上手動入庫一項資源。"
+  },
+  "stAutoResume": {
+    "message": "偵測到未完成的進度，2 秒後自動繼續…"
+  },
+  "stReset": {
+    "message": "進度已重設"
+  },
+  "stStopping": {
+    "message": "停止中…"
+  },
+  "skippedPaid": {
+    "message": "已略過非免費 {0} 個"
+  }
+}

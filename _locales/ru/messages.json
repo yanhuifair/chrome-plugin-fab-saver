@@ -1,0 +1,131 @@
+{
+  "extName": {
+    "message": "Импорт Megascans для Fab"
+  },
+  "extDesc": {
+    "message": "Массово добавляет все бесплатные ресурсы Quixel Megascans (или всего Fab) в вашу библиотеку Fab."
+  },
+  "panelTitle": {
+    "message": "Импорт Megascans"
+  },
+  "added": {
+    "message": "Добавлено"
+  },
+  "owned": {
+    "message": "В библиотеке"
+  },
+  "failed": {
+    "message": "Ошибки"
+  },
+  "start": {
+    "message": "Начать"
+  },
+  "resume": {
+    "message": "Продолжить"
+  },
+  "pause": {
+    "message": "Пауза"
+  },
+  "reset": {
+    "message": "Сбросить прогресс"
+  },
+  "resetConfirm": {
+    "message": "Очистить прогресс сканирования и начать заново?"
+  },
+  "scopeLabel": {
+    "message": "Охват"
+  },
+  "rateLabel": {
+    "message": "Скорость"
+  },
+  "rateUnit": {
+    "message": "/ мин"
+  },
+  "scopeMegascans": {
+    "message": "Quixel Megascans · {0}"
+  },
+  "scopeAllFree": {
+    "message": "Весь бесплатный Fab · {0}"
+  },
+  "stateIdle": {
+    "message": "Не запущено"
+  },
+  "stateIdleScanned": {
+    "message": "Не запущено · просканировано {0}"
+  },
+  "stateRunning": {
+    "message": "Работает · {0}/мин"
+  },
+  "statePreparing": {
+    "message": "Работает · подготовка"
+  },
+  "statePaused": {
+    "message": "Пауза · можно продолжить"
+  },
+  "stateDone": {
+    "message": "Готово"
+  },
+  "stateError": {
+    "message": "Остановлено · требует внимания"
+  },
+  "etaMin": {
+    "message": "осталось ~{0} мин"
+  },
+  "etaHM": {
+    "message": "осталось ~{0} ч {1} мин"
+  },
+  "hintLogin": {
+    "message": "Сначала откройте fab.com и войдите в аккаунт."
+  },
+  "hintNoScript": {
+    "message": "Скрипт не найден на странице — перезагрузите fab.com."
+  },
+  "hintNote": {
+    "message": "Нужна вкладка fab.com с выполненным входом на переднем плане."
+  },
+  "collapse": {
+    "message": "Свернуть"
+  },
+  "expand": {
+    "message": "Развернуть"
+  },
+  "stReading": {
+    "message": "Проверка входа…"
+  },
+  "stRateLimited": {
+    "message": "Ограничение запросов ({0}). Пауза {1} с, затем {2}/мин."
+  },
+  "stSellerFallback": {
+    "message": "Фильтр по id продавца пуст — повтор по имени продавца…"
+  },
+  "stMax": {
+    "message": "Достигнут лимит этой сессии ({0}) — остановлено."
+  },
+  "stSearchFail": {
+    "message": "Ошибка поиска: {0}"
+  },
+  "stStopped": {
+    "message": "Остановлено — запустите снова, чтобы продолжить с курсора."
+  },
+  "stDone": {
+    "message": "Готово"
+  },
+  "stError": {
+    "message": "Ошибка: {0}"
+  },
+  "stUnauthorized": {
+    "message": "Сессия недействительна (401). Перезагрузите fab.com, войдите и сначала добавьте один ресурс вручную."
+  },
+  "stAutoResume": {
+    "message": "Найден незавершённый запуск — продолжим через 2 с…"
+  },
+  "stReset": {
+    "message": "Прогресс очищен"
+  },
+  "stStopping": {
+    "message": "Остановка…"
+  },
+  "skippedPaid": {
+    "message": "пропущено платных: {0}"
+  }
+}
