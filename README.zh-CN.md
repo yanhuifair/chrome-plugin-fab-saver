@@ -3,6 +3,8 @@
 [![version](https://img.shields.io/badge/version-1.1.0-blue)](https://github.com/yanhuifair/chrome-plugin-QuixelMegascans)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+![Fab Megascans 批量入库面板](assets/panel.png)
+
 一个 Chrome 扩展（Manifest V3），把 Fab 卖家页里的**免费资源**批量加入你的 Fab 库。主要为 **Quixel Megascans（约 23,000 个资源，2026 年 11 月起全部免费）** 设计，也支持全站免费目录。
 
 [English](README.md)
@@ -14,10 +16,6 @@
 - **断点续传。** 游标和计数保存在 `chrome.storage.local`；刷新页面或重启浏览器都能接着跑。入库前会先查归属，重复运行不会浪费配额。
 - **跟随站点语言。** 13 种语言，面板以 Fab 的 `<html lang>` 为准（不是浏览器界面语言）；在 Fab 里切换语言时面板即时更新。
 - **贴合 Fab 视觉。** 使用 Epic Design System 的 `--color-*` 令牌、Inter 字体、6px 圆角和品牌蓝；图标是 Fab 官网 favicon 加深色圆角底。
-
-## 面板预览
-
-![Fab Megascans 批量入库面板](assets/panel.png)
 
 ## 安装
 
