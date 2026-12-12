@@ -15,6 +15,10 @@ A Chrome extension (Manifest V3) that adds **every free listing of a Fab seller*
 - **Follows the site's language.** 13 locales; the panel language comes from Fab's `<html lang>` (not the browser UI language) and updates when you switch Fab's language.
 - **Matches Fab's look.** Uses Epic Design System tokens (`--color-*`), Inter, 6px radii and the Fab accent blue. The extension icon is Fab's official favicon on a dark chip.
 
+## Screenshot
+
+![Fab Megascans Importer panel](assets/panel.png)
+
 ## Install
 
 This extension is not published on the Chrome Web Store. Load it unpacked:

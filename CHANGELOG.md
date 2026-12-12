@@ -8,6 +8,7 @@
 - Panel and popup restyled to Fab's Epic Design System tokens; removed the redundant Stop button; zero values are muted; 3-line status messages; completion state reopens as "Start import".
 - Extension icons switched to Fab's official favicon on a dark rounded chip.
 - Added README (EN/ZH), CONTRIBUTING, SECURITY and MIT LICENSE.
+- Added a panel screenshot to both READMEs and switched the extension icon to Fab's official favicon.
 
 ## 1.0.0
 

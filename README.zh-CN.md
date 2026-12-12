@@ -15,6 +15,10 @@
 - **跟随站点语言。** 13 种语言，面板以 Fab 的 `<html lang>` 为准（不是浏览器界面语言）；在 Fab 里切换语言时面板即时更新。
 - **贴合 Fab 视觉。** 使用 Epic Design System 的 `--color-*` 令牌、Inter 字体、6px 圆角和品牌蓝；图标是 Fab 官网 favicon 加深色圆角底。
 
+## 面板预览
+
+![Fab Megascans 批量入库面板](assets/panel.png)
+
 ## 安装
 
 本扩展未上架 Chrome 网上应用店，请以「加载已解压的扩展程序」方式安装：
