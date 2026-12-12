@@ -3,7 +3,7 @@
 [![version](https://img.shields.io/badge/version-1.1.0-blue)](https://github.com/yanhuifair/chrome-plugin-QuixelMegascans)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-![Fab Megascans 批量入库面板](assets/panel.png)
+![Fab 卖家页与批量入库面板](assets/panel.jpg)
 
 一个 Chrome 扩展（Manifest V3），把 Fab 卖家页里的**免费资源**批量加入你的 Fab 库。主要为 **Quixel Megascans（约 23,000 个资源，2026 年 11 月起全部免费）** 设计，也支持全站免费目录。
 

@@ -3,7 +3,7 @@
 [![version](https://img.shields.io/badge/version-1.1.0-blue)](https://github.com/yanhuifair/chrome-plugin-QuixelMegascans)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-![Fab Megascans Importer panel](assets/panel.png)
+![Fab seller page with the importer panel](assets/panel.jpg)
 
 A Chrome extension (Manifest V3) that adds **every free listing of a Fab seller** to your Fab library in bulk. Built for **Quixel Megascans (~23,000 assets, free since Nov 2026)**, with an optional all-free-catalogue mode.
 
