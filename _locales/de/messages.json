@@ -1,18 +1,18 @@
 {
   "extName": {
-    "message": "Fab Megascans Import"
+    "message": "Fab Saver"
   },
   "extDesc": {
     "message": "Fügt alle kostenlosen Quixel-Megascans-Listings (oder alle Gratis-Assets von Fab) gesammelt zur Fab-Bibliothek hinzu."
   },
   "panelTitle": {
-    "message": "Megascans Import"
+    "message": "Fab Saver"
   },
   "added": {
     "message": "Hinzugefügt"
   },
   "owned": {
-    "message": "Vorhanden"
+    "message": "Gespeichert"
   },
   "failed": {
     "message": "Fehler"
@@ -80,9 +80,6 @@
   "hintNoScript": {
     "message": "Skript nicht auf der Seite gefunden — fab.com neu laden."
   },
-  "hintNote": {
-    "message": "Erfordert einen angemeldeten fab.com-Tab im Vordergrund."
-  },
   "collapse": {
     "message": "Einklappen"
   },
@@ -127,5 +124,44 @@
   },
   "skippedPaid": {
     "message": "nicht kostenlos übersprungen: {0}"
+  },
+  "stRetry": {
+    "message": "Fehlgeschlagen — erneuter Versuch ({0}/{1})…"
+  },
+  "stRetryFailed": {
+    "message": "Nach {0} Versuchen weiterhin fehlgeschlagen — übersprungen."
+  },
+  "limitedFree": {
+    "message": "inkl. {0} zeitlich begrenzt kostenlos"
+  },
+  "showPanel": {
+    "message": "Panel auf fab.com anzeigen"
+  },
+  "showPanelHint": {
+    "message": "Abwählen, um das schwebende Panel auszublenden (Symbolleisten-Popup bleibt nutzbar)."
+  },
+  "hidePanel": {
+    "message": "Panel ausblenden"
+  },
+  "keepAlive": {
+    "message": "Tab im Hintergrund aktiv halten"
+  },
+  "keepAliveHint": {
+    "message": "Spielt stummes Audio ab, damit der Import beim Tab-Wechsel nicht verlangsamt wird. Fab-Tab offen lassen."
+  },
+  "retryFailed": {
+    "message": "Fehler wiederholen"
+  },
+  "retryFailedCount": {
+    "message": "Fehler wiederholen ({0})"
+  },
+  "retryFailedHint": {
+    "message": "Alle fehlgeschlagenen erneut versuchen"
+  },
+  "stRetryFailedRun": {
+    "message": "{0} fehlgeschlagene werden wiederholt…"
+  },
+  "stRetryFailedDone": {
+    "message": "Fertig — {0} gespeichert, {1} weiterhin fehlgeschlagen."
   }
 }

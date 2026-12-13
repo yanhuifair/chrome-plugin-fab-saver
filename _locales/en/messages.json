@@ -1,18 +1,18 @@
 {
   "extName": {
-    "message": "Fab Megascans Importer"
+    "message": "Fab Saver"
   },
   "extDesc": {
     "message": "Bulk-add every free Quixel Megascans listing (or all free Fab assets) to your Fab library."
   },
   "panelTitle": {
-    "message": "Megascans Importer"
+    "message": "Fab Saver"
   },
   "added": {
     "message": "Added"
   },
   "owned": {
-    "message": "Owned"
+    "message": "Saved"
   },
   "failed": {
     "message": "Failed"
@@ -80,9 +80,6 @@
   "hintNoScript": {
     "message": "Script not found on this page — reload fab.com and retry."
   },
-  "hintNote": {
-    "message": "Needs a signed-in fab.com tab kept in the foreground."
-  },
   "collapse": {
     "message": "Collapse"
   },
@@ -127,5 +124,44 @@
   },
   "skippedPaid": {
     "message": "skipped non-free: {0}"
+  },
+  "stRetry": {
+    "message": "Failed — retrying ({0}/{1})…"
+  },
+  "stRetryFailed": {
+    "message": "Still failed after {0} retries — skipped."
+  },
+  "limitedFree": {
+    "message": "incl. {0} limited-time free"
+  },
+  "showPanel": {
+    "message": "Show panel on fab.com"
+  },
+  "showPanelHint": {
+    "message": "Uncheck to hide the floating panel on the page (the toolbar popup still works)."
+  },
+  "hidePanel": {
+    "message": "Hide panel"
+  },
+  "keepAlive": {
+    "message": "Keep tab active in background"
+  },
+  "keepAliveHint": {
+    "message": "Plays silent audio so Chrome won't slow the import when you switch tabs. Requires the Fab tab to stay open."
+  },
+  "retryFailed": {
+    "message": "Retry failed"
+  },
+  "retryFailedCount": {
+    "message": "Retry failed ({0})"
+  },
+  "retryFailedHint": {
+    "message": "Retry all failed items"
+  },
+  "stRetryFailedRun": {
+    "message": "Retrying {0} failed item(s)…"
+  },
+  "stRetryFailedDone": {
+    "message": "Retry done — {0} saved, {1} still failed."
   }
 }

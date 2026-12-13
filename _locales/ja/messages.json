@@ -1,18 +1,18 @@
 {
   "extName": {
-    "message": "Fab Megascans 一括追加"
+    "message": "Fab Saver"
   },
   "extDesc": {
     "message": "Quixel Megascans（または Fab 全体）の無料アセットをまとめて Fab ライブラリに追加します。"
   },
   "panelTitle": {
-    "message": "Megascans 追加"
+    "message": "Fab Saver"
   },
   "added": {
     "message": "追加済み"
   },
   "owned": {
-    "message": "所有済み"
+    "message": "保存済み"
   },
   "failed": {
     "message": "失敗"
@@ -80,9 +80,6 @@
   "hintNoScript": {
     "message": "ページにスクリプトが見つかりません。fab.com を再読み込みしてください。"
   },
-  "hintNote": {
-    "message": "fab.com にログインし、このタブを前面に保ってください（背景では速度が落ちます）。"
-  },
   "collapse": {
     "message": "折りたたむ"
   },
@@ -127,5 +124,44 @@
   },
   "skippedPaid": {
     "message": "有料 {0} 件をスキップ"
+  },
+  "stRetry": {
+    "message": "失敗 — 再試行中（{0}/{1}）…"
+  },
+  "stRetryFailed": {
+    "message": "{0} 回再試行しても失敗、スキップ"
+  },
+  "limitedFree": {
+    "message": "期間限定無料 {0} 件 포함"
+  },
+  "showPanel": {
+    "message": "fab.com にパネルを表示"
+  },
+  "showPanelHint": {
+    "message": "オフにするとページのフローティングパネルを非表示にします（ツールバーのポップアップは利用可）。"
+  },
+  "hidePanel": {
+    "message": "パネルを隠す"
+  },
+  "keepAlive": {
+    "message": "バックグラウンド維持"
+  },
+  "keepAliveHint": {
+    "message": "静かな音声を再生し、タブを切り替えても処理を高速に保ちます。Fab タブを開いたままにしてください。"
+  },
+  "retryFailed": {
+    "message": "失敗を再試行"
+  },
+  "retryFailedCount": {
+    "message": "失敗を再試行（{0}）"
+  },
+  "retryFailedHint": {
+    "message": "失敗したすべての項目を再試行"
+  },
+  "stRetryFailedRun": {
+    "message": "{0} 件の失敗を再試行中…"
+  },
+  "stRetryFailedDone": {
+    "message": "再試行完了：{0} 件保存、{1} 件仍失敗"
   }
 }

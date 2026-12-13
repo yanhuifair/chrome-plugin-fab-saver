@@ -26,3 +26,6 @@ package-lock.json
 # Local environment
 .env
 .env.*
+
+# Local agent working memory
+.workbuddy/

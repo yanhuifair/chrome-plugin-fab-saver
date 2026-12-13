@@ -1,18 +1,18 @@
 {
   "extName": {
-    "message": "Importer Megascans"
+    "message": "Fab Saver"
   },
   "extDesc": {
     "message": "Zbiorczo dodaje wszystkie darmowe zasoby Quixel Megascans (lub całego Fab) do Twojej biblioteki Fab."
   },
   "panelTitle": {
-    "message": "Import Megascans"
+    "message": "Fab Saver"
   },
   "added": {
     "message": "Dodane"
   },
   "owned": {
-    "message": "Posiadane"
+    "message": "Zapisane"
   },
   "failed": {
     "message": "Błędy"
@@ -80,9 +80,6 @@
   "hintNoScript": {
     "message": "Nie znaleziono skryptu na stronie — odśwież fab.com."
   },
-  "hintNote": {
-    "message": "Wymaga zalogowanej karty fab.com na pierwszym planie."
-  },
   "collapse": {
     "message": "Zwiń"
   },
@@ -127,5 +124,44 @@
   },
   "skippedPaid": {
     "message": "pominięto płatne: {0}"
+  },
+  "stRetry": {
+    "message": "Błąd — ponowna próba ({0}/{1})…"
+  },
+  "stRetryFailed": {
+    "message": "Nadal błąd po {0} próbach — pominięto."
+  },
+  "limitedFree": {
+    "message": "w tym {0} darmowych czasowo"
+  },
+  "showPanel": {
+    "message": "Pokaż panel na fab.com"
+  },
+  "showPanelHint": {
+    "message": "Odznacz, aby ukryć pływający panel (popup na pasku narzędzi pozostaje dostępny)."
+  },
+  "hidePanel": {
+    "message": "Ukryj panel"
+  },
+  "keepAlive": {
+    "message": "Utrzymuj kartę aktywną"
+  },
+  "keepAliveHint": {
+    "message": "Odtwarza cichy dźwięk, by import nie zwalniał w tle. Pozostaw kartę Fab otwartą."
+  },
+  "retryFailed": {
+    "message": "Ponów nieudane"
+  },
+  "retryFailedCount": {
+    "message": "Ponów nieudane ({0})"
+  },
+  "retryFailedHint": {
+    "message": "Ponów próbę wszystkich nieudanych"
+  },
+  "stRetryFailedRun": {
+    "message": "Ponawianie {0} nieudanych…"
+  },
+  "stRetryFailedDone": {
+    "message": "Gotowe — {0} zapisane, {1} nadal nieudane."
   }
 }

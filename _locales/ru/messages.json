@@ -1,18 +1,18 @@
 {
   "extName": {
-    "message": "Импорт Megascans для Fab"
+    "message": "Fab Saver"
   },
   "extDesc": {
     "message": "Массово добавляет все бесплатные ресурсы Quixel Megascans (или всего Fab) в вашу библиотеку Fab."
   },
   "panelTitle": {
-    "message": "Импорт Megascans"
+    "message": "Fab Saver"
   },
   "added": {
     "message": "Добавлено"
   },
   "owned": {
-    "message": "В библиотеке"
+    "message": "Сохранено"
   },
   "failed": {
     "message": "Ошибки"
@@ -80,9 +80,6 @@
   "hintNoScript": {
     "message": "Скрипт не найден на странице — перезагрузите fab.com."
   },
-  "hintNote": {
-    "message": "Нужна вкладка fab.com с выполненным входом на переднем плане."
-  },
   "collapse": {
     "message": "Свернуть"
   },
@@ -127,5 +124,44 @@
   },
   "skippedPaid": {
     "message": "пропущено платных: {0}"
+  },
+  "stRetry": {
+    "message": "Ошибка — повтор ({0}/{1})…"
+  },
+  "stRetryFailed": {
+    "message": "Всё ещё ошибка после {0} попыток — пропущено."
+  },
+  "limitedFree": {
+    "message": "вкл. {0} бесплатно по акции"
+  },
+  "showPanel": {
+    "message": "Показывать панель на fab.com"
+  },
+  "showPanelHint": {
+    "message": "Снимите флажок, чтобы скрыть плавающую панель (всплывающее окно на панели инструментов остаётся доступным)."
+  },
+  "hidePanel": {
+    "message": "Скрыть панель"
+  },
+  "keepAlive": {
+    "message": "Держать вкладку активной"
+  },
+  "keepAliveHint": {
+    "message": "Воспроизводит тихий звук, чтобы импорт не замедлялся в фоне. Держите вкладку Fab открытой."
+  },
+  "retryFailed": {
+    "message": "Повторить ошибки"
+  },
+  "retryFailedCount": {
+    "message": "Повторить ошибки ({0})"
+  },
+  "retryFailedHint": {
+    "message": "Повторить все неудачные элементы"
+  },
+  "stRetryFailedRun": {
+    "message": "Повтор {0} неудачных элементов…"
+  },
+  "stRetryFailedDone": {
+    "message": "Готово — {0} сохранено, {1} всё ещё с ошибкой."
   }
 }

@@ -1,19 +1,22 @@
-# Fab Megascans Importer
+# Fab Saver
 
-[![version](https://img.shields.io/badge/version-1.1.0-blue)](https://github.com/yanhuifair/chrome-plugin-QuixelMegascans)
+[![version](https://img.shields.io/badge/version-1.1.13-blue)](https://github.com/yanhuifair/chrome-plugin-fab-saver)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-![Fab seller page with the importer panel](assets/panel.jpg)
+![Fab Saver panel on a Fab seller page](assets/panel.jpg)
 
-A Chrome extension (Manifest V3) that adds **every free listing of a Fab seller** to your Fab library in bulk. Built for **Quixel Megascans (~23,000 assets, free since Nov 2026)**, with an optional all-free-catalogue mode.
+**Fab Saver** is a Chrome extension (Manifest V3) that adds **every free listing of a Fab seller** to your Fab library in bulk. Built for **Quixel Megascans (~23,000 assets, free since Nov 2026)**, with an optional all-free-catalogue mode.
 
 [中文说明](README.zh-CN.md)
 
 ## Features
 
-- **Free items only.** Search uses `is_free=1`; each listing is re-checked for an explicit `price === 0` offer. Paid or unknown-price items are skipped and never sent an `add-to-library` request.
+- **Free items only — including Limited-Time Free.** Search uses `is_free=1`, whose result set already includes Limited-Time Free listings (any license with a current effective price of 0). Each listing is re-checked on its detail page, accepting `price === 0`, `priceTier.price === 0`, `discountedPrice === 0`, or a 100% discount — so a temporarily-free item is claimed just like a permanently free one. Paid or unknown-price items are skipped and never sent an `add-to-library` request. The completion note reports how many Limited-Time Free items were added.
 - **Rate-limit aware.** Fab allows roughly 100 adds/minute per account. The importer paces itself at 85/min by default, honors `Retry-After` on 429/403, backs off, and slows down instead of getting your account locked.
+- **Auto-retries failures.** A failed add (network error, timeout, 429, or 5xx) is retried up to 3 times with exponential backoff, so transient glitches don't become permanent losses. Retrying respects the rate limit and can be interrupted with Pause/Reset.
+- **Manual retry + Saved count.** Failed items are kept in a list; a **Retry failed (N)** button in both the panel and popup retries them all on demand. The card labeled **Saved** shows the total number of assets in your Fab library, refreshed automatically in the background (about every 10 minutes); the progress bar still tracks the current range.
 - **Resumable.** Cursor position and counters are saved in `chrome.storage.local`. Reload the page or restart Chrome and it continues from where it stopped. Already-owned items are detected first, so re-running is safe.
+- **Runs in the background.** An inaudible audio keep-alive (on by default, toggleable in the toolbar popup) prevents Chrome from throttling the tab's timers, so you can switch to other tabs and the import keeps running at full speed. Closing Chrome stops the import; reopening the Fab tab resumes it.
 - **Follows the site's language.** 13 locales; the panel language comes from Fab's `<html lang>` (not the browser UI language) and updates when you switch Fab's language.
 - **Matches Fab's look.** Uses Epic Design System tokens (`--color-*`), Inter, 6px radii and the Fab accent blue. The extension icon is Fab's official favicon on a dark chip.
 
@@ -26,7 +29,7 @@ This extension is not published on the Chrome Web Store. Load it unpacked:
 3. Sign in at [fab.com](https://www.fab.com), then reload the Fab tab.
 4. A panel appears at the bottom right. Click **Start import**.
 
-Keep the Fab tab in the foreground — Chrome throttles timers in background tabs.
+After you click **Start import**, feel free to switch to other tabs or windows. A silent audio keep-alive (inaudible) keeps the Fab tab marked as playing, so Chrome won't throttle the importer's timers and the import continues at full speed in the background. Just keep the Fab tab open and stay signed in.
 
 ## Usage
 
@@ -36,9 +39,13 @@ Keep the Fab tab in the foreground — Chrome throttles timers in background tab
 | Rate | Adds per minute, 20–100 (default 85) |
 | Start / Pause | Start, resume from the saved cursor, or pause after the current request |
 | ↺ | Clear saved progress and start over (confirmation required) |
+| Retry failed (N) | Re-attempt all failed items; disabled when there are none or while running |
 | `–` / `+` | Collapse the panel to a 36px pill; drag the header to move it |
+| `×` | Hide the in-page panel |
+| Show panel on fab.com | Toggle in the toolbar popup; uncheck to hide the in-page panel (the popup stays available to bring it back) |
+| Keep tab active in background | Toggle in the toolbar popup; turns the silent keep-alive audio on/off (on by default) |
 
-The extension toolbar popup shows the same counters and controls.
+The extension toolbar popup shows the same counters and controls. If you hide the in-page panel, use the "Show panel on fab.com" toggle in the toolbar popup to restore it.
 
 A full Megascans run takes about **4–4.5 hours** at 85/min. Nothing is downloaded — assets only go into your Fab library; download them later in Fab, Bridge or Unreal Engine.
 

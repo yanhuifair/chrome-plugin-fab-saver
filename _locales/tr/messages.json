@@ -1,18 +1,18 @@
 {
   "extName": {
-    "message": "Megascans İçe Aktarıcı"
+    "message": "Fab Saver"
   },
   "extDesc": {
     "message": "Tüm ücretsiz Quixel Megascans (veya Fab geneli) varlıklarını topluca Fab kitaplığınıza ekler."
   },
   "panelTitle": {
-    "message": "Megascans Aktar"
+    "message": "Fab Saver"
   },
   "added": {
     "message": "Eklendi"
   },
   "owned": {
-    "message": "Kütüphanede"
+    "message": "Kaydedilen"
   },
   "failed": {
     "message": "Hatalar"
@@ -80,9 +80,6 @@
   "hintNoScript": {
     "message": "Sayfada betik bulunamadı — fab.com'u yenileyin."
   },
-  "hintNote": {
-    "message": "Ön planda oturum açılmış bir fab.com sekmesi gerekir."
-  },
   "collapse": {
     "message": "Daralt"
   },
@@ -127,5 +124,44 @@
   },
   "skippedPaid": {
     "message": "ücretsiz olmayan atlandı: {0}"
+  },
+  "stRetry": {
+    "message": "Başarısız — yeniden deneniyor ({0}/{1})…"
+  },
+  "stRetryFailed": {
+    "message": "{0} deneme sonra hâlâ başarısız — atlandı."
+  },
+  "limitedFree": {
+    "message": "ücretsiz {0} geçici ürün dahil"
+  },
+  "showPanel": {
+    "message": "fab.com'da paneli göster"
+  },
+  "showPanelHint": {
+    "message": "Yüzen paneli gizlemek için işareti kaldırın (araç çubuğu açılır penceresi çalışmaya devam eder)."
+  },
+  "hidePanel": {
+    "message": "Paneli gizle"
+  },
+  "keepAlive": {
+    "message": "Sekmeyi arka planda etkin tut"
+  },
+  "keepAliveHint": {
+    "message": "Sekme değiştirince içe aktarmanın yavaşlamaması için sessiz ses çalar. Fab sekmesini açık tutun."
+  },
+  "retryFailed": {
+    "message": "Başarısızları yeniden dene"
+  },
+  "retryFailedCount": {
+    "message": "Başarısızları yeniden dene ({0})"
+  },
+  "retryFailedHint": {
+    "message": "Tüm başarısız öğeleri yeniden dene"
+  },
+  "stRetryFailedRun": {
+    "message": "{0} başarısız öğe yeniden deneniyor…"
+  },
+  "stRetryFailedDone": {
+    "message": "Tamam — {0} kaydedilen, {1} hâlâ başarısız."
   }
 }

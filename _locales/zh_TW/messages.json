@@ -1,18 +1,18 @@
 {
   "extName": {
-    "message": "Fab Megascans 批次入庫"
+    "message": "Fab Saver"
   },
   "extDesc": {
     "message": "把 Quixel Megascans（或全站）免費資源批次加入你的 Fab 庫：邊掃邊入庫、限速自動調整、可續傳。"
   },
   "panelTitle": {
-    "message": "Megascans 入庫"
+    "message": "Fab Saver"
   },
   "added": {
     "message": "已入庫"
   },
   "owned": {
-    "message": "已擁有"
+    "message": "已儲存"
   },
   "failed": {
     "message": "失敗"
@@ -80,9 +80,6 @@
   "hintNoScript": {
     "message": "頁面找不到腳本，請重新整理 fab.com 後再試。"
   },
-  "hintNote": {
-    "message": "需 fab.com 已登入，並讓該分頁保持在前景（背景分頁會被 Chrome 降速）。"
-  },
   "collapse": {
     "message": "收合"
   },
@@ -127,5 +124,44 @@
   },
   "skippedPaid": {
     "message": "已略過非免費 {0} 個"
+  },
+  "stRetry": {
+    "message": "失敗，正在重試（{0}/{1}）…"
+  },
+  "stRetryFailed": {
+    "message": "重試 {0} 次後仍失敗，已略過"
+  },
+  "limitedFree": {
+    "message": "含限時免費 {0} 個"
+  },
+  "showPanel": {
+    "message": "在網頁中顯示面板"
+  },
+  "showPanelHint": {
+    "message": "取消勾選可隱藏 fab.com 頁面上的浮動面板（工具列彈出視窗仍可用）"
+  },
+  "hidePanel": {
+    "message": "隱藏面板"
+  },
+  "keepAlive": {
+    "message": "背景保活（切分頁不降速）"
+  },
+  "keepAliveHint": {
+    "message": "播放靜音音訊，切到其他分頁時入庫也不降速。需保持 Fab 分頁開啟。"
+  },
+  "retryFailed": {
+    "message": "重試失敗"
+  },
+  "retryFailedCount": {
+    "message": "重試失敗（{0}）"
+  },
+  "retryFailedHint": {
+    "message": "重新嘗試所有失敗的資源"
+  },
+  "stRetryFailedRun": {
+    "message": "正在重試 {0} 個失敗資源…"
+  },
+  "stRetryFailedDone": {
+    "message": "重試完成：{0} 個已儲存，{1} 個仍失敗"
   }
 }

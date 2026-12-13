@@ -1,18 +1,18 @@
 {
   "extName": {
-    "message": "Importador de Megascans"
+    "message": "Fab Saver"
   },
   "extDesc": {
     "message": "Añade en bloque todos los recursos gratuitos de Quixel Megascans (o de todo Fab) a tu biblioteca de Fab."
   },
   "panelTitle": {
-    "message": "Importar Megascans"
+    "message": "Fab Saver"
   },
   "added": {
     "message": "Añadidos"
   },
   "owned": {
-    "message": "En biblioteca"
+    "message": "Guardados"
   },
   "failed": {
     "message": "Fallos"
@@ -80,9 +80,6 @@
   "hintNoScript": {
     "message": "No se encontró el script en la página — recarga fab.com."
   },
-  "hintNote": {
-    "message": "Requiere una pestaña de fab.com con sesión iniciada en primer plano."
-  },
   "collapse": {
     "message": "Contraer"
   },
@@ -127,5 +124,44 @@
   },
   "skippedPaid": {
     "message": "no gratuitos omitidos: {0}"
+  },
+  "stRetry": {
+    "message": "Error — reintentando ({0}/{1})…"
+  },
+  "stRetryFailed": {
+    "message": "Sigue fallando tras {0} reintentos — omitido."
+  },
+  "limitedFree": {
+    "message": "incl. {0} gratis por tiempo limitado"
+  },
+  "showPanel": {
+    "message": "Mostrar panel en fab.com"
+  },
+  "showPanelHint": {
+    "message": "Desmarca para ocultar el panel flotante (la ventana de la barra de herramientas sigue funcionando)."
+  },
+  "hidePanel": {
+    "message": "Ocultar panel"
+  },
+  "keepAlive": {
+    "message": "Mantener pestaña activa"
+  },
+  "keepAliveHint": {
+    "message": "Reproduce audio silencioso para evitar la ralentización al cambiar de pestaña. Mantén la pestaña de Fab abierta."
+  },
+  "retryFailed": {
+    "message": "Reintentar fallidos"
+  },
+  "retryFailedCount": {
+    "message": "Reintentar fallidos ({0})"
+  },
+  "retryFailedHint": {
+    "message": "Reintentar todos los elementos fallidos"
+  },
+  "stRetryFailedRun": {
+    "message": "Reintentando {0} elemento(s) fallidos…"
+  },
+  "stRetryFailedDone": {
+    "message": "Hecho — {0} guardados, {1} siguen fallando."
   }
 }

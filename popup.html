@@ -36,18 +36,16 @@
   .dot.err { background: var(--critical); }
   .dot.done { background: var(--success); }
   .ttl { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mini { margin-left: auto; font-size: 11px; color: var(--fg-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
-
   .bd { padding: 11px 12px 12px; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
   .st { background: var(--fill-faint); border-radius: var(--radius); padding: 6px 8px 5px; min-width: 0; }
   .st b { display: block; font-size: 15px; font-weight: 600; line-height: 1.2;
          font-variant-numeric: tabular-nums; color: var(--fg-1);
          white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .st span { display: block; font-size: 10.5px; color: var(--fg-2); margin-top: 1px;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .st.add b { color: var(--accent); }
-  .st.add.zero b, .st.own.zero b { color: var(--fg-3); }
+  .st.own b { color: #84e076; }
+  .st.own.zero b { color: var(--fg-3); }
   .st.err b { color: var(--critical); }
   .st.err.zero b { color: var(--fg-3); }
 
@@ -84,7 +82,11 @@
   .rate em { font-style: normal; font-size: 11px; color: var(--fg-2); white-space: nowrap;
              overflow: hidden; text-overflow: ellipsis; }
 
-  .acts { display: grid; grid-template-columns: 1fr 32px; gap: 6px; margin-top: 10px; }
+  .showpanel { display: flex; align-items: center; gap: 7px; margin-top: 9px;
+               font-size: 11px; color: var(--fg-2); cursor: pointer; user-select: none; }
+  .showpanel input { width: 14px; height: 14px; margin: 0; cursor: pointer; accent-color: var(--accent); }
+
+  .acts { display: grid; grid-template-columns: 1fr 1fr 32px; gap: 6px; margin-top: 10px; }
   .acts button { height: 30px; border: 0; border-radius: var(--radius); font-family: inherit;
                  font-size: 12px; font-weight: 500; color: var(--fg-1);
                  background: var(--fill-subdued); cursor: pointer; transition: background .15s;
@@ -93,8 +95,11 @@
   #start { background: var(--accent); color: var(--on-accent); font-weight: 600; }
   #start:hover { background: var(--accent-2); }
   #reset { font-size: 14px; padding: 0; }
+  #retry[disabled] { opacity: .4; cursor: default; }
+  #retry[disabled]:hover { background: var(--fill-subdued); }
 
   .hint { margin-top: 10px; font-size: 10.5px; line-height: 1.5; color: var(--fg-3); }
+  .hint:empty { display: none; }
   .hint b { color: var(--fg-2); font-weight: 600; }
 </style>
 </head>
@@ -102,12 +107,10 @@
   <div class="hd">
     <span class="dot" id="dot"></span>
     <span class="ttl" id="ttl"></span>
-    <span class="mini" id="mini"></span>
   </div>
 
   <div class="bd">
     <div class="stats">
-      <div class="st add zero" id="card-added"><b id="n-added">0</b><span id="k-added"></span></div>
       <div class="st own zero" id="card-owned"><b id="n-owned">0</b><span id="k-owned"></span></div>
       <div class="st err zero" id="card-failed"><b id="n-failed">0</b><span id="k-failed"></span></div>
     </div>
@@ -125,8 +128,12 @@
       <div class="rate"><input id="rate" type="number" min="20" max="100" step="5" /><em id="k-unit"></em></div>
     </div>
 
+    <label class="showpanel"><input id="showpanel" type="checkbox" /><span id="k-showpanel"></span></label>
+    <label class="showpanel"><input id="keepalive" type="checkbox" /><span id="k-keepalive"></span></label>
+
     <div class="acts">
       <button id="start"></button>
+      <button id="retry"></button>
       <button id="reset">↺</button>
     </div>
 

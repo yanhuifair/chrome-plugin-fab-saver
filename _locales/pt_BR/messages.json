@@ -1,18 +1,18 @@
 {
   "extName": {
-    "message": "Importador de Megascans"
+    "message": "Fab Saver"
   },
   "extDesc": {
     "message": "Adiciona em massa todos os assets gratuitos do Quixel Megascans (ou de todo o Fab) à sua biblioteca do Fab."
   },
   "panelTitle": {
-    "message": "Importar Megascans"
+    "message": "Fab Saver"
   },
   "added": {
     "message": "Adicionados"
   },
   "owned": {
-    "message": "Na biblioteca"
+    "message": "Salvos"
   },
   "failed": {
     "message": "Falhas"
@@ -80,9 +80,6 @@
   "hintNoScript": {
     "message": "Script não encontrado na página — recarregue o fab.com."
   },
-  "hintNote": {
-    "message": "Requer uma aba do fab.com logada em primeiro plano."
-  },
   "collapse": {
     "message": "Recolher"
   },
@@ -127,5 +124,44 @@
   },
   "skippedPaid": {
     "message": "não gratuitos ignorados: {0}"
+  },
+  "stRetry": {
+    "message": "Falha — tentando novamente ({0}/{1})…"
+  },
+  "stRetryFailed": {
+    "message": "Ainda falhou após {0} tentativas — ignorado."
+  },
+  "limitedFree": {
+    "message": "incl. {0} grátis por tempo limitado"
+  },
+  "showPanel": {
+    "message": "Mostrar painel no fab.com"
+  },
+  "showPanelHint": {
+    "message": "Desmarque para ocultar o painel flutuante (o popup da barra de ferramentas continua funcionando)."
+  },
+  "hidePanel": {
+    "message": "Ocultar painel"
+  },
+  "keepAlive": {
+    "message": "Manter aba ativa em segundo plano"
+  },
+  "keepAliveHint": {
+    "message": "Reproduz áudio silencioso para não desacelerar ao trocar de aba. Mantenha a aba do Fab aberta."
+  },
+  "retryFailed": {
+    "message": "Tentar falhas"
+  },
+  "retryFailedCount": {
+    "message": "Tentar falhas ({0})"
+  },
+  "retryFailedHint": {
+    "message": "Tentar novamente todos os itens com falha"
+  },
+  "stRetryFailedRun": {
+    "message": "Tentando {0} item(ns) com falha…"
+  },
+  "stRetryFailedDone": {
+    "message": "Concluído — {0} salvos, {1} ainda falham."
   }
 }

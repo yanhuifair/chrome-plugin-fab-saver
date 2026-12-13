@@ -3,12 +3,12 @@
 import json, os, collections
 
 EN = {
-    "extName": "Fab Megascans Importer",
+    "extName": "Fab Saver",
     "extDesc": "Bulk-add every free Quixel Megascans listing (or all free Fab assets) to your Fab library.",
-    "panelTitle": "Megascans Importer",
+    "panelTitle": "Fab Saver",
 
     "added": "Added",
-    "owned": "Owned",
+    "owned": "Saved",
     "failed": "Failed",
 
     "start": "Start import",
@@ -36,7 +36,6 @@ EN = {
 
     "hintLogin": "Open and sign in to fab.com first.",
     "hintNoScript": "Script not found on this page — reload fab.com and retry.",
-    "hintNote": "Needs a signed-in fab.com tab kept in the foreground.",
     "collapse": "Collapse",
     "expand": "Expand",
 
@@ -57,10 +56,10 @@ EN = {
 LOC = collections.OrderedDict()
 
 LOC["zh_CN"] = {
-    "extName": "Fab Megascans 批量入库",
+    "extName": "Fab Saver",
     "extDesc": "把 Quixel Megascans（或全站）免费资源批量加入你的 Fab 库：边扫边入库、限速自适应、断点续传。",
-    "panelTitle": "Megascans 入库",
-    "added": "已入库", "owned": "已拥有", "failed": "失败",
+    "panelTitle": "Fab Saver",
+    "added": "已入库", "owned": "已保存", "failed": "失败",
     "start": "开始入库", "resume": "继续入库", "pause": "暂停",
     "reset": "重置进度", "resetConfirm": "清空扫描进度并从头开始？",
     "scopeLabel": "范围", "rateLabel": "速率", "rateUnit": "条 / 分钟",
@@ -72,7 +71,6 @@ LOC["zh_CN"] = {
     "etaMin": "余 {0} 分钟", "etaHM": "余 {0} 小时 {1} 分",
     "hintLogin": "请先打开并登录 fab.com 页面，再从这里点开始。",
     "hintNoScript": "页面里没找到脚本，请刷新 fab.com 页面后重试。",
-    "hintNote": "需 fab.com 已登录，并保持该标签页在前台（后台标签会被 Chrome 降速）。",
     "collapse": "折叠", "expand": "展开",
     "stReading": "读取登录状态…",
     "stRateLimited": "被限速（{0}），暂停 {1} 秒，之后 {2} 条/分",
@@ -88,10 +86,10 @@ LOC["zh_CN"] = {
 }
 
 LOC["zh_TW"] = {
-    "extName": "Fab Megascans 批次入庫",
+    "extName": "Fab Saver",
     "extDesc": "把 Quixel Megascans（或全站）免費資源批次加入你的 Fab 庫：邊掃邊入庫、限速自動調整、可續傳。",
-    "panelTitle": "Megascans 入庫",
-    "added": "已入庫", "owned": "已擁有", "failed": "失敗",
+    "panelTitle": "Fab Saver",
+    "added": "已入庫", "owned": "已儲存", "failed": "失敗",
     "start": "開始入庫", "resume": "繼續入庫", "pause": "暫停",
     "reset": "重設進度", "resetConfirm": "清除掃描進度並從頭開始？",
     "scopeLabel": "範圍", "rateLabel": "速率", "rateUnit": "筆 / 分鐘",
@@ -103,7 +101,6 @@ LOC["zh_TW"] = {
     "etaMin": "剩 {0} 分鐘", "etaHM": "剩 {0} 小時 {1} 分",
     "hintLogin": "請先開啟並登入 fab.com 頁面，再從這裡開始。",
     "hintNoScript": "頁面找不到腳本，請重新整理 fab.com 後再試。",
-    "hintNote": "需 fab.com 已登入，並讓該分頁保持在前景（背景分頁會被 Chrome 降速）。",
     "collapse": "收合", "expand": "展開",
     "stReading": "讀取登入狀態…",
     "stRateLimited": "被限速（{0}），暫停 {1} 秒，之後 {2} 筆/分",
@@ -119,10 +116,10 @@ LOC["zh_TW"] = {
 }
 
 LOC["ja"] = {
-    "extName": "Fab Megascans 一括追加",
+    "extName": "Fab Saver",
     "extDesc": "Quixel Megascans（または Fab 全体）の無料アセットをまとめて Fab ライブラリに追加します。",
-    "panelTitle": "Megascans 追加",
-    "added": "追加済み", "owned": "所有済み", "failed": "失敗",
+    "panelTitle": "Fab Saver",
+    "added": "追加済み", "owned": "保存済み", "failed": "失敗",
     "start": "開始", "resume": "再開", "pause": "一時停止",
     "reset": "進捗をリセット", "resetConfirm": "スキャン進捗を消して最初からやり直しますか？",
     "scopeLabel": "範囲", "rateLabel": "速度", "rateUnit": "件 / 分",
@@ -134,7 +131,6 @@ LOC["ja"] = {
     "etaMin": "残り約 {0} 分", "etaHM": "残り約 {0} 時間 {1} 分",
     "hintLogin": "先に fab.com を開いてログインしてから開始してください。",
     "hintNoScript": "ページにスクリプトが見つかりません。fab.com を再読み込みしてください。",
-    "hintNote": "fab.com にログインし、このタブを前面に保ってください（背景では速度が落ちます）。",
     "collapse": "折りたたむ", "expand": "展開する",
     "stReading": "ログイン状態を確認中…",
     "stRateLimited": "レート制限（{0}）。{1} 秒待機し、{2}/分に減速します。",
@@ -150,10 +146,10 @@ LOC["ja"] = {
 }
 
 LOC["ko"] = {
-    "extName": "Fab Megascans 일괄 추가",
+    "extName": "Fab Saver",
     "extDesc": "Quixel Megascans(또는 Fab 전체) 무료 애셋을 한 번에 Fab 라이브러리에 추가합니다.",
-    "panelTitle": "Megascans 추가",
-    "added": "추가됨", "owned": "보유 중", "failed": "실패",
+    "panelTitle": "Fab Saver",
+    "added": "추가됨", "owned": "저장됨", "failed": "실패",
     "start": "시작", "resume": "계속", "pause": "일시정지",
     "reset": "진행 초기화", "resetConfirm": "스캔 진행을 지우고 처음부터 시작할까요?",
     "scopeLabel": "범위", "rateLabel": "속도", "rateUnit": "개 / 분",
@@ -165,7 +161,6 @@ LOC["ko"] = {
     "etaMin": "약 {0}분 남음", "etaHM": "약 {0}시간 {1}분 남음",
     "hintLogin": "먼저 fab.com을 열고 로그인한 뒤 시작하세요.",
     "hintNoScript": "페이지에서 스크립트를 찾지 못했습니다. fab.com을 새로고침하세요.",
-    "hintNote": "fab.com 로그인 상태에서 이 탭을 전면에 두세요(백그라운드에서는 느려집니다).",
     "collapse": "접기", "expand": "펼치기",
     "stReading": "로그인 상태 확인 중…",
     "stRateLimited": "속도 제한({0}). {1}초 대기 후 {2}/분으로 낮춥니다.",
@@ -181,10 +176,10 @@ LOC["ko"] = {
 }
 
 LOC["fr"] = {
-    "extName": "Importateur Megascans Fab",
+    "extName": "Fab Saver",
     "extDesc": "Ajoute en masse tous les assets gratuits Quixel Megascans (ou tout Fab) à votre bibliothèque Fab.",
-    "panelTitle": "Import Megascans",
-    "added": "Ajoutés", "owned": "Possédés", "failed": "Échecs",
+    "panelTitle": "Fab Saver",
+    "added": "Ajoutés", "owned": "Enregistrés", "failed": "Échecs",
     "start": "Démarrer", "resume": "Reprendre", "pause": "Pause",
     "reset": "Réinitialiser", "resetConfirm": "Effacer la progression du scan et recommencer ?",
     "scopeLabel": "Portée", "rateLabel": "Débit", "rateUnit": "/ min",
@@ -196,7 +191,6 @@ LOC["fr"] = {
     "etaMin": "~{0} min restantes", "etaHM": "~{0} h {1} min restantes",
     "hintLogin": "Ouvrez et connectez-vous à fab.com d'abord.",
     "hintNoScript": "Script introuvable sur la page — rechargez fab.com.",
-    "hintNote": "Nécessite un onglet fab.com connecté au premier plan.",
     "collapse": "Réduire", "expand": "Développer",
     "stReading": "Vérification de la connexion…",
     "stRateLimited": "Débit limité ({0}). Pause de {1} s, puis {2}/min.",
@@ -212,10 +206,10 @@ LOC["fr"] = {
 }
 
 LOC["de"] = {
-    "extName": "Fab Megascans Import",
+    "extName": "Fab Saver",
     "extDesc": "Fügt alle kostenlosen Quixel-Megascans-Listings (oder alle Gratis-Assets von Fab) gesammelt zur Fab-Bibliothek hinzu.",
-    "panelTitle": "Megascans Import",
-    "added": "Hinzugefügt", "owned": "Vorhanden", "failed": "Fehler",
+    "panelTitle": "Fab Saver",
+    "added": "Hinzugefügt", "owned": "Gespeichert", "failed": "Fehler",
     "start": "Starten", "resume": "Fortsetzen", "pause": "Pause",
     "reset": "Fortschritt löschen", "resetConfirm": "Scanfortschritt löschen und neu beginnen?",
     "scopeLabel": "Umfang", "rateLabel": "Rate", "rateUnit": "/ Min.",
@@ -227,7 +221,6 @@ LOC["de"] = {
     "etaMin": "ca. {0} Min. übrig", "etaHM": "ca. {0} Std. {1} Min. übrig",
     "hintLogin": "Zuerst fab.com öffnen und anmelden.",
     "hintNoScript": "Skript nicht auf der Seite gefunden — fab.com neu laden.",
-    "hintNote": "Erfordert einen angemeldeten fab.com-Tab im Vordergrund.",
     "collapse": "Einklappen", "expand": "Ausklappen",
     "stReading": "Anmeldung wird geprüft…",
     "stRateLimited": "Ratenlimit ({0}). Pause {1}s, dann {2}/Min.",
@@ -243,10 +236,10 @@ LOC["de"] = {
 }
 
 LOC["es"] = {
-    "extName": "Importador de Megascans",
+    "extName": "Fab Saver",
     "extDesc": "Añade en bloque todos los recursos gratuitos de Quixel Megascans (o de todo Fab) a tu biblioteca de Fab.",
-    "panelTitle": "Importar Megascans",
-    "added": "Añadidos", "owned": "En biblioteca", "failed": "Fallos",
+    "panelTitle": "Fab Saver",
+    "added": "Añadidos", "owned": "Guardados", "failed": "Fallos",
     "start": "Iniciar", "resume": "Continuar", "pause": "Pausar",
     "reset": "Reiniciar progreso", "resetConfirm": "¿Borrar el progreso del escaneo y empezar de cero?",
     "scopeLabel": "Alcance", "rateLabel": "Ritmo", "rateUnit": "/ min",
@@ -258,7 +251,6 @@ LOC["es"] = {
     "etaMin": "~{0} min restantes", "etaHM": "~{0} h {1} min restantes",
     "hintLogin": "Abre e inicia sesión en fab.com primero.",
     "hintNoScript": "No se encontró el script en la página — recarga fab.com.",
-    "hintNote": "Requiere una pestaña de fab.com con sesión iniciada en primer plano.",
     "collapse": "Contraer", "expand": "Expandir",
     "stReading": "Comprobando sesión…",
     "stRateLimited": "Límite de peticiones ({0}). Pausa de {1} s, luego {2}/min.",
@@ -274,10 +266,10 @@ LOC["es"] = {
 }
 
 LOC["pt_BR"] = {
-    "extName": "Importador de Megascans",
+    "extName": "Fab Saver",
     "extDesc": "Adiciona em massa todos os assets gratuitos do Quixel Megascans (ou de todo o Fab) à sua biblioteca do Fab.",
-    "panelTitle": "Importar Megascans",
-    "added": "Adicionados", "owned": "Na biblioteca", "failed": "Falhas",
+    "panelTitle": "Fab Saver",
+    "added": "Adicionados", "owned": "Salvos", "failed": "Falhas",
     "start": "Iniciar", "resume": "Continuar", "pause": "Pausar",
     "reset": "Zerar progresso", "resetConfirm": "Limpar o progresso da varredura e começar de novo?",
     "scopeLabel": "Escopo", "rateLabel": "Ritmo", "rateUnit": "/ min",
@@ -289,7 +281,6 @@ LOC["pt_BR"] = {
     "etaMin": "~{0} min restantes", "etaHM": "~{0} h {1} min restantes",
     "hintLogin": "Abra e entre no fab.com primeiro.",
     "hintNoScript": "Script não encontrado na página — recarregue o fab.com.",
-    "hintNote": "Requer uma aba do fab.com logada em primeiro plano.",
     "collapse": "Recolher", "expand": "Expandir",
     "stReading": "Verificando login…",
     "stRateLimited": "Limite de requisições ({0}). Pausa de {1}s, depois {2}/min.",
@@ -305,10 +296,10 @@ LOC["pt_BR"] = {
 }
 
 LOC["ru"] = {
-    "extName": "Импорт Megascans для Fab",
+    "extName": "Fab Saver",
     "extDesc": "Массово добавляет все бесплатные ресурсы Quixel Megascans (или всего Fab) в вашу библиотеку Fab.",
-    "panelTitle": "Импорт Megascans",
-    "added": "Добавлено", "owned": "В библиотеке", "failed": "Ошибки",
+    "panelTitle": "Fab Saver",
+    "added": "Добавлено", "owned": "Сохранено", "failed": "Ошибки",
     "start": "Начать", "resume": "Продолжить", "pause": "Пауза",
     "reset": "Сбросить прогресс", "resetConfirm": "Очистить прогресс сканирования и начать заново?",
     "scopeLabel": "Охват", "rateLabel": "Скорость", "rateUnit": "/ мин",
@@ -320,7 +311,6 @@ LOC["ru"] = {
     "etaMin": "осталось ~{0} мин", "etaHM": "осталось ~{0} ч {1} мин",
     "hintLogin": "Сначала откройте fab.com и войдите в аккаунт.",
     "hintNoScript": "Скрипт не найден на странице — перезагрузите fab.com.",
-    "hintNote": "Нужна вкладка fab.com с выполненным входом на переднем плане.",
     "collapse": "Свернуть", "expand": "Развернуть",
     "stReading": "Проверка входа…",
     "stRateLimited": "Ограничение запросов ({0}). Пауза {1} с, затем {2}/мин.",
@@ -336,10 +326,10 @@ LOC["ru"] = {
 }
 
 LOC["it"] = {
-    "extName": "Importatore Megascans",
+    "extName": "Fab Saver",
     "extDesc": "Aggiunge in blocco tutte le risorse gratuite di Quixel Megascans (o di tutto Fab) alla tua libreria Fab.",
-    "panelTitle": "Importa Megascans",
-    "added": "Aggiunti", "owned": "Posseduti", "failed": "Errori",
+    "panelTitle": "Fab Saver",
+    "added": "Aggiunti", "owned": "Salvati", "failed": "Errori",
     "start": "Avvia", "resume": "Riprendi", "pause": "Pausa",
     "reset": "Azzera progresso", "resetConfirm": "Cancellare il progresso della scansione e ricominciare?",
     "scopeLabel": "Ambito", "rateLabel": "Velocità", "rateUnit": "/ min",
@@ -351,7 +341,6 @@ LOC["it"] = {
     "etaMin": "~{0} min rimasti", "etaHM": "~{0} h {1} min rimasti",
     "hintLogin": "Apri e accedi a fab.com prima.",
     "hintNoScript": "Script non trovato nella pagina — ricarica fab.com.",
-    "hintNote": "Richiede una scheda fab.com con accesso in primo piano.",
     "collapse": "Comprimi", "expand": "Espandi",
     "stReading": "Verifica accesso…",
     "stRateLimited": "Limite di richieste ({0}). Pausa di {1} s, poi {2}/min.",
@@ -367,10 +356,10 @@ LOC["it"] = {
 }
 
 LOC["pl"] = {
-    "extName": "Importer Megascans",
+    "extName": "Fab Saver",
     "extDesc": "Zbiorczo dodaje wszystkie darmowe zasoby Quixel Megascans (lub całego Fab) do Twojej biblioteki Fab.",
-    "panelTitle": "Import Megascans",
-    "added": "Dodane", "owned": "Posiadane", "failed": "Błędy",
+    "panelTitle": "Fab Saver",
+    "added": "Dodane", "owned": "Zapisane", "failed": "Błędy",
     "start": "Start", "resume": "Wznów", "pause": "Pauza",
     "reset": "Wyczyść postęp", "resetConfirm": "Wyczyścić postęp skanowania i zacząć od nowa?",
     "scopeLabel": "Zakres", "rateLabel": "Tempo", "rateUnit": "/ min",
@@ -382,7 +371,6 @@ LOC["pl"] = {
     "etaMin": "pozostało ~{0} min", "etaHM": "pozostało ~{0} godz. {1} min",
     "hintLogin": "Najpierw otwórz fab.com i się zaloguj.",
     "hintNoScript": "Nie znaleziono skryptu na stronie — odśwież fab.com.",
-    "hintNote": "Wymaga zalogowanej karty fab.com na pierwszym planie.",
     "collapse": "Zwiń", "expand": "Rozwiń",
     "stReading": "Sprawdzanie logowania…",
     "stRateLimited": "Limit zapytań ({0}). Pauza {1} s, potem {2}/min.",
@@ -398,10 +386,10 @@ LOC["pl"] = {
 }
 
 LOC["tr"] = {
-    "extName": "Megascans İçe Aktarıcı",
+    "extName": "Fab Saver",
     "extDesc": "Tüm ücretsiz Quixel Megascans (veya Fab geneli) varlıklarını topluca Fab kitaplığınıza ekler.",
-    "panelTitle": "Megascans Aktar",
-    "added": "Eklendi", "owned": "Kütüphanede", "failed": "Hatalar",
+    "panelTitle": "Fab Saver",
+    "added": "Eklendi", "owned": "Kaydedilen", "failed": "Hatalar",
     "start": "Başlat", "resume": "Devam", "pause": "Duraklat",
     "reset": "İlerlemeyi sıfırla", "resetConfirm": "Tarama ilerlemesi silinip baştan başlansın mı?",
     "scopeLabel": "Kapsam", "rateLabel": "Hız", "rateUnit": "/ dk",
@@ -413,7 +401,6 @@ LOC["tr"] = {
     "etaMin": "~{0} dk kaldı", "etaHM": "~{0} sa {1} dk kaldı",
     "hintLogin": "Önce fab.com'u açıp giriş yapın.",
     "hintNoScript": "Sayfada betik bulunamadı — fab.com'u yenileyin.",
-    "hintNote": "Ön planda oturum açılmış bir fab.com sekmesi gerekir.",
     "collapse": "Daralt", "expand": "Genişlet",
     "stReading": "Oturum kontrol ediliyor…",
     "stRateLimited": "Hız sınırı ({0}). {1} sn bekleyip {2}/dk hızına inilecek.",
@@ -441,6 +428,185 @@ LOC["ru"]["skippedPaid"] = "пропущено платных: {0}"
 LOC["it"]["skippedPaid"] = "non gratuiti saltati: {0}"
 LOC["pl"]["skippedPaid"] = "pominięto płatne: {0}"
 LOC["tr"]["skippedPaid"] = "ücretsiz olmayan atlandı: {0}"
+
+# 失败重试状态提示（{0}=当前第几次, {1}=最大重试次数）
+EN["stRetry"] = "Failed — retrying ({0}/{1})…"
+EN["stRetryFailed"] = "Still failed after {0} retries — skipped."
+LOC["zh_CN"]["stRetry"] = "失败，正在重试（{0}/{1}）…"
+LOC["zh_CN"]["stRetryFailed"] = "重试 {0} 次后仍失败，已跳过"
+LOC["zh_TW"]["stRetry"] = "失敗，正在重試（{0}/{1}）…"
+LOC["zh_TW"]["stRetryFailed"] = "重試 {0} 次後仍失敗，已略過"
+LOC["ja"]["stRetry"] = "失敗 — 再試行中（{0}/{1}）…"
+LOC["ja"]["stRetryFailed"] = "{0} 回再試行しても失敗、スキップ"
+LOC["ko"]["stRetry"] = "실패 — 재시도 중({0}/{1})…"
+LOC["ko"]["stRetryFailed"] = "{0}회 재시도 후 실패, 건너뜀"
+LOC["fr"]["stRetry"] = "Échec — nouvel essai ({0}/{1})…"
+LOC["fr"]["stRetryFailed"] = "Échec après {0} tentatives — ignoré."
+LOC["de"]["stRetry"] = "Fehlgeschlagen — erneuter Versuch ({0}/{1})…"
+LOC["de"]["stRetryFailed"] = "Nach {0} Versuchen weiterhin fehlgeschlagen — übersprungen."
+LOC["es"]["stRetry"] = "Error — reintentando ({0}/{1})…"
+LOC["es"]["stRetryFailed"] = "Sigue fallando tras {0} reintentos — omitido."
+LOC["pt_BR"]["stRetry"] = "Falha — tentando novamente ({0}/{1})…"
+LOC["pt_BR"]["stRetryFailed"] = "Ainda falhou após {0} tentativas — ignorado."
+LOC["ru"]["stRetry"] = "Ошибка — повтор ({0}/{1})…"
+LOC["ru"]["stRetryFailed"] = "Всё ещё ошибка после {0} попыток — пропущено."
+LOC["it"]["stRetry"] = "Errore — nuovo tentativo ({0}/{1})…"
+LOC["it"]["stRetryFailed"] = "Ancora fallito dopo {0} tentativi — saltato."
+LOC["pl"]["stRetry"] = "Błąd — ponowna próba ({0}/{1})…"
+LOC["pl"]["stRetryFailed"] = "Nadal błąd po {0} próbach — pominięto."
+LOC["tr"]["stRetry"] = "Başarısız — yeniden deneniyor ({0}/{1})…"
+LOC["tr"]["stRetryFailed"] = "{0} deneme sonra hâlâ başarısız — atlandı."
+
+# 限时免费统计注记（{0}=数量）
+EN["limitedFree"] = "incl. {0} limited-time free"
+LOC["zh_CN"]["limitedFree"] = "含限时免费 {0} 个"
+LOC["zh_TW"]["limitedFree"] = "含限時免費 {0} 個"
+LOC["ja"]["limitedFree"] = "期間限定無料 {0} 件 포함"
+LOC["ko"]["limitedFree"] = "기간 한정 무료 {0}개 포함"
+LOC["fr"]["limitedFree"] = "dont {0} gratuits temporaires"
+LOC["de"]["limitedFree"] = "inkl. {0} zeitlich begrenzt kostenlos"
+LOC["es"]["limitedFree"] = "incl. {0} gratis por tiempo limitado"
+LOC["pt_BR"]["limitedFree"] = "incl. {0} grátis por tempo limitado"
+LOC["ru"]["limitedFree"] = "вкл. {0} бесплатно по акции"
+LOC["it"]["limitedFree"] = "incl. {0} gratuiti a tempo limitato"
+LOC["pl"]["limitedFree"] = "w tym {0} darmowych czasowo"
+LOC["tr"]["limitedFree"] = "ücretsiz {0} geçici ürün dahil"
+
+# 面板显示开关
+EN["showPanel"] = "Show panel on fab.com"
+EN["showPanelHint"] = "Uncheck to hide the floating panel on the page (the toolbar popup still works)."
+EN["hidePanel"] = "Hide panel"
+LOC["zh_CN"]["showPanel"] = "在网页中显示面板"
+LOC["zh_CN"]["showPanelHint"] = "取消勾选可隐藏 fab.com 页面上的浮窗面板（工具栏弹窗仍可用）"
+LOC["zh_CN"]["hidePanel"] = "隐藏面板"
+LOC["zh_TW"]["showPanel"] = "在網頁中顯示面板"
+LOC["zh_TW"]["showPanelHint"] = "取消勾選可隱藏 fab.com 頁面上的浮動面板（工具列彈出視窗仍可用）"
+LOC["zh_TW"]["hidePanel"] = "隱藏面板"
+LOC["ja"]["showPanel"] = "fab.com にパネルを表示"
+LOC["ja"]["showPanelHint"] = "オフにするとページのフローティングパネルを非表示にします（ツールバーのポップアップは利用可）。"
+LOC["ja"]["hidePanel"] = "パネルを隠す"
+LOC["ko"]["showPanel"] = "fab.com에 패널 표시"
+LOC["ko"]["showPanelHint"] = "선택 해제하면 페이지의 플로팅 패널을 숨깁니다(도구 모음 팝업은 계속 사용 가능)."
+LOC["ko"]["hidePanel"] = "패널 숨기기"
+LOC["fr"]["showPanel"] = "Afficher le panneau sur fab.com"
+LOC["fr"]["showPanelHint"] = "Décochez pour masquer le panneau flottant (le popup de la barre d'outils reste utilisable)."
+LOC["fr"]["hidePanel"] = "Masquer le panneau"
+LOC["de"]["showPanel"] = "Panel auf fab.com anzeigen"
+LOC["de"]["showPanelHint"] = "Abwählen, um das schwebende Panel auszublenden (Symbolleisten-Popup bleibt nutzbar)."
+LOC["de"]["hidePanel"] = "Panel ausblenden"
+LOC["es"]["showPanel"] = "Mostrar panel en fab.com"
+LOC["es"]["showPanelHint"] = "Desmarca para ocultar el panel flotante (la ventana de la barra de herramientas sigue funcionando)."
+LOC["es"]["hidePanel"] = "Ocultar panel"
+LOC["pt_BR"]["showPanel"] = "Mostrar painel no fab.com"
+LOC["pt_BR"]["showPanelHint"] = "Desmarque para ocultar o painel flutuante (o popup da barra de ferramentas continua funcionando)."
+LOC["pt_BR"]["hidePanel"] = "Ocultar painel"
+LOC["ru"]["showPanel"] = "Показывать панель на fab.com"
+LOC["ru"]["showPanelHint"] = "Снимите флажок, чтобы скрыть плавающую панель (всплывающее окно на панели инструментов остаётся доступным)."
+LOC["ru"]["hidePanel"] = "Скрыть панель"
+LOC["it"]["showPanel"] = "Mostra pannello su fab.com"
+LOC["it"]["showPanelHint"] = "Deseleziona per nascondere il pannello flottante (il popup della barra degli strumenti resta utilizzabile)."
+LOC["it"]["hidePanel"] = "Nascondi pannello"
+LOC["pl"]["showPanel"] = "Pokaż panel na fab.com"
+LOC["pl"]["showPanelHint"] = "Odznacz, aby ukryć pływający panel (popup na pasku narzędzi pozostaje dostępny)."
+LOC["pl"]["hidePanel"] = "Ukryj panel"
+LOC["tr"]["showPanel"] = "fab.com'da paneli göster"
+LOC["tr"]["showPanelHint"] = "Yüzen paneli gizlemek için işareti kaldırın (araç çubuğu açılır penceresi çalışmaya devam eder)."
+LOC["tr"]["hidePanel"] = "Paneli gizle"
+
+# 后台保活开关
+EN["keepAlive"] = "Keep tab active in background"
+EN["keepAliveHint"] = "Plays silent audio so Chrome won't slow the import when you switch tabs. Requires the Fab tab to stay open."
+LOC["zh_CN"]["keepAlive"] = "后台保活（切标签页不降速）"
+LOC["zh_CN"]["keepAliveHint"] = "播放静音音频，切到别的标签页时入库也不降速。需保持 Fab 标签页打开。关掉 Chrome 后仍会停止。"
+LOC["zh_TW"]["keepAlive"] = "背景保活（切分頁不降速）"
+LOC["zh_TW"]["keepAliveHint"] = "播放靜音音訊，切到其他分頁時入庫也不降速。需保持 Fab 分頁開啟。"
+LOC["ja"]["keepAlive"] = "バックグラウンド維持"
+LOC["ja"]["keepAliveHint"] = "静かな音声を再生し、タブを切り替えても処理を高速に保ちます。Fab タブを開いたままにしてください。"
+LOC["ko"]["keepAlive"] = "백그라운드 유지"
+LOC["ko"]["keepAliveHint"] = "무음 오디오를 재생해 탭을 전환해도 속도가 떨어지지 않습니다. Fab 탭을 열어 두세요."
+LOC["fr"]["keepAlive"] = "Maintenir l'onglet actif"
+LOC["fr"]["keepAliveHint"] = "Joue un audio silencieux pour éviter le ralentissement en arrière-plan. Gardez l'onglet Fab ouvert."
+LOC["de"]["keepAlive"] = "Tab im Hintergrund aktiv halten"
+LOC["de"]["keepAliveHint"] = "Spielt stummes Audio ab, damit der Import beim Tab-Wechsel nicht verlangsamt wird. Fab-Tab offen lassen."
+LOC["es"]["keepAlive"] = "Mantener pestaña activa"
+LOC["es"]["keepAliveHint"] = "Reproduce audio silencioso para evitar la ralentización al cambiar de pestaña. Mantén la pestaña de Fab abierta."
+LOC["pt_BR"]["keepAlive"] = "Manter aba ativa em segundo plano"
+LOC["pt_BR"]["keepAliveHint"] = "Reproduz áudio silencioso para não desacelerar ao trocar de aba. Mantenha a aba do Fab aberta."
+LOC["ru"]["keepAlive"] = "Держать вкладку активной"
+LOC["ru"]["keepAliveHint"] = "Воспроизводит тихий звук, чтобы импорт не замедлялся в фоне. Держите вкладку Fab открытой."
+LOC["it"]["keepAlive"] = "Mantieni scheda attiva"
+LOC["it"]["keepAliveHint"] = "Riproduce audio silenzioso per non rallentare il cambio scheda. Tieni aperta la scheda Fab."
+LOC["pl"]["keepAlive"] = "Utrzymuj kartę aktywną"
+LOC["pl"]["keepAliveHint"] = "Odtwarza cichy dźwięk, by import nie zwalniał w tle. Pozostaw kartę Fab otwartą."
+LOC["tr"]["keepAlive"] = "Sekmeyi arka planda etkin tut"
+LOC["tr"]["keepAliveHint"] = "Sekme değiştirince içe aktarmanın yavaşlamaması için sessiz ses çalar. Fab sekmesini açık tutun."
+
+# 手动重试失败
+EN["retryFailed"] = "Retry failed"
+EN["retryFailedCount"] = "Retry failed ({0})"
+EN["retryFailedHint"] = "Retry all failed items"
+EN["stRetryFailedRun"] = "Retrying {0} failed item(s)…"
+EN["stRetryFailedDone"] = "Retry done — {0} saved, {1} still failed."
+LOC["zh_CN"]["retryFailed"] = "重试失败"
+LOC["zh_CN"]["retryFailedCount"] = "重试失败（{0}）"
+LOC["zh_CN"]["retryFailedHint"] = "重新尝试所有失败的资源"
+LOC["zh_CN"]["stRetryFailedRun"] = "正在重试 {0} 个失败资源…"
+LOC["zh_CN"]["stRetryFailedDone"] = "重试完成：{0} 个已保存，{1} 个仍失败"
+LOC["zh_TW"]["retryFailed"] = "重試失敗"
+LOC["zh_TW"]["retryFailedCount"] = "重試失敗（{0}）"
+LOC["zh_TW"]["retryFailedHint"] = "重新嘗試所有失敗的資源"
+LOC["zh_TW"]["stRetryFailedRun"] = "正在重試 {0} 個失敗資源…"
+LOC["zh_TW"]["stRetryFailedDone"] = "重試完成：{0} 個已儲存，{1} 個仍失敗"
+LOC["ja"]["retryFailed"] = "失敗を再試行"
+LOC["ja"]["retryFailedCount"] = "失敗を再試行（{0}）"
+LOC["ja"]["retryFailedHint"] = "失敗したすべての項目を再試行"
+LOC["ja"]["stRetryFailedRun"] = "{0} 件の失敗を再試行中…"
+LOC["ja"]["stRetryFailedDone"] = "再試行完了：{0} 件保存、{1} 件仍失敗"
+LOC["ko"]["retryFailed"] = "실패 재시도"
+LOC["ko"]["retryFailedCount"] = "실패 재시도({0})"
+LOC["ko"]["retryFailedHint"] = "실패한 항목 모두 다시 시도"
+LOC["ko"]["stRetryFailedRun"] = "실패 {0}개 재시도 중…"
+LOC["ko"]["stRetryFailedDone"] = "재시도 완료 — {0}개 저장, {1}개 실패."
+LOC["fr"]["retryFailed"] = "Réessayer les échecs"
+LOC["fr"]["retryFailedCount"] = "Réessayer ({0})"
+LOC["fr"]["retryFailedHint"] = "Réessayer tous les éléments en échec"
+LOC["fr"]["stRetryFailedRun"] = "Nouvel essai de {0} élément(s) en échec…"
+LOC["fr"]["stRetryFailedDone"] = "Terminé — {0} enregistrés, {1} encore en échec."
+LOC["de"]["retryFailed"] = "Fehler wiederholen"
+LOC["de"]["retryFailedCount"] = "Fehler wiederholen ({0})"
+LOC["de"]["retryFailedHint"] = "Alle fehlgeschlagenen erneut versuchen"
+LOC["de"]["stRetryFailedRun"] = "{0} fehlgeschlagene werden wiederholt…"
+LOC["de"]["stRetryFailedDone"] = "Fertig — {0} gespeichert, {1} weiterhin fehlgeschlagen."
+LOC["es"]["retryFailed"] = "Reintentar fallidos"
+LOC["es"]["retryFailedCount"] = "Reintentar fallidos ({0})"
+LOC["es"]["retryFailedHint"] = "Reintentar todos los elementos fallidos"
+LOC["es"]["stRetryFailedRun"] = "Reintentando {0} elemento(s) fallidos…"
+LOC["es"]["stRetryFailedDone"] = "Hecho — {0} guardados, {1} siguen fallando."
+LOC["pt_BR"]["retryFailed"] = "Tentar falhas"
+LOC["pt_BR"]["retryFailedCount"] = "Tentar falhas ({0})"
+LOC["pt_BR"]["retryFailedHint"] = "Tentar novamente todos os itens com falha"
+LOC["pt_BR"]["stRetryFailedRun"] = "Tentando {0} item(ns) com falha…"
+LOC["pt_BR"]["stRetryFailedDone"] = "Concluído — {0} salvos, {1} ainda falham."
+LOC["ru"]["retryFailed"] = "Повторить ошибки"
+LOC["ru"]["retryFailedCount"] = "Повторить ошибки ({0})"
+LOC["ru"]["retryFailedHint"] = "Повторить все неудачные элементы"
+LOC["ru"]["stRetryFailedRun"] = "Повтор {0} неудачных элементов…"
+LOC["ru"]["stRetryFailedDone"] = "Готово — {0} сохранено, {1} всё ещё с ошибкой."
+LOC["it"]["retryFailed"] = "Riprova falliti"
+LOC["it"]["retryFailedCount"] = "Riprova falliti ({0})"
+LOC["it"]["retryFailedHint"] = "Riprova tutti gli elementi falliti"
+LOC["it"]["stRetryFailedRun"] = "Nuovo tentativo di {0} elemento/i fallito/i…"
+LOC["it"]["stRetryFailedDone"] = "Fatto — {0} salvati, {1} ancora falliti."
+LOC["pl"]["retryFailed"] = "Ponów nieudane"
+LOC["pl"]["retryFailedCount"] = "Ponów nieudane ({0})"
+LOC["pl"]["retryFailedHint"] = "Ponów próbę wszystkich nieudanych"
+LOC["pl"]["stRetryFailedRun"] = "Ponawianie {0} nieudanych…"
+LOC["pl"]["stRetryFailedDone"] = "Gotowe — {0} zapisane, {1} nadal nieudane."
+LOC["tr"]["retryFailed"] = "Başarısızları yeniden dene"
+LOC["tr"]["retryFailedCount"] = "Başarısızları yeniden dene ({0})"
+LOC["tr"]["retryFailedHint"] = "Tüm başarısız öğeleri yeniden dene"
+LOC["tr"]["stRetryFailedRun"] = "{0} başarısız öğe yeniden deneniyor…"
+LOC["tr"]["stRetryFailedDone"] = "Tamam — {0} kaydedilen, {1} hâlâ başarısız."
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 root = os.path.join(BASE, "_locales")

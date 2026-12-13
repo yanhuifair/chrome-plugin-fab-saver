@@ -1,18 +1,18 @@
 {
   "extName": {
-    "message": "Fab Megascans 일괄 추가"
+    "message": "Fab Saver"
   },
   "extDesc": {
     "message": "Quixel Megascans(또는 Fab 전체) 무료 애셋을 한 번에 Fab 라이브러리에 추가합니다."
   },
   "panelTitle": {
-    "message": "Megascans 추가"
+    "message": "Fab Saver"
   },
   "added": {
     "message": "추가됨"
   },
   "owned": {
-    "message": "보유 중"
+    "message": "저장됨"
   },
   "failed": {
     "message": "실패"
@@ -80,9 +80,6 @@
   "hintNoScript": {
     "message": "페이지에서 스크립트를 찾지 못했습니다. fab.com을 새로고침하세요."
   },
-  "hintNote": {
-    "message": "fab.com 로그인 상태에서 이 탭을 전면에 두세요(백그라운드에서는 느려집니다)."
-  },
   "collapse": {
     "message": "접기"
   },
@@ -127,5 +124,44 @@
   },
   "skippedPaid": {
     "message": "무료 아님 {0}개 건너뜀"
+  },
+  "stRetry": {
+    "message": "실패 — 재시도 중({0}/{1})…"
+  },
+  "stRetryFailed": {
+    "message": "{0}회 재시도 후 실패, 건너뜀"
+  },
+  "limitedFree": {
+    "message": "기간 한정 무료 {0}개 포함"
+  },
+  "showPanel": {
+    "message": "fab.com에 패널 표시"
+  },
+  "showPanelHint": {
+    "message": "선택 해제하면 페이지의 플로팅 패널을 숨깁니다(도구 모음 팝업은 계속 사용 가능)."
+  },
+  "hidePanel": {
+    "message": "패널 숨기기"
+  },
+  "keepAlive": {
+    "message": "백그라운드 유지"
+  },
+  "keepAliveHint": {
+    "message": "무음 오디오를 재생해 탭을 전환해도 속도가 떨어지지 않습니다. Fab 탭을 열어 두세요."
+  },
+  "retryFailed": {
+    "message": "실패 재시도"
+  },
+  "retryFailedCount": {
+    "message": "실패 재시도({0})"
+  },
+  "retryFailedHint": {
+    "message": "실패한 항목 모두 다시 시도"
+  },
+  "stRetryFailedRun": {
+    "message": "실패 {0}개 재시도 중…"
+  },
+  "stRetryFailedDone": {
+    "message": "재시도 완료 — {0}개 저장, {1}개 실패."
   }
 }

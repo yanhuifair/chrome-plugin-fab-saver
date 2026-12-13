@@ -53,23 +53,21 @@
 #fabmeg .fm-dot.done{background:var(--success)}
 #fabmeg .fm-ttl{font-size:12.5px;font-weight:600;color:var(--fg-1);white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis}
-#fabmeg .fm-mini{margin-left:auto;font-size:11px;color:var(--fg-2);
-  font-variant-numeric:tabular-nums;white-space:nowrap}
 #fabmeg .fm-ico{width:24px;height:24px;border:0;border-radius:var(--radius);background:none;
   color:var(--fg-2);cursor:pointer;font-size:13px;line-height:1;flex:0 0 auto;
   display:inline-flex;align-items:center;justify-content:center}
+#fabmeg #fm-fold{margin-left:auto}
 #fabmeg .fm-ico:hover{background:var(--fill-subdued-hover);color:var(--fg-1)}
 
 #fabmeg .fm-bd{padding:11px 12px 12px}
-#fabmeg .fm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#fabmeg .fm-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
 #fabmeg .fm-st{background:var(--fill-faint);border-radius:var(--radius);padding:6px 8px 5px;min-width:0}
 #fabmeg .fm-st b{display:block;font-size:15px;font-weight:600;line-height:1.2;
   color:var(--fg-1);font-variant-numeric:tabular-nums;white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis}
 #fabmeg .fm-st span{display:block;font-size:10.5px;color:var(--fg-2);margin-top:1px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#fabmeg .fm-st.add b{color:var(--accent)}
-#fabmeg .fm-st.add.zero b{color:var(--fg-3)}
+#fabmeg .fm-st.own b{color:#84e076}
 #fabmeg .fm-st.own.zero b{color:var(--fg-3)}
 #fabmeg .fm-st.err b{color:var(--critical)}
 #fabmeg .fm-st.err.zero b{color:var(--fg-3)}
@@ -105,7 +103,7 @@
 #fabmeg .fm-cfg .fm-rate em{font-style:normal;font-size:11px;color:var(--fg-2);white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis}
 
-#fabmeg .fm-acts{display:grid;grid-template-columns:1fr 32px;gap:6px;margin-top:10px}
+#fabmeg .fm-acts{display:grid;grid-template-columns:1fr 1fr 32px;gap:6px;margin-top:10px}
 #fabmeg .fm-acts button{height:30px;padding:0 10px;border:0;border-radius:var(--radius);
   font-size:12px;font-weight:500;color:var(--fg-1);background:var(--fill-subdued);
   cursor:pointer;transition:background .15s,color .15s;
@@ -116,6 +114,8 @@
 #fabmeg .fm-go:hover{background:var(--accent-2)!important}
 #fabmeg .fm-go:active{background:var(--color-background-fill-accent-primary-press,#33bfff)!important}
 #fabmeg .fm-reset{font-size:14px!important;line-height:1;padding:0!important}
+#fabmeg .fm-retry[disabled]{opacity:.4;cursor:default}
+#fabmeg .fm-retry[disabled]:hover{background:var(--fill-subdued)}
 
 #fabmeg.folded .fm-bd{display:none}
 #fabmeg.folded .fm-hd{border-bottom-color:transparent}
@@ -135,12 +135,11 @@
       '<div class="fm-hd" id="fm-hd">' +
         '<span class="fm-dot" id="fm-dot"></span>' +
         '<span class="fm-ttl" id="fm-ttl"></span>' +
-        '<span class="fm-mini" id="fm-mini"></span>' +
         '<button class="fm-ico" id="fm-fold"></button>' +
+        '<button class="fm-ico" id="fm-hide" title="\u9690\u85cf">\u00d7</button>' +
       '</div>' +
       '<div class="fm-bd" id="fm-bd">' +
         '<div class="fm-stats">' +
-          '<div class="fm-st add zero"><b id="fm-added">0</b><span id="fm-k-added"></span></div>' +
           '<div class="fm-st own zero"><b id="fm-owned">0</b><span id="fm-k-owned"></span></div>' +
           '<div class="fm-st err zero"><b id="fm-failed">0</b><span id="fm-k-failed"></span></div>' +
         '</div>' +
@@ -160,6 +159,7 @@
         '</div>' +
         '<div class="fm-acts">' +
           '<button class="fm-go" id="fm-go"></button>' +
+          '<button class="fm-retry" id="fm-retry"></button>' +
           '<button class="fm-reset" id="fm-reset">\u21ba</button>' +
         '</div>' +
       '</div>';
@@ -167,17 +167,16 @@
 
     const q = (sel) => el.querySelector(sel);
     const n = {
-      ttl: q("#fm-ttl"), dot: q("#fm-dot"), mini: q("#fm-mini"), fold: q("#fm-fold"),
-      added: q("#fm-added"), owned: q("#fm-owned"), failed: q("#fm-failed"),
-      kAdded: q("#fm-k-added"), kOwned: q("#fm-k-owned"), kFailed: q("#fm-k-failed"),
+      ttl: q("#fm-ttl"), dot: q("#fm-dot"), fold: q("#fm-fold"), hide: q("#fm-hide"),
+      owned: q("#fm-owned"), failed: q("#fm-failed"),
+      kOwned: q("#fm-k-owned"), kFailed: q("#fm-k-failed"),
       failedCard: el.querySelector(".fm-st.err"),
-      addedCard: el.querySelector(".fm-st.add"),
       ownedCard: el.querySelector(".fm-st.own"),
       fill: q("#fm-fill"), state: q("#fm-state"), eta: q("#fm-eta"), msg: q("#fm-msg"),
       scope: q("#fm-scope"), rate: q("#fm-rate"),
       kScope: q("#fm-k-scope"), kRate: q("#fm-k-rate"), kUnit: q("#fm-k-unit"),
       oMega: q("#fm-o-mega"), oAll: q("#fm-o-all"),
-      go: q("#fm-go"), reset: q("#fm-reset"),
+      go: q("#fm-go"), retry: q("#fm-retry"), reset: q("#fm-reset"),
     };
 
     let running = false;
@@ -186,7 +185,6 @@
     /* ---------- 静态文案（随站点语言变化重刷） ---------- */
     function applyStatic() {
       n.ttl.textContent = t("panelTitle");
-      n.kAdded.textContent = t("added");
       n.kOwned.textContent = t("owned");
       n.kFailed.textContent = t("failed");
       n.kScope.textContent = t("scopeLabel");
@@ -198,9 +196,11 @@
       const folded = el.classList.contains("folded");
       n.fold.textContent = folded ? "+" : "\u2013";
       n.fold.title = folded ? t("expand") : t("collapse");
+      n.hide.title = t("hidePanel");
     }
 
     n.go.onclick = () => (running ? h.onStop() : h.onStart());
+    n.retry.onclick = () => { if (!n.retry.disabled) h.onRetry && h.onRetry(); };
     n.reset.onclick = () => { if (confirm(t("resetConfirm"))) h.onReset(); };
     n.scope.onchange = () => h.onScope && h.onScope(n.scope.value);
     n.rate.onchange = () => {
@@ -214,6 +214,8 @@
       n.fold.textContent = folded ? "+" : "\u2013";
       n.fold.title = folded ? t("expand") : t("collapse");
     };
+    n.hide.title = t("hidePanel");
+    n.hide.onclick = () => { if (h.onHide) h.onHide(); };
 
     /* ---------- 拖动 ---------- */
     let drag = null;
@@ -253,15 +255,13 @@
       lastVm = vm;
       running = !!vm.running;
 
-      n.added.textContent = num(vm.added);
       n.owned.textContent = num(vm.owned);
       n.failed.textContent = num(vm.failed);
-      n.addedCard.classList.toggle("zero", !vm.added);
       n.ownedCard.classList.toggle("zero", !vm.owned);
       n.failedCard.classList.toggle("zero", !vm.failed);
 
       const target = vm.target || 23000;
-      const processed = (vm.added || 0) + (vm.owned || 0);
+      const processed = vm.progress || 0;
       const ratio = target ? processed / target : 0;
       n.fill.style.width = (ratio * 100).toFixed(1) + "%";
 
@@ -281,10 +281,11 @@
         : processed ? t("statePaused")
         : (vm.scanned ? t("stateIdleScanned", num(vm.scanned)) : t("stateIdle"));
 
-      n.mini.textContent = running ? num(vm.added) : "";
-      n.mini.style.display = running ? "" : "none";
-
       n.go.textContent = running ? t("pause") : (processed && !vm.done ? t("resume") : t("start"));
+      const pending = vm.failedPending || 0;
+      n.retry.textContent = pending ? t("retryFailedCount", num(pending)) : t("retryFailed");
+      n.retry.disabled = !pending || running;
+      n.retry.title = t("retryFailedHint");
 
       if (document.activeElement !== n.scope) n.scope.value = vm.scope || "megascans";
       if (document.activeElement !== n.rate) n.rate.value = running ? (vm.rateNow || vm.rate) : vm.rate;
@@ -297,6 +298,7 @@
       values: () => ({ scope: n.scope.value, rate: parseInt(n.rate.value, 10) || 85 }),
       setStatus(text) { n.msg.textContent = text || ""; },
       statusText() { return n.msg.textContent; },
+      setVisible(show) { el.style.display = show ? "" : "none"; },
       relang() { applyStatic(); if (lastVm) render(lastVm); },
       render(vm) {
         if (I18N.sync()) { applyStatic(); }   // 站点语言变了：先刷静态文案
