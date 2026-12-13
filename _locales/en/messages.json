@@ -18,10 +18,10 @@
     "message": "Failed"
   },
   "start": {
-    "message": "Start import"
+    "message": "Start save"
   },
   "resume": {
-    "message": "Resume import"
+    "message": "Resume save"
   },
   "pause": {
     "message": "Pause"

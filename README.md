@@ -1,6 +1,6 @@
 # Fab Saver
 
-[![version](https://img.shields.io/badge/version-1.1.13-blue)](https://github.com/yanhuifair/chrome-plugin-fab-saver)
+[![version](https://img.shields.io/badge/version-1.1.14-blue)](https://github.com/yanhuifair/chrome-plugin-fab-saver)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 ![Fab Saver panel on a Fab seller page](assets/panel.jpg)
@@ -27,9 +27,9 @@ This extension is not published on the Chrome Web Store. Load it unpacked:
 1. Open `chrome://extensions` and turn on **Developer mode** (top right).
 2. Click **Load unpacked** and select this project folder.
 3. Sign in at [fab.com](https://www.fab.com), then reload the Fab tab.
-4. A panel appears at the bottom right. Click **Start import**.
+4. A panel appears at the bottom right. Click **Start save**.
 
-After you click **Start import**, feel free to switch to other tabs or windows. A silent audio keep-alive (inaudible) keeps the Fab tab marked as playing, so Chrome won't throttle the importer's timers and the import continues at full speed in the background. Just keep the Fab tab open and stay signed in.
+After you click **Start save**, feel free to switch to other tabs or windows. A silent audio keep-alive (inaudible) keeps the Fab tab marked as playing, so Chrome won't throttle the importer's timers and the import continues at full speed in the background. Just keep the Fab tab open and stay signed in.
 
 ## Usage
 

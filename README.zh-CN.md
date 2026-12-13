@@ -1,6 +1,6 @@
 # Fab Saver
 
-[![version](https://img.shields.io/badge/version-1.1.13-blue)](https://github.com/yanhuifair/chrome-plugin-fab-saver)
+[![version](https://img.shields.io/badge/version-1.1.14-blue)](https://github.com/yanhuifair/chrome-plugin-fab-saver)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 ![Fab Saver 面板](assets/panel.jpg)

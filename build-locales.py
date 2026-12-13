@@ -11,8 +11,8 @@ EN = {
     "owned": "Saved",
     "failed": "Failed",
 
-    "start": "Start import",
-    "resume": "Resume import",
+    "start": "Start save",
+    "resume": "Resume save",
     "pause": "Pause",
     "reset": "Reset progress",
     "resetConfirm": "Clear scan progress and start over?",

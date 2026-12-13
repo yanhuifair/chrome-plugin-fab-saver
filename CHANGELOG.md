@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.14 (2026-12-13)
+
+- Renamed the English start/resume buttons to "Start save" / "Resume save" (other locale translations unchanged).
+
 ## 1.1.13 (2026-12-13)
 
 - The Saved counter now shows successfully imported assets from the current run (previously the total number of assets in the Fab library), matching the Failed counter and progress bar, which are also scoped to the current run.
