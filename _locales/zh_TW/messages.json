@@ -8,14 +8,14 @@
   "panelTitle": {
     "message": "Fab Saver"
   },
-  "added": {
-    "message": "已入庫"
-  },
   "owned": {
     "message": "已儲存"
   },
   "failed": {
     "message": "失敗"
+  },
+  "scanned": {
+    "message": "已掃描"
   },
   "start": {
     "message": "開始入庫"
@@ -30,7 +30,7 @@
     "message": "重設進度"
   },
   "resetConfirm": {
-    "message": "清除掃描進度並從頭開始？"
+    "message": "清除掃描進度與入庫紀錄並從頭開始？"
   },
   "scopeLabel": {
     "message": "範圍"
@@ -116,11 +116,35 @@
   "stAutoResume": {
     "message": "偵測到未完成的進度，2 秒後自動繼續…"
   },
+  "stCheckingNew": {
+    "message": "正在檢查新資源…"
+  },
+  "stNewSaved": {
+    "message": "本次新入庫 {0} 個"
+  },
+  "stUpToDate": {
+    "message": "沒有新資源，已是最新"
+  },
   "stReset": {
     "message": "進度已重設"
   },
   "stStopping": {
     "message": "停止中…"
+  },
+  "dailyCheck": {
+    "message": "每日自動檢查限時免費"
+  },
+  "dailyCheckHint": {
+    "message": "每天自動檢查新上架的免費資源，並複查先前略過的資源。必要時會在背景開啟 Fab 分頁；需保持 Chrome 執行。"
+  },
+  "stDailyChecking": {
+    "message": "每日檢查中…"
+  },
+  "stDailyDone": {
+    "message": "每日檢查完成：新入庫 {0} 個"
+  },
+  "stDailyNoNew": {
+    "message": "每日檢查完成：沒有新資源"
   },
   "skippedPaid": {
     "message": "已略過非免費 {0} 個"
@@ -163,5 +187,29 @@
   },
   "stRetryFailedDone": {
     "message": "重試完成：{0} 個已儲存，{1} 個仍失敗"
+  },
+  "stKeepAliveBlocked": {
+    "message": "瀏覽器阻止了靜音保活音訊。在此分頁上點擊一下或按一次鍵，Chrome 才不會對背景入庫降速。"
+  },
+  "tipSaved": {
+    "message": "本次掃描新成功入庫的資源數；每筆均由伺服器確認入庫。已擁有、非免費和失敗的項目不計入。"
+  },
+  "tipScanned": {
+    "message": "本次掃描檢查過的免費資源項目數：每抓取一頁搜尋結果 +24，包含命中本地歷史、無需額外請求即跳過的項目。新一輪掃描開始、切換範圍或重設進度時清零。"
+  },
+  "tipFailed": {
+    "message": "入庫失敗、等待重試的項目數。“重試失敗”會全部重新入庫，每成功一筆即減一；網路、限速等瞬時失敗也會自動重試。"
+  },
+  "tipProgress": {
+    "message": "進度條 = 本次掃描新入庫數 ÷ 所選範圍的目錄估算總量（{0} Megascans / {1} 全站免費）。"
+  },
+  "tipScope": {
+    "message": "Megascans：僅 Quixel Megascans 賣家。全站免費：Fab 上所有免費資源，含限時免費。"
+  },
+  "tipRate": {
+    "message": "目標入庫速率（筆/分鐘，20–100）。被限速時會自動等待並降速，下次運行從設定值重新開始；運行中顯示的速率按最近成功入庫實測。"
+  },
+  "tipStatus": {
+    "message": "當前運行狀態；右側數字為按實測速率與剩餘目錄估算的剩餘時間。"
   }
 }

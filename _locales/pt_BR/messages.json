@@ -8,14 +8,14 @@
   "panelTitle": {
     "message": "Fab Saver"
   },
-  "added": {
-    "message": "Adicionados"
-  },
   "owned": {
     "message": "Salvos"
   },
   "failed": {
     "message": "Falhas"
+  },
+  "scanned": {
+    "message": "Digitalizados"
   },
   "start": {
     "message": "Iniciar"
@@ -30,7 +30,7 @@
     "message": "Zerar progresso"
   },
   "resetConfirm": {
-    "message": "Limpar o progresso da varredura e começar de novo?"
+    "message": "Limpar o progresso da varredura e o histórico de importação e começar de novo?"
   },
   "scopeLabel": {
     "message": "Escopo"
@@ -116,11 +116,35 @@
   "stAutoResume": {
     "message": "Execução incompleta encontrada — retomando em 2s…"
   },
+  "stCheckingNew": {
+    "message": "Verificando novos itens…"
+  },
+  "stNewSaved": {
+    "message": "{0} novos salvos nesta execução"
+  },
+  "stUpToDate": {
+    "message": "Nenhum item novo — tudo atualizado"
+  },
   "stReset": {
     "message": "Progresso limpo"
   },
   "stStopping": {
     "message": "Parando…"
+  },
+  "dailyCheck": {
+    "message": "Verificação diária de gratuidade por tempo limitado"
+  },
+  "dailyCheckHint": {
+    "message": "Verifica diariamente novos itens gratuitos e reaponta os ignorados. Abre uma aba do Fab em segundo plano se necessário; o Chrome precisa estar em execução."
+  },
+  "stDailyChecking": {
+    "message": "Verificação diária…"
+  },
+  "stDailyDone": {
+    "message": "Verificação diária — {0} novos salvos"
+  },
+  "stDailyNoNew": {
+    "message": "Verificação diária — nenhum item novo"
   },
   "skippedPaid": {
     "message": "não gratuitos ignorados: {0}"
@@ -163,5 +187,29 @@
   },
   "stRetryFailedDone": {
     "message": "Concluído — {0} salvos, {1} ainda falham."
+  },
+  "stKeepAliveBlocked": {
+    "message": "O navegador bloqueou o áudio silencioso de manutenção. Clique ou pressione uma tecla uma vez nesta aba para o Chrome não limitar a importação em segundo plano."
+  },
+  "tipSaved": {
+    "message": "Recursos recém-adicionados à sua biblioteca Fab durante a verificação atual; cada adição é confirmada pelo servidor. Itens já possuídos, não gratuitos e com falha não são contados."
+  },
+  "tipScanned": {
+    "message": "Itens gratuitos verificados na verificação atual: +24 por página de resultados carregada, incluindo os já no histórico local e pulados sem requisições extras. Zera ao iniciar uma nova verificação, ao mudar o escopo ou ao redefinir o progresso."
+  },
+  "tipFailed": {
+    "message": "Itens cuja adição falhou e aguardam nova tentativa. «Tentar falhas novamente» os reenvia todos; cada sucesso reduz este número. Falhas transitórias de rede e de limite de velocidade também são retentadas automaticamente."
+  },
+  "tipProgress": {
+    "message": "Barra de progresso = novos salvos nesta verificação ÷ tamanho estimado do catálogo do escopo escolhido ({0} Megascans / {1} todos grátis)."
+  },
+  "tipScope": {
+    "message": "Megascans: apenas o vendedor Quixel Megascans. Todos grátis: todos os itens gratuitos da Fab, incluindo ofertas por tempo limitado."
+  },
+  "tipRate": {
+    "message": "Taxa alvo de adição (itens/min, 20–100). Em limite de velocidade, a extensão faz uma pausa e a reduz automaticamente; a próxima execução volta a esta configuração. A velocidade medida exibida vem das adições recentes."
+  },
+  "tipStatus": {
+    "message": "Estado da execução. O número à direita é o tempo restante estimado pela velocidade medida e pelo catálogo restante."
   }
 }

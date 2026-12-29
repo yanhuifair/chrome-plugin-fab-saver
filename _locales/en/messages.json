@@ -8,14 +8,14 @@
   "panelTitle": {
     "message": "Fab Saver"
   },
-  "added": {
-    "message": "Added"
-  },
   "owned": {
     "message": "Saved"
   },
   "failed": {
     "message": "Failed"
+  },
+  "scanned": {
+    "message": "Scanned"
   },
   "start": {
     "message": "Start save"
@@ -116,11 +116,35 @@
   "stAutoResume": {
     "message": "Unfinished run found — resuming in 2s…"
   },
+  "stCheckingNew": {
+    "message": "Checking for new listings…"
+  },
+  "stNewSaved": {
+    "message": "{0} new saved this run"
+  },
+  "stUpToDate": {
+    "message": "No new listings — up to date"
+  },
   "stReset": {
     "message": "Progress cleared"
   },
   "stStopping": {
     "message": "Stopping…"
+  },
+  "dailyCheck": {
+    "message": "Daily limited-time check"
+  },
+  "dailyCheckHint": {
+    "message": "Checks once a day for new free listings and rechecks items skipped as paid. Opens a background Fab tab if needed; Chrome must be running."
+  },
+  "stDailyChecking": {
+    "message": "Daily check…"
+  },
+  "stDailyDone": {
+    "message": "Daily check — {0} new saved"
+  },
+  "stDailyNoNew": {
+    "message": "Daily check — nothing new"
   },
   "skippedPaid": {
     "message": "skipped non-free: {0}"
@@ -163,5 +187,29 @@
   },
   "stRetryFailedDone": {
     "message": "Retry done — {0} saved, {1} still failed."
+  },
+  "stKeepAliveBlocked": {
+    "message": "The browser blocked the silent keep-alive audio. Click or press a key once on this tab so Chrome won't throttle the background import."
+  },
+  "tipSaved": {
+    "message": "Resources newly added to your Fab library during the current scan; each add is confirmed by the server. Already-owned, non-free and failed items are not counted."
+  },
+  "tipScanned": {
+    "message": "Free listings examined during the current scan: +24 for every search results page fetched, including entries already in the local history that are skipped without extra requests. Resets when a new scan starts, the scope changes, or progress is reset."
+  },
+  "tipFailed": {
+    "message": "Listings whose add failed and are waiting to be retried. “Retry failed” adds them all again; each success lowers this count. Transient network and rate-limit failures are retried automatically."
+  },
+  "tipProgress": {
+    "message": "Progress bar = new saves this scan ÷ estimated catalogue size for the selected scope ({0} Megascans / {1} all free)."
+  },
+  "tipScope": {
+    "message": "Megascans: only the Quixel Megascans seller. All free: every free listing on Fab, including limited-time free items."
+  },
+  "tipRate": {
+    "message": "Target add rate in items per minute (20–100). When rate-limited the extension waits and lowers the rate automatically; the next run starts from this setting again. The measured speed shown while running comes from recent successful adds."
+  },
+  "tipStatus": {
+    "message": "Current run state. The figure on the right is the estimated time left, based on the measured speed and the remaining catalogue."
   }
 }

@@ -18,8 +18,15 @@
   const H = "https://www.fab.com";
   const SELLER_ID = "o-cbf5bbfdb340d6a839b5520cb31328"; // Quixel Megascans
   const STORE_KEY = "fabMegState:v1";
+  const SETTINGS_KEY = "fabMegSettings:v1"; // 范围/速率设置独立持久化，避免进度状态覆盖
+  const HISTORY_KEY = "fabMegHistory:v1"; // 已处理资源记录（独立 key，避免弹窗每 900ms 轮询读取大对象）
+  const SKIP_TTL_MS = 24 * 60 * 60 * 1000;  // 非免费跳过记录 24h 后可重新检查（之后可能变为限时免费）
+  const SKIP_RETAIN_MS = 30 * 24 * 60 * 60 * 1000; // 过期跳过记录保留 30 天，供每日检查按序复查
+  const HIST_FLUSH_MS = 12000;             // 历史记录落盘节流
   const SHOW_PANEL_KEY = "fabMegShowPanel"; // 是否在网页中显示浮窗面板（默认 true）
   const KEEPALIVE_KEY = "fabMegKeepAlive";  // 是否启用后台保活音频（默认 true）
+  const DAILY_KEY = "fabMegDailyCheck";    // 是否启用每日自动检查（默认开）
+  const DAILY_SKIP_LIMIT = 200;            // 每日复查的非免费条目上限（按跳过时间从旧到新）
   const TARGET = { megascans: 23000, allfree: 47000 };
   const I18N = window.__fabI18n;
   const tr = (k, ...a) => I18N.t(k, ...a);
@@ -32,11 +39,11 @@
     // 游标按 scope 隔离：{ megascans:{newest,oldest}, allfree:{newest,oldest} }
     cursors: {},
     doneByScope: {},    // { megascans: bool, allfree: bool }
+    passDone: {},       // { scope: { newest: bool, oldest: bool } } 头部已追平 / 尾部回填完成
     // owned = 本次范围内已处理（成功入库 + 已拥有跳过）；addedTotal = 本次成功入库数（进度条分子）
     stats: { owned: 0, failed: 0, scanned: 0, skipped: 0, limitedTime: 0, addedTotal: 0 },
-    libraryBase: 0,     // 账号库总拥有数（/i/library/search 统计的基数）
-    libraryBaseAt: 0,   // libraryBase 统计时间
-    ownedDelta: 0,      // 统计基数之后本次新入库数，展示时加到 libraryBase 上
+    // scan = 本次扫描的展示计数；与 stats 的累计进度分开，已入库项不会计入 added
+    scan: { scope: "megascans", scanned: 0, added: 0 },
     failedItems: [],    // 失败资源 [{uid, offerId, title, scope}]，供"重试失败"用
     session: { added: 0, startedAt: 0 },
     lastError: "",
@@ -47,6 +54,7 @@
   let S = JSON.parse(JSON.stringify(DEFAULTS));
   let running = false;
   let retryRunning = false; // 正在执行"重试失败"流程
+  let dailyBusy = false;    // 正在执行每日检查（含扫描 + 复查过期跳过项）
   let stopFlag = false;
   let gateUntil = 0;
   let pauseUntil = 0;
@@ -57,13 +65,41 @@
   let keepWanted = false;   // 是否可以"刷新后自动续跑"
   let sellerFallback = false;
 
+  // 本地已处理记录（内存检索，磁盘由 fabMegHistory:v1 独立持久化）
+  const histAdded = new Set();   // 已成功入库
+  const histOwned = new Set();   // 检查时服务端已拥有
+  const histSkipped = new Map(); // uid -> 跳过时间戳（无免费档，TTL 后可复查）
+  const failedSet = new Set();   // 失败待重试（与 S.failedItems 同步，扫描时视为已处理）
+
   const now = () => Date.now();
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const fmt = (n) => (n || 0).toLocaleString("en-US");
+  const fmt = (n) => I18N.num(n);
   // 当前 scope 的游标表与完成态（兼容旧版扁平结构）
   const scopeCursors = () => (S.cursors[S.scope] || (S.cursors[S.scope] = {}));
   const isScopeDone = () => !!(S.doneByScope && S.doneByScope[S.scope]);
   const REQ_TIMEOUT_MS = 30000; // 单请求超时：网络/页面挂起时避免一直停在"读取登录状态"
+
+  function normalizeRate(value) {
+    const n = parseInt(value, 10);
+    return Math.min(100, Math.max(20, Number.isFinite(n) ? n : DEFAULTS.rate));
+  }
+  function normalizeScope(value) {
+    return value === "allfree" ? "allfree" : "megascans";
+  }
+  function persistSettings() {
+    try {
+      chrome.storage.local.set({ [SETTINGS_KEY]: { scope: S.scope, rate: S.rate } }, () => {
+        if (chrome.runtime.lastError) console.warn("[FabMeg] 设置持久化失败", chrome.runtime.lastError.message);
+      });
+    } catch (e) { /* ignore */ }
+  }
+  function isResumingScan() {
+    return !isScopeDone() && (
+      (S.stats.scanned || 0) > 0 ||
+      (S.stats.addedTotal || 0) > 0 ||
+      (S.stats.owned || 0) > 0
+    );
+  }
 
   /* ------------------------------ 持久化 ------------------------------ */
   let saveTimer = null;
@@ -75,21 +111,31 @@
       try {
         const o = {};
         o[STORE_KEY] = S;
-        chrome.storage.local.set(o);
+        chrome.storage.local.set(o, () => {
+          if (chrome.runtime.lastError) console.warn("[FabMeg] 状态持久化失败", chrome.runtime.lastError.message);
+        });
       } catch (e) { /* ignore */ }
     }, 400);
   }
   function load() {
     return new Promise((resolve) => {
       try {
-        chrome.storage.local.get([STORE_KEY], (r) => {
+        chrome.storage.local.get([STORE_KEY, SETTINGS_KEY], (r) => {
           const v = r && r[STORE_KEY];
+          const settings = r && r[SETTINGS_KEY];
           if (v && typeof v === "object") {
+            const legacyScan = {
+              scope: normalizeScope(v.scope || "megascans"),
+              scanned: Number(v.stats && v.stats.scanned) || 0,
+              added: Number(v.session && v.session.added) || 0,
+            };
             S = Object.assign({}, DEFAULTS, v, {
               stats: Object.assign({}, DEFAULTS.stats, v.stats || {}),
               session: Object.assign({}, DEFAULTS.session, v.session || {}),
+              scan: Object.assign(legacyScan, v.scan || {}),
               cursors: Object.assign({}, v.cursors || {}),
               doneByScope: Object.assign({}, v.doneByScope || {}),
+              passDone: Object.assign({}, v.passDone || {}),
               failedItems: Array.isArray(v.failedItems) ? v.failedItems : [],
             });
             // 迁移旧版扁平游标 {newest,oldest} -> 归入当前默认 scope
@@ -101,10 +147,59 @@
             }
             // 迁移旧版 done 字段
             if (v.done && !S.doneByScope.megascans) S.doneByScope.megascans = true;
-            // 迁移旧版 stats.added：并入 owned（成功入库即已拥有），移除旧字段
+            // 迁移旧版统计（已移除）
             if (v.stats && typeof v.stats.added === "number") {
               S.stats.owned = (S.stats.owned || 0) + v.stats.added;
               delete S.stats.added;
+            }
+            // 迁移旧版无 passDone：已完成的范围视为双向扫完并清掉旧游标
+            // （旧游标停在列表尾部，新版每次从头部做增量检查）
+            if (!v.passDone || typeof v.passDone !== "object") {
+              for (const sc of ["megascans", "allfree"]) {
+                if (S.doneByScope[sc]) {
+                  S.passDone[sc] = { newest: true, oldest: true };
+                  if (S.cursors[sc]) S.cursors[sc] = { newest: null, oldest: null };
+                }
+              }
+            }
+            failedSet.clear();
+            S.failedItems.forEach((x) => { if (x && x.uid) failedSet.add(x.uid); });
+            // 清理 ≤1.1.12 的库总数遗留字段（1.1.13 起不再展示，统计逻辑已移除）
+            delete S.libraryBase;
+            delete S.libraryBaseAt;
+            delete S.ownedDelta;
+          }
+          if (settings && typeof settings === "object") {
+            S.scope = normalizeScope(settings.scope || S.scope);
+            S.rate = normalizeRate(settings.rate || S.rate);
+          }
+          if (S.scan.scope !== S.scope) {
+            S.scan = { scope: S.scope, scanned: 0, added: 0 };
+          }
+          resolve();
+        });
+      } catch (e) { resolve(); }
+    });
+  }
+
+  /* ------------------------------ 历史记录（已处理资源） ------------------------------
+   * 已入库 / 服务端已拥有 / 非免费跳过（24h TTL）都记入本地，后续扫描直接跳过，
+   * 不再为每条重复请求归属、详情和入库接口；"全部已知"的页也就是增量扫描的停止边界。
+   * 独立 key 存储，不进入 S，避免 popup 高频轮询整个状态时反复读取大对象。 */
+  function loadHistory() {
+    return new Promise((resolve) => {
+      try {
+        chrome.storage.local.get([HISTORY_KEY], (r) => {
+          const h = r && r[HISTORY_KEY];
+          if (h && typeof h === "object") {
+            (Array.isArray(h.added) ? h.added : []).forEach((uid) => { if (uid) histAdded.add(uid); });
+            (Array.isArray(h.owned) ? h.owned : []).forEach((uid) => { if (uid && !histAdded.has(uid)) histOwned.add(uid); });
+            const sk = h.skipped && typeof h.skipped === "object" ? h.skipped : {};
+            const t = now();
+            for (const uid of Object.keys(sk)) {
+              const ts = sk[uid];
+              // 只丢弃超过保留期的记录；24h~30 天之间的过期项要留给每日检查复查
+              if (uid && typeof ts === "number" && t - ts < SKIP_RETAIN_MS) histSkipped.set(uid, ts);
             }
           }
           resolve();
@@ -112,6 +207,114 @@
       } catch (e) { resolve(); }
     });
   }
+  let histReady = loadHistory();
+  let histDirty = false;
+  let histTimer = null;
+
+  function markHistDirty() {
+    histDirty = true;
+    if (histTimer) return;
+    histTimer = setTimeout(flushHistory, HIST_FLUSH_MS);
+  }
+  function flushHistory() {
+    if (histTimer) { clearTimeout(histTimer); histTimer = null; }
+    if (!histDirty) return;
+    histDirty = false;
+    const t = now();
+    for (const [uid, ts] of histSkipped) {
+      if (t - ts >= SKIP_RETAIN_MS) histSkipped.delete(uid);
+    }
+    const skipped = {};
+    for (const [uid, ts] of histSkipped) skipped[uid] = ts;
+    try {
+      chrome.storage.local.set({
+        [HISTORY_KEY]: {
+          v: 1,
+          added: Array.from(histAdded),
+          owned: Array.from(histOwned),
+          skipped,
+        },
+      }, () => {
+        if (chrome.runtime.lastError) console.warn("[FabMeg] 历史记录持久化失败", chrome.runtime.lastError.message);
+      });
+    } catch (e) { /* ignore */ }
+  }
+  function clearHistory() {
+    histAdded.clear();
+    histOwned.clear();
+    histSkipped.clear();
+    failedSet.clear();
+    histDirty = false;
+    if (histTimer) { clearTimeout(histTimer); histTimer = null; }
+    try { chrome.storage.local.remove(HISTORY_KEY); } catch (e) { /* ignore */ }
+  }
+  // 其它标签页更新了已处理记录时并入本标签页内存（仅在空闲时），减少重复请求
+  function mergeHistory(h) {
+    if (!h || typeof h !== "object") return false;
+    let changed = false;
+    (Array.isArray(h.added) ? h.added : []).forEach((uid) => {
+      if (!uid || histAdded.has(uid)) return;
+      histOwned.delete(uid);
+      histSkipped.delete(uid);
+      histAdded.add(uid);
+      changed = true;
+    });
+    (Array.isArray(h.owned) ? h.owned : []).forEach((uid) => {
+      if (!uid || histAdded.has(uid) || histOwned.has(uid)) return;
+      histOwned.add(uid);
+      histSkipped.delete(uid);
+      changed = true;
+    });
+    const sk = h.skipped && typeof h.skipped === "object" ? h.skipped : {};
+    const t0 = now();
+    for (const uid of Object.keys(sk)) {
+      const ts = sk[uid];
+      if (!uid || typeof ts !== "number" || t0 - ts >= SKIP_RETAIN_MS) continue;
+      if (histAdded.has(uid) || histOwned.has(uid)) continue;
+      const cur = histSkipped.get(uid);
+      if (cur === undefined || ts < cur) { histSkipped.set(uid, ts); changed = true; }
+    }
+    return changed;
+  }
+  function mergeHistoryFromStorage() {
+    try {
+      chrome.storage.local.get([HISTORY_KEY], (r) => {
+        if (mergeHistory(r && r[HISTORY_KEY])) markHistDirty();
+      });
+    } catch (e) { /* ignore */ }
+  }
+  function isKnown(uid) {
+    if (!uid) return true;
+    if (histAdded.has(uid) || histOwned.has(uid) || failedSet.has(uid)) return true;
+    const ts = histSkipped.get(uid);
+    if (ts === undefined) return false;
+    // 过期项不再视为"已知"（会被重新检查），但保留 Map 条目供每日检查按序复查
+    return now() - ts < SKIP_TTL_MS;
+  }
+  function markAdded(uid) {
+    if (!uid) return;
+    histOwned.delete(uid);
+    histSkipped.delete(uid);
+    histAdded.add(uid);
+    failedSet.delete(uid);
+    markHistDirty();
+  }
+  function markOwned(uid) {
+    if (!uid || histAdded.has(uid)) return;
+    histSkipped.delete(uid);
+    histOwned.add(uid);
+    failedSet.delete(uid);
+    markHistDirty();
+  }
+  function markSkipped(uid) {
+    if (!uid || histAdded.has(uid) || histOwned.has(uid)) return;
+    histSkipped.set(uid, now());
+    markHistDirty();
+  }
+  const scopePassDone = () => {
+    const sc = S.scope;
+    return S.passDone[sc] || (S.passDone[sc] = { newest: false, oldest: false });
+  };
 
   /* ------------------------------ 后台保活 ------------------------------
    * Chrome 对后台标签页的 setTimeout 会降速（1s/次，5 分钟后 1min/次），
@@ -134,10 +337,27 @@
     } catch (e) { keepAliveEl = null; }
     return keepAliveEl;
   }
+  let keepAliveWarned = false;
+  let keepAliveUnlock = null;
   function keepAlivePlay() {
     if (!keepAliveWanted) return;
     const el = ensureKeepAliveEl();
-    if (el) { const p = el.play(); if (p && p.catch) p.catch(() => {}); }
+    if (!el) return;
+    const p = el.play();
+    if (!p || !p.catch) return;
+    p.then(() => {
+      // 播放成功：撤掉之前的拦截提示
+      if (keepAliveWarned) {
+        keepAliveWarned = false;
+        if (ui.statusText() === tr("stKeepAliveBlocked")) setStatus("");
+      }
+    }, () => {
+      // 自动播放策略拦截（页面尚无用户交互）：提示用户，等待交互监听重试
+      if (running && !keepAliveWarned) {
+        keepAliveWarned = true;
+        setStatus(tr("stKeepAliveBlocked"));
+      }
+    });
   }
   let keepAliveKick = null;
   function startKeepAlive() {
@@ -152,10 +372,23 @@
         if (el && (el.paused || el.ended)) keepAlivePlay();
       }, 5000);
     }
+    if (!keepAliveUnlock) {
+      // 从弹窗点开始时本页可能还没有用户交互，音频会被自动播放策略拦截；
+      // 用户在页面上首次点击/按键后立即重试播放
+      keepAliveUnlock = () => keepAlivePlay();
+      document.addEventListener("pointerdown", keepAliveUnlock, { capture: true, passive: true, once: true });
+      document.addEventListener("keydown", keepAliveUnlock, { capture: true, passive: true, once: true });
+    }
   }
   function stopKeepAlive() {
     keepAliveWanted = false;
+    keepAliveWarned = false;
     if (keepAliveKick) { clearInterval(keepAliveKick); keepAliveKick = null; }
+    if (keepAliveUnlock) {
+      document.removeEventListener("pointerdown", keepAliveUnlock, { capture: true });
+      document.removeEventListener("keydown", keepAliveUnlock, { capture: true });
+      keepAliveUnlock = null;
+    }
     try { if (keepAliveEl) keepAliveEl.pause(); } catch (e) {}
   }
   // 读取设置：运行中按开关即时启停
@@ -179,17 +412,26 @@
       if (c && c.value) { csrfCache = c.value; return csrfCache; }
     } catch (e) { /* 无 cookies 权限时忽略 */ }
     const m = document.cookie.match(/(^|;\s*)fab_csrftoken\s*=\s*([^;]+)/);
-    if (m) { csrfCache = decodeURIComponent(m[2]); return csrfCache; }
+    if (m) {
+      // cookie 值可能含未做 URI 编码的片段，decodeURIComponent 会抛 URIError，退回原始值
+      try { csrfCache = decodeURIComponent(m[2]); } catch (e) { csrfCache = m[2]; }
+      if (csrfCache) return csrfCache;
+    }
     try {
       const ctl = new AbortController();
       const tid = setTimeout(() => ctl.abort(), REQ_TIMEOUT_MS);
       try {
         const r = await fetch(H + "/i/csrf", { credentials: "include", signal: ctl.signal });
-        const t = await r.text();
-        try {
-          const j = JSON.parse(t);
-          csrfCache = j.token || j.csrfToken || j.csrf_token || "";
-        } catch (e) { csrfCache = t.trim().slice(0, 200); }
+        // 只缓存成功响应；错误页（HTML 等）绝不能被当成 token 缓存
+        if (r.ok) {
+          const s = (await r.text()).trim();
+          if (s && s[0] !== "<") {
+            try {
+              const j = JSON.parse(s);
+              csrfCache = j.token || j.csrfToken || j.csrf_token || "";
+            } catch (e) { csrfCache = s.slice(0, 200); }
+          }
+        }
       } finally { clearTimeout(tid); }
     } catch (e) { /* ignore */ }
     return csrfCache;
@@ -197,18 +439,29 @@
 
   /* ------------------------------ 请求 ------------------------------ */
   async function req(url, opts) {
-    const headers = Object.assign({ accept: "application/json, text/plain, */*" }, (opts && opts.csrf) ? { "x-csrftoken": await getCsrf() } : {}, (opts && opts.headers) || {});
+    const useCsrf = !!(opts && opts.csrf);
     const ctl = new AbortController();
     const tid = setTimeout(() => ctl.abort(), REQ_TIMEOUT_MS);
     let r;
     try {
-      r = await fetch(url, {
+      const headers = Object.assign({ accept: "application/json, text/plain, */*" }, useCsrf ? { "x-csrftoken": await getCsrf() } : {}, (opts && opts.headers) || {});
+      const doFetch = () => fetch(url, {
         method: (opts && opts.method) || "GET",
         credentials: "include",
         headers,
         body: opts && opts.body,
         signal: ctl.signal,
       });
+      r = await doFetch();
+      if (r.status === 403 && useCsrf) {
+        // 403 往往不是限速，而是 CSRF token 过期/被轮换：丢缓存重取后重试一次
+        csrfCache = "";
+        const fresh = await getCsrf();
+        if (fresh) {
+          headers["x-csrftoken"] = fresh;
+          r = await doFetch();
+        }
+      }
     } finally { clearTimeout(tid); }
     if (r.status === 429 || r.status === 403) {
       await handleRateLimit(r);
@@ -244,103 +497,6 @@
       left -= step;
       paint();
     }
-  }
-
-  /* ------------------------------ 库总数（Owned 展示用） ------------------------------
-   * Fab 没有返回"我拥有多少"的单一字段，只能翻 /i/library/search 统计。
-   * 后台低频执行（TTL 10 分钟）：优先读响应的 total 字段，否则翻页累加。
-   * 失败时保留旧值，绝不阻断入库主流程。 */
-  const LIB_TTL_MS = 10 * 60 * 1000;
-  let libRefreshing = false;
-  async function refreshLibraryTotal(force) {
-    if (libRefreshing) return;
-    if (!force && S.libraryBaseAt && (now() - S.libraryBaseAt) < LIB_TTL_MS) return;
-    libRefreshing = true;
-    const myToken = token;
-    try {
-      let cursor = null;
-      let total = null;
-      let pages = 0;
-      for (;;) {
-        if (myToken !== token) return; // 被新一轮运行/重置打断
-        let url = H + "/i/library/search?count=24&currency=USD";
-        if (cursor) url += "&cursor=" + encodeURIComponent(cursor);
-        const r = await req(url);
-        if (!r.ok) return;
-        const d = await r.json();
-        const results = (d && d.results) || [];
-        // 有的版本首页直接给总数。但 Fab 的 count 字段含义不固定：
-        // 可能是库总数，也可能只是本页条数回显（如 24）。只有明显大于本页
-        // 条数时才可信，否则继续翻页累加，避免 Saved 显示成一个很小的值。
-        if (total === null) {
-          const cand = d && (d.total != null ? d.total : (d.resultsCount != null ? d.resultsCount : d.count));
-          if (typeof cand === "number" && cand > results.length) total = cand;
-        }
-        if (total !== null) break;
-        total = (total || 0) + results.length;
-        const next = d && d.cursors && d.cursors.next;
-        if (!next || next === cursor) break;
-        cursor = next;
-        if (++pages > 2000) break; // 上限保护，避免死循环
-        await sleep(200);
-      }
-      // 只接受 >0 的有效结果。接口偶发返回空结果会让 total=0，若据此覆盖会把
-      // Saved 清零（加载新版本/多标签页注入时尤其容易触发）。0 一律视为统计
-      // 失败，保留已有 libraryBase / ownedDelta，绝不写回。
-      if (total > 0 && myToken === token) {
-        S.libraryBase = total;
-        S.libraryBaseAt = now();
-        S.ownedDelta = 0; // 新基数已含此前入库，增量归零
-        save();
-        paint();
-      }
-    } catch (e) {
-      console.warn("[FabMeg] library total 统计失败", e && e.message || e);
-    } finally { libRefreshing = false; }
-  }
-  const libraryOwned = () => (S.libraryBase || 0) + (S.ownedDelta || 0);
-
-  /* ---------- 直接从 /library 页读取库总数（用户肉眼看到的那个数字） ----------
-   * Fab 库页侧栏会显示"已拥有资产数"，但 /i/library/search 的计数字段无契约
-   * （可能是总数，也可能只是本页条数）。扩展本身也注入 /library 页，直接抓
-   * 页面显示的数字最可靠：抓到即写入 libraryBase，Saved 就与页面完全一致。
-   * 抓不到则返回 0，保留接口统计逻辑，安全降级。 */
-  function readLibraryCountFromPage() {
-    let path = "";
-    try { path = location.pathname.replace(/\/+$/, ""); } catch (e) { return 0; }
-    if (path !== "/library") return 0;
-    const clean = (s) => (s || "").replace(/\u00a0/g, " ").trim();
-    let found = 0;
-    const all = document.querySelectorAll("body *");
-    // 1) 叶子节点的可见文本，形如 "1,234 items" / "1,234 assets"
-    for (const el of all) {
-      if (el.children.length) continue;
-      const m = clean(el.textContent).match(/^([\d][\d,]*)\s*(items?|assets?|products?|results?)$/i);
-      if (m) {
-        const n = parseInt(m[1].replace(/,/g, ""), 10);
-        if (isFinite(n) && n > found) found = n;
-      }
-    }
-    // 2) 容器带语义属性（aria-label/title 含 library/items/assets）时读其纯数字文本
-    if (!found) {
-      for (const el of all) {
-        const label = clean(el.getAttribute("aria-label")) + " " + clean(el.getAttribute("title"));
-        if (!/library|items?|assets?|products?/i.test(label)) continue;
-        const txt = clean(el.textContent);
-        const mNum = txt.match(/^([\d][\d,]*)$/) || label.match(/([\d][\d,]*)/);
-        if (!mNum) continue;
-        const n = parseInt(mNum[1].replace(/,/g, ""), 10);
-        if (isFinite(n) && n > found) found = n;
-      }
-    }
-    if (found > 0 && found !== S.libraryBase) {
-      S.libraryBase = found;
-      S.libraryBaseAt = now();
-      S.ownedDelta = 0; // 页面数字已含全部（含此前入库），增量归零
-      save();
-      paint();
-    }
-    return found;
   }
 
   /* ------------------------------ 搜索/详情 ------------------------------ */
@@ -431,6 +587,13 @@
         }
       }
     }
+    // 网络/服务端错误耗尽重试且无 hint offerId：抛给上层计为失败，
+    // 避免被误记成"无免费档"跳过（下次扫描/每日复查会重新检查）
+    if (netFail && !hint) {
+      const e = new Error("NET_FAIL");
+      e.code = "NET_FAIL";
+      throw e;
+    }
     return hint ? { offerId: hint, limited: false } : null;
   }
 
@@ -458,11 +621,13 @@
   /* ------------------------------ 失败记录 ------------------------------ */
   function recordFailedItem(uid, offerId, title) {
     if (!uid || !offerId) return;
+    failedSet.add(uid);
     S.failedItems = S.failedItems || [];
     if (S.failedItems.some((x) => x.uid === uid)) return; // 去重
     S.failedItems.push({ uid, offerId, title: title || "", scope: S.scope });
   }
   function clearFailedItem(uid) {
+    if (uid) failedSet.delete(uid);
     if (!S.failedItems || !S.failedItems.length) return;
     const i = S.failedItems.findIndex((x) => x.uid === uid);
     if (i >= 0) S.failedItems.splice(i, 1);
@@ -515,8 +680,11 @@
   }
 
   /* ------------------------------ 主流程 ------------------------------ */
-  async function run() {
-    if (running) return;
+  async function run(opts) {
+    if (running) return false;
+    const daily = !!(opts && opts.daily); // 每日自动检查不应留下"刷新后自动续跑"标记
+    const resuming = !daily && isResumingScan() && (!S.scan || S.scan.scope === S.scope);
+    if (!resuming) S.scan = { scope: S.scope, scanned: 0, added: 0 };
     const myToken = ++token;
     running = true;
     stopFlag = false;
@@ -527,33 +695,48 @@
     if (S.doneByScope) S.doneByScope[S.scope] = false;
     S.done = false;
     S.lastError = "";
-    S.wanted = true;
-    keepWanted = true;
+    S.wanted = !daily;
+    keepWanted = !daily;
     sellerFallback = false;
     save();
     startKeepAlive(); // 运行期间播放静音音频，避免后台标签定时器被降速
-    refreshLibraryTotal(false); // 借本次运行刷新库总数（TTL 内自动跳过）
 
     paint();
     setStatus(tr("stReading"));
-    await getCsrf();
-    setStatus(""); // 登录信息读取完成，撤掉临时提示，进入正常扫描
 
     const passes = [
       { key: "newest", sort: "-createdAt" },
       { key: "oldest", sort: "createdAt" },
     ];
+    let sawNewThisRun = false; // 本轮是否遇到过历史里没有的资源
+    let capHit = false;        // 是否因达到本次上限而停
+    let result = false;        // 是否完整跑完（供每日检查判断是否需要复查）
 
     try {
+      await getCsrf();
+      await histReady; // 本地已处理记录加载完成后再扫描
+      // 只撤"读取登录状态"临时提示；若保活音频被拦截则保留提示
+      if (ui.statusText() === tr("stReading")) setStatus("");
+
       for (const pass of passes) {
         if (stopFlag || myToken !== token) break;
+        const pd = scopePassDone();
+        // 尾部回填跑过一次后就不必再跑：新资源只会出现在头部，由 newest 增量检查处理
+        if (pass.key === "oldest" && pd.oldest) continue;
+
+        // caughtUp：该范围的头部之前已追平过一次，全已知页就是安全停止边界。
+        // 首次全量扫描时不能提前停（目录里可能还有大量未知资源）。
+        const caughtUp = !!pd.newest;
         let cursor = scopeCursors()[pass.key] || null;
+        if (pass.key === "newest" && caughtUp && !cursor) setStatus(tr("stCheckingNew"));
+
         let pages = 0;
+        let passComplete = false;
 
         for (;;) {
           if (stopFlag || myToken !== token) break;
           if (S.maxAddsPerRun && S.session.added >= S.maxAddsPerRun) {
-            setStatus(tr("stMax", fmt(S.maxAddsPerRun)));
+            capHit = true;
             stopFlag = true;
             break;
           }
@@ -578,21 +761,41 @@
               setStatus(tr("stSellerFallback"));
               continue;
             }
+            passComplete = true;
             break;
           }
           S.stats.scanned += results.length;
+          if (S.scan) S.scan.scanned = (S.scan.scanned || 0) + results.length;
 
-          const ids = results.map((x) => x.uid).filter(Boolean);
+          // 只对历史里没有的资源查归属/详情/入库；已处理过的整条跳过
+          const unknownIds = [];
+          for (const item of results) {
+            if (item && item.uid && !isKnown(item.uid)) unknownIds.push(item.uid);
+          }
+          // 已追平后的增量检查：整页都已知 → 后面的页都是旧资源，直接停
+          if (caughtUp && unknownIds.length === 0) {
+            passComplete = true;
+            break;
+          }
+          if (unknownIds.length) sawNewThisRun = true;
+
           let owned = new Set();
-          try { owned = await ownedSet(ids); }
-          catch (e) {
-            if (e.code === "UNAUTHORIZED") { onUnauthorized(); return; }
+          if (unknownIds.length) {
+            try { owned = await ownedSet(unknownIds); }
+            catch (e) {
+              if (e.code === "UNAUTHORIZED") { onUnauthorized(); return; }
+            }
+            for (const uid of owned) {
+              if (failedSet.has(uid)) clearFailedItem(uid);
+              markOwned(uid);
+              S.stats.owned++;
+            }
           }
 
           for (const item of results) {
             if (stopFlag || myToken !== token) break;
             if (!item.uid) continue;
-            if (owned.has(item.uid)) { S.stats.owned++; paint(); continue; }
+            if (isKnown(item.uid)) continue; // 历史已处理 / 本次刚确认已拥有
             if (S.maxAddsPerRun && S.session.added >= S.maxAddsPerRun) break;
 
             const sp = item.startingPrice;
@@ -601,9 +804,17 @@
             try { offer = await offerOf(item.uid, hint); }
             catch (e) {
               if (e.code === "UNAUTHORIZED") { onUnauthorized(); return; }
+              // 详情请求失败（网络/限速/未知异常）：计为失败但不记"非免费"，
+              // 保持未知状态，下次扫描会重新检查
+              S.stats.failed++;
+              console.warn("[FabMeg] 详情请求失败", item.uid, (e && e.code) || "", item.title || "");
+              save();
+              paint();
+              continue;
             }
             if (!offer || !offer.offerId) {
               S.stats.skipped++;              // 没有免费档位：绝不向付费 offer 发请求
+              markSkipped(item.uid);          // 记入历史（24h 后复查，防遗漏后来的限时免费）
               paint();
               continue;
             }
@@ -621,15 +832,17 @@
             if (status === 204 || status === 200 || status === 201) {
               S.stats.owned++;              // 本次范围已处理（成功+已拥有）
               S.stats.addedTotal = (S.stats.addedTotal || 0) + 1; // 本次成功入库数（进度条分子）
-              S.ownedDelta = (S.ownedDelta || 0) + 1; // 账号库新增一个
+              if (S.scan) S.scan.added = (S.scan.added || 0) + 1;
               S.session.added++;
               addTimes.push(now());
+              markAdded(item.uid);
               clearFailedItem(item.uid);
             } else if (status === 400 || status === 409 || status === 422) {
               S.stats.owned++;              // 已拥有，服务端拒绝重复入库
+              markOwned(item.uid);
               clearFailedItem(item.uid);
             } else {
-              S.stats.failed++;             // 失败：记录以便手动重试
+              S.stats.failed++;             // 失败：记录以便手动重试（历史视为已处理，不反复撞错）
               recordFailedItem(item.uid, offer.offerId, item.title);
               console.warn("[FabMeg] 失败", status, item.uid, item.title || "");
             }
@@ -637,26 +850,49 @@
             paint();
           }
 
+          // 达到本次上限发生在页中途：同样不推进游标，下次从本页续跑
+          if (S.maxAddsPerRun && S.session.added >= S.maxAddsPerRun) {
+            capHit = true;
+            stopFlag = true;
+          }
+          // 暂停/停止发生在本页处理中途：不推进游标，下次从本页续跑（已处理的会被历史跳过）
+          if (stopFlag || myToken !== token) break;
+
           const next = data.cursors && data.cursors.next;
-          if (!next || next === cursor) break;      // 游标终止 / 死循环保护
+          if (!next || next === cursor) { passComplete = true; break; }
           cursor = next;
           scopeCursors()[pass.key] = next;
           save();
-          if (++pages > 2500) break;
+          paint(); // 整页都已知时没有逐条 paint，翻页后也要刷新面板计数
+          if (++pages > 2500) { passComplete = true; break; }
           await sleep(600 + Math.random() * 500);
         }
-        save();
+
+        if (passComplete && !stopFlag && myToken === token) {
+          scopeCursors()[pass.key] = null; // 完成即清游标：下次 Start 从头部做增量检查
+          pd[pass.key] = true;
+          save();
+        }
+        if (stopFlag || myToken !== token || S.lastError) break;
       }
+
       const skipNote = S.stats.skipped ? tr("skippedPaid", fmt(S.stats.skipped)) : "";
       const limNote = S.stats.limitedTime ? tr("limitedFree", fmt(S.stats.limitedTime)) : "";
-      const noteParts = [skipNote, limNote].filter(Boolean);
-      const note = noteParts.length ? " \u00b7 " + noteParts.join(" \u00b7 ") : "";
-      if (stopFlag) setStatus(tr("stStopped") + note);
-      else if (!S.lastError) {
-        S.done = true;
-        if (S.doneByScope) S.doneByScope[S.scope] = true;
+      if (stopFlag) {
+        if (capHit) setStatus(tr("stMax", fmt(S.maxAddsPerRun)));
+        else setStatus(tr("stStopped") + (skipNote || limNote ? " \u00b7 " + [skipNote, limNote].filter(Boolean).join(" \u00b7 ") : ""));
+      } else if (!S.lastError) {
+        const pdEnd = scopePassDone();
+        S.doneByScope[S.scope] = !!(pdEnd.newest && pdEnd.oldest);
+        S.done = S.doneByScope[S.scope];
         S.wanted = false;
-        setStatus(note);   // 状态行已显示"全部完成"，这里补统计注记
+        const addedThisRun = (S.session && S.session.added) || 0;
+        const doneMsg = addedThisRun
+          ? tr("stNewSaved", fmt(addedThisRun))
+          : (sawNewThisRun ? tr("stDone") : tr("stUpToDate"));
+        const note = [doneMsg, skipNote, limNote].filter(Boolean).join(" \u00b7 ");
+        setStatus(note);
+        result = true;
       }
     } catch (e) {
       console.error("[FabMeg] 异常", e);
@@ -667,9 +903,11 @@
         running = false;
         stopKeepAlive();
         S.wanted = keepWanted && !isScopeDone();
+        flushHistory();
         save();
         paint();
       }
+      return result;
     }
   }
 
@@ -694,6 +932,7 @@
     stopKeepAlive();
     keepWanted = false;
     S.wanted = false;
+    flushHistory();
     save();
     setStatus(tr("stStopping"));
     paint();
@@ -707,6 +946,10 @@
     token++;
     keepWanted = false;
     addTimes = [];
+    // 清掉限速退避/节奏状态，避免下次运行把旧的 pauseUntil 等完
+    pauseUntil = 0;
+    gateUntil = 0;
+    limitHits = 0;
     // 保留用户设置（范围/限速），只重置进度数据。scope 属于设置，不应被 reset 改回默认。
     const keepScope = S.scope;
     const keepRate = S.rate;
@@ -715,8 +958,15 @@
     S.scope = keepScope;
     S.rate = keepRate;
     S.maxAddsPerRun = keepMax;
+    S.scan = { scope: keepScope, scanned: 0, added: 0 };
     S.wanted = false;
-    try { chrome.storage.local.set({ [STORE_KEY]: S }); } catch (e) {}
+    clearHistory(); // 重置同时清空已处理记录，下次从头完整扫描
+    persistSettings();
+    try {
+      chrome.storage.local.set({ [STORE_KEY]: S }, () => {
+        if (chrome.runtime.lastError) console.warn("[FabMeg] 重置状态写入失败", chrome.runtime.lastError.message);
+      });
+    } catch (e) {}
     setStatus(tr("stReset"));
     paint();
   }
@@ -724,11 +974,12 @@
   // 手动重试所有失败资源（独立于扫描流程，可随时触发）
   async function retryFailed() {
     if (running || retryRunning) return;
+    retryRunning = true;
+    await histReady;
     const items = (S.failedItems || []).slice();
-    if (!items.length) return;
+    if (!items.length) { retryRunning = false; return; }
     const myToken = ++token;
     running = true;
-    retryRunning = true;
     stopFlag = false;
     S.lastError = "";
     startKeepAlive();
@@ -752,9 +1003,12 @@
           S.stats.failed = Math.max(0, S.stats.failed - 1);
           if (status === 204 || status === 200 || status === 201) {
             S.stats.addedTotal = (S.stats.addedTotal || 0) + 1; // 重试成功计入进度
-            S.ownedDelta = (S.ownedDelta || 0) + 1;
+            if (S.scan) S.scan.added = (S.scan.added || 0) + 1;
             S.session.added++;
             addTimes.push(now());
+            markAdded(it.uid);
+          } else {
+            markOwned(it.uid);
           }
           clearFailedItem(it.uid);
           ok++;
@@ -771,17 +1025,135 @@
         stopKeepAlive();
         S.wanted = false;
         if (!S.lastError) setStatus(tr("stRetryFailedDone", ok, fail));
+        flushHistory();
         save();
         paint();
       }
     }
   }
 
-  function onStart() {
+  /* ------------------------------ 每日自动检查 ------------------------------
+   * 后台 alarm 每 24h 触发一次，这里做两件事：
+   *   1) 复用增量扫描检查头部新资源（run({ daily: true })）
+   *   2) 复查 24h 前因"无免费档"跳过的老资源（头部增量扫描扫不到它们）
+   * 复查限量并按跳过时间从旧到新轮换，避免一次性发出上万请求。
+   * 尚未完成过基础扫描时不自动跑全量，避免安装后突然开始几小时的入库。 */
+  async function recheckSkipped(limit) {
+    const myToken = token;
+    const expired = [];
+    for (const [uid, ts] of histSkipped) {
+      if (now() - ts >= SKIP_TTL_MS) expired.push({ uid, ts });
+    }
+    expired.sort((a, b) => a.ts - b.ts);
+    const items = expired.slice(0, limit || DAILY_SKIP_LIMIT);
+    if (S.scan) S.scan.scanned = (S.scan.scanned || 0) + items.length;
+    let added = 0, still = 0, failed = 0;
+
+    for (const it of items) {
+      if (stopFlag || myToken !== token) break;
+      let picked = null;
+      let netFail = false;
+      try {
+        const r = await req(H + "/i/listings/" + it.uid);
+        if (r.ok) picked = freeOfferFromDetail(await r.json());
+        else if (r.status >= 500 || r.status === 429) netFail = true;
+      } catch (e) {
+        if (e.code === "UNAUTHORIZED") { onUnauthorized(); return { added, still, failed, aborted: true }; }
+        netFail = true; // RATE_LIMITED / 网络错误 / 超时
+      }
+      // 网络/服务端错误重试几次；仍失败则不刷新跳过时间戳（下次复查再来），
+      // 避免把瞬时失败误判成"仍非免费"而推迟 24 小时
+      if (netFail) {
+        for (let i = 0; i < MAX_RETRIES; i++) {
+          if (stopFlag || myToken !== token) break;
+          await sleep(500 * (i + 1) + Math.random() * 300);
+          try {
+            const r = await req(H + "/i/listings/" + it.uid);
+            if (r.ok) { picked = freeOfferFromDetail(await r.json()); netFail = false; break; }
+          } catch (e2) {
+            if (e2.code === "UNAUTHORIZED") { onUnauthorized(); return { added, still, failed, aborted: true }; }
+          }
+        }
+      }
+      if (netFail) { failed++; paint(); continue; }
+      if (!picked || !picked.offerId) { markSkipped(it.uid); still++; continue; }
+      if (picked.limited) S.stats.limitedTime = (S.stats.limitedTime || 0) + 1;
+
+      let status;
+      try { status = await addToLibraryRetry(it.uid, picked.offerId, myToken); }
+      catch (e) {
+        if (e.code === "UNAUTHORIZED") { onUnauthorized(); return { added, still, failed, aborted: true }; }
+        status = 0;
+      }
+      if (status === "stopped") break;
+
+      if (status === 204 || status === 200 || status === 201) {
+        S.stats.owned++;
+        S.stats.addedTotal = (S.stats.addedTotal || 0) + 1;
+        if (S.scan) S.scan.added = (S.scan.added || 0) + 1;
+        S.session.added++;
+        addTimes.push(now());
+        markAdded(it.uid);
+        added++;
+      } else if (status === 400 || status === 409 || status === 422) {
+        S.stats.owned++;
+        markOwned(it.uid);
+      } else {
+        S.stats.failed++;
+        recordFailedItem(it.uid, picked.offerId, "");
+        failed++;
+      }
+      save();
+      paint();
+    }
+    flushHistory();
+    save();
+    paint();
+    return { added, still, failed };
+  }
+
+  async function dailyCheck() {
+    if (running || dailyBusy) return { ok: false, busy: true };
+    await histReady;
+    if (!scopePassDone().newest) return { ok: false, skipped: "baseline-required" };
+
+    dailyBusy = true;
+    stopFlag = false;
+    rateNow = S.rate;
+    limitHits = 0;
+    setStatus(tr("stDailyChecking"));
+    try {
+      const scanOk = await run({ daily: true });
+      if (!scanOk || S.lastError) return { ok: false, error: S.lastError || "interrupted" };
+      const recheck = await recheckSkipped(DAILY_SKIP_LIMIT);
+      if (recheck.aborted) return { ok: false, error: "interrupted" };
+      const added = (S.scan && S.scan.added) || 0;
+      setStatus(added ? tr("stDailyDone", fmt(added)) : tr("stDailyNoNew"));
+      return { ok: true, added, rechecked: recheck.still, failed: recheck.failed };
+    } catch (e) {
+      console.warn("[FabMeg] 每日检查异常", e && e.message || e);
+      return { ok: false, error: String(e && e.message || e) };
+    } finally {
+      dailyBusy = false;
+      flushHistory();
+      save();
+      paint();
+    }
+  }
+
+  function onStart(overrides) {
     if (running) return;
     const v = ui.values();
-    if (v.scope) S.scope = v.scope;
-    S.rate = Math.min(100, Math.max(20, v.rate || 85));
+    const requestedScope = overrides && overrides.scope != null ? overrides.scope : v.scope;
+    const requestedRate = overrides && overrides.rate != null ? overrides.rate : v.rate;
+    const scope = normalizeScope(requestedScope);
+    const rate = normalizeRate(requestedRate);
+    if (scope !== S.scope) {
+      S.scope = scope;
+      S.scan = { scope, scanned: 0, added: 0 };
+    }
+    S.rate = rate;
+    persistSettings();
     save();
     run();
   }
@@ -791,8 +1163,17 @@
     onStart: () => onStart(),
     onStop: () => stop(),
     onReset: () => reset(),
-    onScope: (v) => { S.scope = v; save(); paint(); },
-    onRate: (v) => { S.rate = v; save(); paint(); },
+    onScope: (v) => {
+      if (running) return;
+      const scope = normalizeScope(v);
+      if (scope === S.scope) return;
+      S.scope = scope;
+      S.scan = { scope, scanned: 0, added: 0 };
+      persistSettings();
+      save();
+      paint();
+    },
+    onRate: (v) => { S.rate = normalizeRate(v); persistSettings(); save(); paint(); },
     onRetry: () => retryFailed(),
     onHide: () => setShowPanel(false),
   });
@@ -812,11 +1193,38 @@
   try {
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area !== "local") return;
+      if (changes[HISTORY_KEY] && !running && !retryRunning) {
+        // 其它标签页更新了已处理记录：空闲时并入内存，减少重复请求
+        mergeHistoryFromStorage();
+      }
       if (changes[SHOW_PANEL_KEY]) {
         ui.setVisible(changes[SHOW_PANEL_KEY].newValue !== false);
       }
       if (changes[KEEPALIVE_KEY]) {
         applyKeepAliveSetting(changes[KEEPALIVE_KEY].newValue !== false);
+      }
+      if (changes[SETTINGS_KEY]) {
+        const next = changes[SETTINGS_KEY].newValue || {};
+        let changed = false;
+        if (next.rate != null) {
+          const rate = normalizeRate(next.rate);
+          if (rate !== S.rate) {
+            S.rate = rate;
+            if (!running) rateNow = rate;
+            save();
+            changed = true;
+          }
+        }
+        if (next.scope != null && !running) {
+          const scope = normalizeScope(next.scope);
+          if (scope !== S.scope) {
+            S.scope = scope;
+            S.scan = { scope, scanned: 0, added: 0 };
+            save();
+            changed = true;
+          }
+        }
+        if (changed) paint();
       }
     });
   } catch (e) {}
@@ -841,11 +1249,11 @@
       running,
       done: isScopeDone(),
       error: !!S.lastError,
-      owned: S.stats.addedTotal || 0,  // 展示：本次扫描成功入库数
-      progress: S.stats.addedTotal || 0, // 进度条分子：本次成功入库数
+      saved: (S.scan && S.scan.added) || 0, // 本次扫描新成功入库数，已入库项不计入
+      progress: (S.scan && S.scan.added) || 0, // 进度条分子：本次扫描新成功入库数
       failed: S.stats.failed,
       failedPending: (S.failedItems || []).length,
-      scanned: S.stats.scanned,
+      scanned: (S.scan && S.scan.scanned) || 0,
       target: TARGET[S.scope] || 23000,
       speed: currentSpeed(),
       scope: S.scope,
@@ -861,9 +1269,7 @@
     chrome.runtime.onMessage.addListener((msg, _s, send) => {
       if (!msg || !msg.type) return;
       if (msg.type === "fabmeg:start") {
-        if (msg.scope) S.scope = msg.scope;
-        if (msg.rate) S.rate = Math.min(100, Math.max(20, parseInt(msg.rate, 10) || 85));
-        onStart();
+        onStart({ scope: msg.scope, rate: msg.rate });
         send({ ok: true });
       }
       else if (msg.type === "fabmeg:stop") { stop(); send({ ok: true }); }
@@ -873,6 +1279,9 @@
         send({ ok: true, queued: n });
       }
       else if (msg.type === "fabmeg:reset") { reset(); send({ ok: true }); }
+      else if (msg.type === "fabmeg:daily-check") {
+        dailyCheck().then(send, (e) => send({ ok: false, error: String(e && e.message || e) }));
+      }
       else if (msg.type === "fabmeg:status") {
         send({
           ok: true, running, state: S, rateNow,
@@ -885,29 +1294,11 @@
   } catch (e) { /* ignore */ }
 
   /* ------------------------------ 启动 ------------------------------ */
-  load().then(() => {
+  window.addEventListener("pagehide", flushHistory);
+  load().then(async () => {
+    await histReady;
     try { chrome.storage.local.set({ fabMegLocale: I18N.locale }); } catch (e) { /* ignore */ }
     paint();
-    // 自愈：旧版本曾把 libraryBase 误清零并写入 libraryBaseAt，导致 TTL 内
-    // 不再重统、Saved 一直停在 0。检测到"基数为 0 但统计时间戳存在"时清掉
-    // 时间戳，允许立即重新统计。
-    if ((S.libraryBase || 0) <= 0 && (S.ownedDelta || 0) <= 0 && S.libraryBaseAt) {
-      S.libraryBaseAt = 0;
-      save();
-    }
-    // Saved = 账号库总拥有数：优先在 /library 页读页面显示的数字（最可靠），
-    // 否则退回后台接口统计。库页计数常为异步渲染，故轮询若干次。
-    if (location.pathname.replace(/\/+$/, "") === "/library") {
-      let tries = 0;
-      const grab = () => {
-        if (readLibraryCountFromPage()) return;
-        if (++tries < 20) setTimeout(grab, 500);
-        else refreshLibraryTotal(false); // 库页抓取失败：回退到接口统计
-      };
-      setTimeout(grab, 500);
-    } else {
-      refreshLibraryTotal(false); // 非库页：后台统计账号库总拥有数
-    }
     if (S.lastError) ui.setStatus(S.lastError);
     // 刷新页面后自动续跑（仅当上次处于"应运行"状态）
     if (S.wanted && !isScopeDone()) {
@@ -916,10 +1307,10 @@
     }
   });
 
+  // 只暴露只读诊断；控制操作一律走 chrome.runtime 消息，
+  // 避免页面内任意脚本通过 window.__fabMeg 触发入库/清空进度
   window.__fabMeg = {
     get state() { return S; },
     get running() { return running; },
-    start: onStart, stop, reset, retryFailed,
-    readLibraryCountFromPage, // 诊断用：在 /library 页返回抓到的库总数
   };
 })();

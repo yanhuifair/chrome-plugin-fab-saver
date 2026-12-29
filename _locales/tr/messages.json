@@ -8,14 +8,14 @@
   "panelTitle": {
     "message": "Fab Saver"
   },
-  "added": {
-    "message": "Eklendi"
-  },
   "owned": {
     "message": "Kaydedilen"
   },
   "failed": {
     "message": "Hatalar"
+  },
+  "scanned": {
+    "message": "Taranan"
   },
   "start": {
     "message": "Başlat"
@@ -30,7 +30,7 @@
     "message": "İlerlemeyi sıfırla"
   },
   "resetConfirm": {
-    "message": "Tarama ilerlemesi silinip baştan başlansın mı?"
+    "message": "Tarama ilerlemesi ve içe aktarma geçmişi silinip baştan başlansın mı?"
   },
   "scopeLabel": {
     "message": "Kapsam"
@@ -116,11 +116,35 @@
   "stAutoResume": {
     "message": "Tamamlanmamış çalıştırma bulundu — 2 sn içinde devam edilecek…"
   },
+  "stCheckingNew": {
+    "message": "Yeni öğeler kontrol ediliyor…"
+  },
+  "stNewSaved": {
+    "message": "Bu çalıştırmada {0} yeni kaydedildi"
+  },
+  "stUpToDate": {
+    "message": "Yeni öğe yok — güncel"
+  },
   "stReset": {
     "message": "İlerleme temizlendi"
   },
   "stStopping": {
     "message": "Durduruluyor…"
+  },
+  "dailyCheck": {
+    "message": "Günlük sınırlı ücretsiz kontrolü"
+  },
+  "dailyCheckHint": {
+    "message": "Her gün yeni ücretsiz öğeleri kontrol eder ve atlananları yeniden inceler. Gerekiyorsa arka planda bir Fab sekmesi açar; Chrome'un çalışması gerekir."
+  },
+  "stDailyChecking": {
+    "message": "Günlük kontrol…"
+  },
+  "stDailyDone": {
+    "message": "Günlük kontrol tamamlandı — {0} yeni kaydedildi"
+  },
+  "stDailyNoNew": {
+    "message": "Günlük kontrol tamamlandı — yeni öğe yok"
   },
   "skippedPaid": {
     "message": "ücretsiz olmayan atlandı: {0}"
@@ -163,5 +187,29 @@
   },
   "stRetryFailedDone": {
     "message": "Tamam — {0} kaydedilen, {1} hâlâ başarısız."
+  },
+  "stKeepAliveBlocked": {
+    "message": "Tarayıcı sessiz canlı tutma sesini engelledi. Chrome arka plandaki içe aktarmayı yavaşlatmasın için bu sekmede bir kez tıklayın veya bir tuşa basın."
+  },
+  "tipSaved": {
+    "message": "Bu taramada Fab kitaplığınıza yeni eklenen kaynaklar; her ekleme sunucu tarafından onaylanır. Zaten sahip olunanlar, ücretsiz olmayanlar ve başarısız olanlar sayılmaz."
+  },
+  "tipScanned": {
+    "message": "Bu taramada incelenen ücretsiz ilanlar: yüklenen her sonuç sayfası için +24; yerel geçmişte olup ek istem yapılmadan atlananları da içerir. Yeni tarama başlatıldığında, kapsam değiştiğinde veya ilerleme sıfırlandığında sıfırlanır."
+  },
+  "tipFailed": {
+    "message": "Eklenmesi başarısız olup yeniden deneme bekleyen ilanlar. «Başarısızları yeniden dene» tümünü yeniden dener; her başarı bu sayıyı azaltır. Geçici ağ ve hız sınırı hataları da otomatik olarak yeniden denenir."
+  },
+  "tipProgress": {
+    "message": "İlerleme çubuğu = bu taramadaki yeni kaydedilenler ÷ seçilen kapsamın tahmini katalog büyüklüğü ({0} Megascans / {1} tümü ücretsiz)."
+  },
+  "tipScope": {
+    "message": "Megascans: yalnızca Quixel Megascans satıcısı. Tüm ücretsiz: Fab'daki tüm ücretsiz ilanlar, süreyle sınırlı ücretsizler dahil."
+  },
+  "tipRate": {
+    "message": "Hedef ekleme hızı (öğe/dakika, 20–100). Hız sınırı geldiğinde uzantı otomatik olarak bekler ve hızı düşürür; sonraki çalıştırma bu ayara döner. Çalışırken gösterilen ölçülen hız, son başarılı eklemelerden gelir."
+  },
+  "tipStatus": {
+    "message": "Geçerli çalıştırma durumu. Sağdaki sayı, ölçülen hıza ve kalan kataloga göre tahmin edilen kalan süredir."
   }
 }

@@ -8,14 +8,14 @@
   "panelTitle": {
     "message": "Fab Saver"
   },
-  "added": {
-    "message": "追加済み"
-  },
   "owned": {
     "message": "保存済み"
   },
   "failed": {
     "message": "失敗"
+  },
+  "scanned": {
+    "message": "スキャン済み"
   },
   "start": {
     "message": "開始"
@@ -30,7 +30,7 @@
     "message": "進捗をリセット"
   },
   "resetConfirm": {
-    "message": "スキャン進捗を消して最初からやり直しますか？"
+    "message": "スキャン進捗と取り込み履歴を消して最初からやり直しますか？"
   },
   "scopeLabel": {
     "message": "範囲"
@@ -116,11 +116,35 @@
   "stAutoResume": {
     "message": "未完了の進捗を検出しました。2 秒後に再開します…"
   },
+  "stCheckingNew": {
+    "message": "新着リストを確認中…"
+  },
+  "stNewSaved": {
+    "message": "今回 {0} 件を新規保存"
+  },
+  "stUpToDate": {
+    "message": "新しいリストはありません（最新）"
+  },
   "stReset": {
     "message": "進捗をクリアしました"
   },
   "stStopping": {
     "message": "停止中…"
+  },
+  "dailyCheck": {
+    "message": "毎日の限定無料チェック"
+  },
+  "dailyCheckHint": {
+    "message": "毎日、新着の無料リストと以前スキップした項目を再確認します。必要なら Fab タブをバックグラウンドで開きます。Chrome の実行が必要です。"
+  },
+  "stDailyChecking": {
+    "message": "毎日チェック中…"
+  },
+  "stDailyDone": {
+    "message": "毎日チェック完了 — {0} 件を新規保存"
+  },
+  "stDailyNoNew": {
+    "message": "毎日チェック完了 — 新着なし"
   },
   "skippedPaid": {
     "message": "有料 {0} 件をスキップ"
@@ -163,5 +187,29 @@
   },
   "stRetryFailedDone": {
     "message": "再試行完了：{0} 件保存、{1} 件仍失敗"
+  },
+  "stKeepAliveBlocked": {
+    "message": "ブラウザがサイレントの維持音声をブロックしました。このタブで一度クリックまたはキーを押すと、Chrome がバックグラウンドの取り込みを速度制限しなくなります。"
+  },
+  "tipSaved": {
+    "message": "今回のスキャンで Fab ライブラリへ新規追加に成功したアセット数（1件ずつサーバーが確認）。既存所有・無料以外・失敗した項目は含みません。"
+  },
+  "tipScanned": {
+    "message": "今回のスキャンで確認した無料リスト数：検索結果を1ページ取得するごとに+24。ローカル履歴があり追加リクエストなしでスキップされた項目も含まれます。新しいスキャンの開始、スコープ変更、リセットで0に戻ります。"
+  },
+  "tipFailed": {
+    "message": "追加に失敗して再試行を待っている項目数。「失敗を再試行」ですべてを再追加します。成功するたびにこの数値は減ります。ネットワークやレート制限による一時的な失敗も自動で再試行されます。"
+  },
+  "tipProgress": {
+    "message": "進捗バー = 今回の新規保存数 ÷ スコープのカタログ推定総数（Megascans {0} / 全体無料 {1}）。"
+  },
+  "tipScope": {
+    "message": "Megascans：Quixel Megascans 出版社のみ。全体無料：Fab 上のすべての無料リスト（期間限定無料を含む）。"
+  },
+  "tipRate": {
+    "message": "目標追加速度（件/分、20–100）。レート制限時は自動で待機して減速し、次の実行では設定値に戻ります。実行中の速度は直近の成功から実測した値です。"
+  },
+  "tipStatus": {
+    "message": "現在の状態。右の数字は実測速度と残りカタログから推定した完了までの時間です。"
   }
 }

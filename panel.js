@@ -11,6 +11,8 @@
   const I18N = window.__fabI18n;
   const t = (k, ...a) => I18N.t(k, ...a);
   const num = (n) => I18N.num(n);
+  let VERSION = "";
+  try { VERSION = chrome.runtime.getManifest().version || ""; } catch (e) { /* ignore */ }
 
   const CSS = `
 #fabmeg{
@@ -53,6 +55,8 @@
 #fabmeg .fm-dot.done{background:var(--success)}
 #fabmeg .fm-ttl{font-size:12.5px;font-weight:600;color:var(--fg-1);white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis}
+#fabmeg .fm-ver{flex:0 0 auto;margin-left:-3px;font-size:10px;font-weight:500;line-height:1;
+  color:var(--fg-3);font-variant-numeric:tabular-nums;letter-spacing:.1px;white-space:nowrap}
 #fabmeg .fm-ico{width:24px;height:24px;border:0;border-radius:var(--radius);background:none;
   color:var(--fg-2);cursor:pointer;font-size:13px;line-height:1;flex:0 0 auto;
   display:inline-flex;align-items:center;justify-content:center}
@@ -60,7 +64,7 @@
 #fabmeg .fm-ico:hover{background:var(--fill-subdued-hover);color:var(--fg-1)}
 
 #fabmeg .fm-bd{padding:11px 12px 12px}
-#fabmeg .fm-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+#fabmeg .fm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 #fabmeg .fm-st{background:var(--fill-faint);border-radius:var(--radius);padding:6px 8px 5px;min-width:0}
 #fabmeg .fm-st b{display:block;font-size:15px;font-weight:600;line-height:1.2;
   color:var(--fg-1);font-variant-numeric:tabular-nums;white-space:nowrap;
@@ -69,6 +73,8 @@
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #fabmeg .fm-st.own b{color:#84e076}
 #fabmeg .fm-st.own.zero b{color:var(--fg-3)}
+#fabmeg .fm-st.scan b{color:var(--accent-2)}
+#fabmeg .fm-st.scan.zero b{color:var(--fg-3)}
 #fabmeg .fm-st.err b{color:var(--critical)}
 #fabmeg .fm-st.err.zero b{color:var(--fg-3)}
 
@@ -94,6 +100,7 @@
 #fabmeg .fm-cfg select:hover,#fabmeg .fm-cfg input:hover{border-color:var(--color-border-strong-hover,hsla(0,0%,100%,.65))}
 #fabmeg .fm-cfg select:focus,#fabmeg .fm-cfg input:focus{
   border-color:var(--color-border-focus-default,#fff);background:var(--fill-subdued)}
+#fabmeg .fm-cfg select:disabled{opacity:.55;cursor:not-allowed}
 #fabmeg .fm-cfg select{appearance:none;-webkit-appearance:none;padding-right:24px;cursor:pointer;
   text-overflow:ellipsis;
   background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a6a6a6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -135,16 +142,18 @@
       '<div class="fm-hd" id="fm-hd">' +
         '<span class="fm-dot" id="fm-dot"></span>' +
         '<span class="fm-ttl" id="fm-ttl"></span>' +
+        '<span class="fm-ver" id="fm-ver"></span>' +
         '<button class="fm-ico" id="fm-fold"></button>' +
         '<button class="fm-ico" id="fm-hide" title="\u9690\u85cf">\u00d7</button>' +
       '</div>' +
       '<div class="fm-bd" id="fm-bd">' +
         '<div class="fm-stats">' +
-          '<div class="fm-st own zero"><b id="fm-owned">0</b><span id="fm-k-owned"></span></div>' +
-          '<div class="fm-st err zero"><b id="fm-failed">0</b><span id="fm-k-failed"></span></div>' +
+          '<div class="fm-st own zero" id="fm-card-owned"><b id="fm-owned">0</b><span id="fm-k-owned"></span></div>' +
+          '<div class="fm-st scan zero" id="fm-card-scanned"><b id="fm-scanned">0</b><span id="fm-k-scanned"></span></div>' +
+          '<div class="fm-st err zero" id="fm-card-failed"><b id="fm-failed">0</b><span id="fm-k-failed"></span></div>' +
         '</div>' +
-        '<div class="fm-bar"><div class="fm-fill" id="fm-fill"></div></div>' +
-        '<div class="fm-ln"><span class="fm-s" id="fm-state"></span>' +
+        '<div class="fm-bar" id="fm-bar"><div class="fm-fill" id="fm-fill"></div></div>' +
+        '<div class="fm-ln" id="fm-ln"><span class="fm-s" id="fm-state"></span>' +
           '<span class="fm-r" id="fm-eta"></span></div>' +
         '<div class="fm-msg" id="fm-msg"></div>' +
         '<div class="fm-cfg">' +
@@ -167,11 +176,14 @@
 
     const q = (sel) => el.querySelector(sel);
     const n = {
-      ttl: q("#fm-ttl"), dot: q("#fm-dot"), fold: q("#fm-fold"), hide: q("#fm-hide"),
-      owned: q("#fm-owned"), failed: q("#fm-failed"),
-      kOwned: q("#fm-k-owned"), kFailed: q("#fm-k-failed"),
-      failedCard: el.querySelector(".fm-st.err"),
-      ownedCard: el.querySelector(".fm-st.own"),
+      ttl: q("#fm-ttl"), ver: q("#fm-ver"), dot: q("#fm-dot"), fold: q("#fm-fold"), hide: q("#fm-hide"),
+      owned: q("#fm-owned"), scanned: q("#fm-scanned"), failed: q("#fm-failed"),
+      kOwned: q("#fm-k-owned"), kScanned: q("#fm-k-scanned"), kFailed: q("#fm-k-failed"),
+      ownedCard: q("#fm-card-owned"),
+      scannedCard: q("#fm-card-scanned"),
+      failedCard: q("#fm-card-failed"),
+      bar: q("#fm-bar"),
+      ln: q("#fm-ln"),
       fill: q("#fm-fill"), state: q("#fm-state"), eta: q("#fm-eta"), msg: q("#fm-msg"),
       scope: q("#fm-scope"), rate: q("#fm-rate"),
       kScope: q("#fm-k-scope"), kRate: q("#fm-k-rate"), kUnit: q("#fm-k-unit"),
@@ -185,14 +197,26 @@
     /* ---------- 静态文案（随站点语言变化重刷） ---------- */
     function applyStatic() {
       n.ttl.textContent = t("panelTitle");
+      n.ver.textContent = VERSION ? "v" + VERSION : "";
       n.kOwned.textContent = t("owned");
       n.kFailed.textContent = t("failed");
+      n.kScanned.textContent = t("scanned");
       n.kScope.textContent = t("scopeLabel");
       n.kRate.textContent = t("rateLabel");
       n.kUnit.textContent = t("rateUnit");
       n.oMega.textContent = t("scopeMegascans", num(23000));
       n.oAll.textContent = t("scopeAllFree", num(47000));
       n.reset.title = t("reset");
+      // 悬停提示：写明每个显示数字的来源与口径
+      n.ownedCard.title = t("tipSaved");
+      n.scannedCard.title = t("tipScanned");
+      n.failedCard.title = t("tipFailed");
+      n.bar.title = t("tipProgress", num(23000), num(47000));
+      n.ln.title = t("tipStatus");
+      n.kScope.title = t("tipScope");
+      n.scope.title = t("tipScope");
+      n.kRate.title = t("tipRate");
+      n.rate.title = t("tipRate");
       const folded = el.classList.contains("folded");
       n.fold.textContent = folded ? "+" : "\u2013";
       n.fold.title = folded ? t("expand") : t("collapse");
@@ -208,6 +232,10 @@
       n.rate.value = v;
       h.onRate && h.onRate(v);
     };
+    n.rate.addEventListener("input", () => {
+      const v = parseInt(n.rate.value, 10);
+      if (Number.isFinite(v) && v >= 20 && v <= 100) h.onRate && h.onRate(v);
+    });
     n.fold.onclick = () => {
       el.classList.toggle("folded");
       const folded = el.classList.contains("folded");
@@ -255,9 +283,11 @@
       lastVm = vm;
       running = !!vm.running;
 
-      n.owned.textContent = num(vm.owned);
+      n.owned.textContent = num(vm.saved);
+      n.scanned.textContent = num(vm.scanned);
       n.failed.textContent = num(vm.failed);
-      n.ownedCard.classList.toggle("zero", !vm.owned);
+      n.ownedCard.classList.toggle("zero", !vm.saved);
+      n.scannedCard.classList.toggle("zero", !vm.scanned);
       n.failedCard.classList.toggle("zero", !vm.failed);
 
       const target = vm.target || 23000;
@@ -283,12 +313,13 @@
 
       n.go.textContent = running ? t("pause") : (processed && !vm.done ? t("resume") : t("start"));
       const pending = vm.failedPending || 0;
+      n.scope.disabled = running;
       n.retry.textContent = pending ? t("retryFailedCount", num(pending)) : t("retryFailed");
       n.retry.disabled = !pending || running;
       n.retry.title = t("retryFailedHint");
 
       if (document.activeElement !== n.scope) n.scope.value = vm.scope || "megascans";
-      if (document.activeElement !== n.rate) n.rate.value = running ? (vm.rateNow || vm.rate) : vm.rate;
+      if (document.activeElement !== n.rate) n.rate.value = vm.rate;
     }
 
     applyStatic();

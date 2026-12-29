@@ -10,6 +10,7 @@ EN = {
     "added": "Added",
     "owned": "Saved",
     "failed": "Failed",
+    "scanned": "Scanned",
 
     "start": "Start save",
     "resume": "Resume save",
@@ -49,6 +50,9 @@ EN = {
     "stError": "Error: {0}",
     "stUnauthorized": "Session invalid (401). Reload fab.com, sign in, and add one item manually first.",
     "stAutoResume": "Unfinished run found — resuming in 2s…",
+    "stCheckingNew": "Checking for new listings…",
+    "stNewSaved": "{0} new saved this run",
+    "stUpToDate": "No new listings — up to date",
     "stReset": "Progress cleared",
     "stStopping": "Stopping…",
 }
@@ -61,7 +65,7 @@ LOC["zh_CN"] = {
     "panelTitle": "Fab Saver",
     "added": "已入库", "owned": "已保存", "failed": "失败",
     "start": "开始入库", "resume": "继续入库", "pause": "暂停",
-    "reset": "重置进度", "resetConfirm": "清空扫描进度并从头开始？",
+    "reset": "重置进度", "resetConfirm": "清空扫描进度与入库记录并从头开始？",
     "scopeLabel": "范围", "rateLabel": "速率", "rateUnit": "条 / 分钟",
     "scopeMegascans": "Quixel Megascans · {0}", "scopeAllFree": "全站免费 · {0}",
     "stateIdle": "未开始", "stateIdleScanned": "未开始 · 已扫描 {0}",
@@ -91,7 +95,7 @@ LOC["zh_TW"] = {
     "panelTitle": "Fab Saver",
     "added": "已入庫", "owned": "已儲存", "failed": "失敗",
     "start": "開始入庫", "resume": "繼續入庫", "pause": "暫停",
-    "reset": "重設進度", "resetConfirm": "清除掃描進度並從頭開始？",
+    "reset": "重設進度", "resetConfirm": "清除掃描進度與入庫紀錄並從頭開始？",
     "scopeLabel": "範圍", "rateLabel": "速率", "rateUnit": "筆 / 分鐘",
     "scopeMegascans": "Quixel Megascans · {0}", "scopeAllFree": "全站免費 · {0}",
     "stateIdle": "未開始", "stateIdleScanned": "未開始 · 已掃描 {0}",
@@ -121,7 +125,7 @@ LOC["ja"] = {
     "panelTitle": "Fab Saver",
     "added": "追加済み", "owned": "保存済み", "failed": "失敗",
     "start": "開始", "resume": "再開", "pause": "一時停止",
-    "reset": "進捗をリセット", "resetConfirm": "スキャン進捗を消して最初からやり直しますか？",
+    "reset": "進捗をリセット", "resetConfirm": "スキャン進捗と取り込み履歴を消して最初からやり直しますか？",
     "scopeLabel": "範囲", "rateLabel": "速度", "rateUnit": "件 / 分",
     "scopeMegascans": "Quixel Megascans · {0}", "scopeAllFree": "Fab 全無料 · {0}",
     "stateIdle": "未開始", "stateIdleScanned": "未開始 · {0} 件スキャン",
@@ -151,7 +155,7 @@ LOC["ko"] = {
     "panelTitle": "Fab Saver",
     "added": "추가됨", "owned": "저장됨", "failed": "실패",
     "start": "시작", "resume": "계속", "pause": "일시정지",
-    "reset": "진행 초기화", "resetConfirm": "스캔 진행을 지우고 처음부터 시작할까요?",
+    "reset": "진행 초기화", "resetConfirm": "스캔 진행과 가져오기 기록을 지우고 처음부터 시작할까요?",
     "scopeLabel": "범위", "rateLabel": "속도", "rateUnit": "개 / 분",
     "scopeMegascans": "Quixel Megascans · {0}", "scopeAllFree": "Fab 전체 무료 · {0}",
     "stateIdle": "시작 안 함", "stateIdleScanned": "시작 안 함 · {0}개 스캔",
@@ -181,7 +185,7 @@ LOC["fr"] = {
     "panelTitle": "Fab Saver",
     "added": "Ajoutés", "owned": "Enregistrés", "failed": "Échecs",
     "start": "Démarrer", "resume": "Reprendre", "pause": "Pause",
-    "reset": "Réinitialiser", "resetConfirm": "Effacer la progression du scan et recommencer ?",
+    "reset": "Réinitialiser", "resetConfirm": "Effacer la progression du scan et l'historique d'import, puis recommencer ?",
     "scopeLabel": "Portée", "rateLabel": "Débit", "rateUnit": "/ min",
     "scopeMegascans": "Quixel Megascans · {0}", "scopeAllFree": "Fab gratuit · {0}",
     "stateIdle": "Non démarré", "stateIdleScanned": "Non démarré · {0} scannés",
@@ -211,7 +215,7 @@ LOC["de"] = {
     "panelTitle": "Fab Saver",
     "added": "Hinzugefügt", "owned": "Gespeichert", "failed": "Fehler",
     "start": "Starten", "resume": "Fortsetzen", "pause": "Pause",
-    "reset": "Fortschritt löschen", "resetConfirm": "Scanfortschritt löschen und neu beginnen?",
+    "reset": "Fortschritt löschen", "resetConfirm": "Scanfortschritt und Importverlauf löschen und neu beginnen?",
     "scopeLabel": "Umfang", "rateLabel": "Rate", "rateUnit": "/ Min.",
     "scopeMegascans": "Quixel Megascans · {0}", "scopeAllFree": "Fab gratis · {0}",
     "stateIdle": "Nicht gestartet", "stateIdleScanned": "Nicht gestartet · {0} gescannt",
@@ -241,7 +245,7 @@ LOC["es"] = {
     "panelTitle": "Fab Saver",
     "added": "Añadidos", "owned": "Guardados", "failed": "Fallos",
     "start": "Iniciar", "resume": "Continuar", "pause": "Pausar",
-    "reset": "Reiniciar progreso", "resetConfirm": "¿Borrar el progreso del escaneo y empezar de cero?",
+    "reset": "Reiniciar progreso", "resetConfirm": "¿Borrar el progreso del escaneo y el historial de importación y empezar de cero?",
     "scopeLabel": "Alcance", "rateLabel": "Ritmo", "rateUnit": "/ min",
     "scopeMegascans": "Quixel Megascans · {0}", "scopeAllFree": "Fab gratis · {0}",
     "stateIdle": "Sin iniciar", "stateIdleScanned": "Sin iniciar · {0} escaneados",
@@ -271,7 +275,7 @@ LOC["pt_BR"] = {
     "panelTitle": "Fab Saver",
     "added": "Adicionados", "owned": "Salvos", "failed": "Falhas",
     "start": "Iniciar", "resume": "Continuar", "pause": "Pausar",
-    "reset": "Zerar progresso", "resetConfirm": "Limpar o progresso da varredura e começar de novo?",
+    "reset": "Zerar progresso", "resetConfirm": "Limpar o progresso da varredura e o histórico de importação e começar de novo?",
     "scopeLabel": "Escopo", "rateLabel": "Ritmo", "rateUnit": "/ min",
     "scopeMegascans": "Quixel Megascans · {0}", "scopeAllFree": "Fab grátis · {0}",
     "stateIdle": "Não iniciado", "stateIdleScanned": "Não iniciado · {0} verificados",
@@ -301,7 +305,7 @@ LOC["ru"] = {
     "panelTitle": "Fab Saver",
     "added": "Добавлено", "owned": "Сохранено", "failed": "Ошибки",
     "start": "Начать", "resume": "Продолжить", "pause": "Пауза",
-    "reset": "Сбросить прогресс", "resetConfirm": "Очистить прогресс сканирования и начать заново?",
+    "reset": "Сбросить прогресс", "resetConfirm": "Очистить прогресс сканирования и историю импорта и начать заново?",
     "scopeLabel": "Охват", "rateLabel": "Скорость", "rateUnit": "/ мин",
     "scopeMegascans": "Quixel Megascans · {0}", "scopeAllFree": "Весь бесплатный Fab · {0}",
     "stateIdle": "Не запущено", "stateIdleScanned": "Не запущено · просканировано {0}",
@@ -331,7 +335,7 @@ LOC["it"] = {
     "panelTitle": "Fab Saver",
     "added": "Aggiunti", "owned": "Salvati", "failed": "Errori",
     "start": "Avvia", "resume": "Riprendi", "pause": "Pausa",
-    "reset": "Azzera progresso", "resetConfirm": "Cancellare il progresso della scansione e ricominciare?",
+    "reset": "Azzera progresso", "resetConfirm": "Cancellare il progresso della scansione e la cronologia di importazione e ricominciare?",
     "scopeLabel": "Ambito", "rateLabel": "Velocità", "rateUnit": "/ min",
     "scopeMegascans": "Quixel Megascans · {0}", "scopeAllFree": "Fab gratuito · {0}",
     "stateIdle": "Non avviato", "stateIdleScanned": "Non avviato · {0} analizzati",
@@ -361,7 +365,7 @@ LOC["pl"] = {
     "panelTitle": "Fab Saver",
     "added": "Dodane", "owned": "Zapisane", "failed": "Błędy",
     "start": "Start", "resume": "Wznów", "pause": "Pauza",
-    "reset": "Wyczyść postęp", "resetConfirm": "Wyczyścić postęp skanowania i zacząć od nowa?",
+    "reset": "Wyczyść postęp", "resetConfirm": "Wyczyścić postęp skanowania i historię importu i zacząć od nowa?",
     "scopeLabel": "Zakres", "rateLabel": "Tempo", "rateUnit": "/ min",
     "scopeMegascans": "Quixel Megascans · {0}", "scopeAllFree": "Cały darmowy Fab · {0}",
     "stateIdle": "Nie uruchomiono", "stateIdleScanned": "Nie uruchomiono · przeskanowano {0}",
@@ -391,7 +395,7 @@ LOC["tr"] = {
     "panelTitle": "Fab Saver",
     "added": "Eklendi", "owned": "Kaydedilen", "failed": "Hatalar",
     "start": "Başlat", "resume": "Devam", "pause": "Duraklat",
-    "reset": "İlerlemeyi sıfırla", "resetConfirm": "Tarama ilerlemesi silinip baştan başlansın mı?",
+    "reset": "İlerlemeyi sıfırla", "resetConfirm": "Tarama ilerlemesi ve içe aktarma geçmişi silinip baştan başlansın mı?",
     "scopeLabel": "Kapsam", "rateLabel": "Hız", "rateUnit": "/ dk",
     "scopeMegascans": "Quixel Megascans · {0}", "scopeAllFree": "Tüm ücretsiz Fab · {0}",
     "stateIdle": "Başlatılmadı", "stateIdleScanned": "Başlatılmadı · {0} tarandı",
@@ -414,6 +418,111 @@ LOC["tr"] = {
     "stAutoResume": "Tamamlanmamış çalıştırma bulundu — 2 sn içinde devam edilecek…",
     "stReset": "İlerleme temizlendi", "stStopping": "Durduruluyor…",
 }
+
+# 增量检查 / 完成提示
+LOC["zh_CN"]["stCheckingNew"] = "正在检查新资源…"
+LOC["zh_CN"]["stNewSaved"] = "本次新入库 {0} 个"
+LOC["zh_CN"]["stUpToDate"] = "没有新资源，已是最新"
+LOC["zh_TW"]["stCheckingNew"] = "正在檢查新資源…"
+LOC["zh_TW"]["stNewSaved"] = "本次新入庫 {0} 個"
+LOC["zh_TW"]["stUpToDate"] = "沒有新資源，已是最新"
+LOC["ja"]["stCheckingNew"] = "新着リストを確認中…"
+LOC["ja"]["stNewSaved"] = "今回 {0} 件を新規保存"
+LOC["ja"]["stUpToDate"] = "新しいリストはありません（最新）"
+LOC["ko"]["stCheckingNew"] = "새 항목 확인 중…"
+LOC["ko"]["stNewSaved"] = "이번 실행에서 {0}개 새로 저장됨"
+LOC["ko"]["stUpToDate"] = "새 항목 없음 — 최신 상태"
+LOC["fr"]["stCheckingNew"] = "Recherche de nouvelles ressources…"
+LOC["fr"]["stNewSaved"] = "{0} nouvelles ressources enregistrées"
+LOC["fr"]["stUpToDate"] = "Aucune nouvelle ressource — à jour"
+LOC["de"]["stCheckingNew"] = "Suche nach neuen Einträgen…"
+LOC["de"]["stNewSaved"] = "{0} neue in diesem Lauf gespeichert"
+LOC["de"]["stUpToDate"] = "Keine neuen Einträge — aktuell"
+LOC["es"]["stCheckingNew"] = "Buscando nuevos recursos…"
+LOC["es"]["stNewSaved"] = "{0} nuevos guardados en esta ejecución"
+LOC["es"]["stUpToDate"] = "Sin recursos nuevos — al día"
+LOC["pt_BR"]["stCheckingNew"] = "Verificando novos itens…"
+LOC["pt_BR"]["stNewSaved"] = "{0} novos salvos nesta execução"
+LOC["pt_BR"]["stUpToDate"] = "Nenhum item novo — tudo atualizado"
+LOC["ru"]["stCheckingNew"] = "Проверка новых ресурсов…"
+LOC["ru"]["stNewSaved"] = "Сохранено новых за запуск: {0}"
+LOC["ru"]["stUpToDate"] = "Новых ресурсов нет — всё актуально"
+LOC["it"]["stCheckingNew"] = "Controllo di nuovi elementi…"
+LOC["it"]["stNewSaved"] = "{0} nuovi salvati in questa esecuzione"
+LOC["it"]["stUpToDate"] = "Nessun nuovo elemento — aggiornato"
+LOC["pl"]["stCheckingNew"] = "Sprawdzanie nowych pozycji…"
+LOC["pl"]["stNewSaved"] = "Zapisano nowych w tym uruchomieniu: {0}"
+LOC["pl"]["stUpToDate"] = "Brak nowych pozycji — wszystko aktualne"
+LOC["tr"]["stCheckingNew"] = "Yeni öğeler kontrol ediliyor…"
+LOC["tr"]["stNewSaved"] = "Bu çalıştırmada {0} yeni kaydedildi"
+LOC["tr"]["stUpToDate"] = "Yeni öğe yok — güncel"
+
+# 每日自动检查（开关 + 完成提示）
+EN["dailyCheck"] = "Daily limited-time check"
+EN["dailyCheckHint"] = "Checks once a day for new free listings and rechecks items skipped as paid. Opens a background Fab tab if needed; Chrome must be running."
+EN["stDailyChecking"] = "Daily check…"
+EN["stDailyDone"] = "Daily check — {0} new saved"
+EN["stDailyNoNew"] = "Daily check — nothing new"
+LOC["zh_CN"]["dailyCheck"] = "每日自动检查限时免费"
+LOC["zh_CN"]["dailyCheckHint"] = "每天自动检查新上架的免费资源，并复查之前跳过的资源。必要时会后台打开 Fab 标签页；需保持 Chrome 运行。"
+LOC["zh_CN"]["stDailyChecking"] = "每日检查中…"
+LOC["zh_CN"]["stDailyDone"] = "每日检查完成：新入库 {0} 个"
+LOC["zh_CN"]["stDailyNoNew"] = "每日检查完成：没有新资源"
+LOC["zh_TW"]["dailyCheck"] = "每日自動檢查限時免費"
+LOC["zh_TW"]["dailyCheckHint"] = "每天自動檢查新上架的免費資源，並複查先前略過的資源。必要時會在背景開啟 Fab 分頁；需保持 Chrome 執行。"
+LOC["zh_TW"]["stDailyChecking"] = "每日檢查中…"
+LOC["zh_TW"]["stDailyDone"] = "每日檢查完成：新入庫 {0} 個"
+LOC["zh_TW"]["stDailyNoNew"] = "每日檢查完成：沒有新資源"
+LOC["ja"]["dailyCheck"] = "毎日の限定無料チェック"
+LOC["ja"]["dailyCheckHint"] = "毎日、新着の無料リストと以前スキップした項目を再確認します。必要なら Fab タブをバックグラウンドで開きます。Chrome の実行が必要です。"
+LOC["ja"]["stDailyChecking"] = "毎日チェック中…"
+LOC["ja"]["stDailyDone"] = "毎日チェック完了 — {0} 件を新規保存"
+LOC["ja"]["stDailyNoNew"] = "毎日チェック完了 — 新着なし"
+LOC["ko"]["dailyCheck"] = "매일 한정 무료 확인"
+LOC["ko"]["dailyCheckHint"] = "매일 새 무료 항목과 이전에 건너뛴 항목을 다시 확인합니다. 필요하면 Fab 탭을 백그라운드로 엽니다. Chrome이 실행 중이어야 합니다."
+LOC["ko"]["stDailyChecking"] = "매일 확인 중…"
+LOC["ko"]["stDailyDone"] = "매일 확인 완료 — {0}개 새로 저장"
+LOC["ko"]["stDailyNoNew"] = "매일 확인 완료 — 새 항목 없음"
+LOC["fr"]["dailyCheck"] = "Vérification quotidienne des offres limitées"
+LOC["fr"]["dailyCheckHint"] = "Vérifie chaque jour les nouvelles ressources gratuites et réexamine celles ignorées. Ouvre un onglet Fab en arrière-plan si nécessaire ; Chrome doit rester ouvert."
+LOC["fr"]["stDailyChecking"] = "Vérification quotidienne…"
+LOC["fr"]["stDailyDone"] = "Vérification terminée — {0} nouvelles ressources enregistrées"
+LOC["fr"]["stDailyNoNew"] = "Vérification terminée — rien de nouveau"
+LOC["de"]["dailyCheck"] = "Täglicher Check für zeitlich begrenzt kostenlose Assets"
+LOC["de"]["dailyCheckHint"] = "Prüft täglich neue kostenlose Listings und überprüft zuvor übersprungene erneut. Öffnet bei Bedarf einen Fab-Tab im Hintergrund; Chrome muss laufen."
+LOC["de"]["stDailyChecking"] = "Täglicher Check…"
+LOC["de"]["stDailyDone"] = "Täglicher Check abgeschlossen — {0} neu gespeichert"
+LOC["de"]["stDailyNoNew"] = "Täglicher Check abgeschlossen — nichts Neues"
+LOC["es"]["dailyCheck"] = "Comprobación diaria de ofertas temporales"
+LOC["es"]["dailyCheckHint"] = "Comprueba cada día los nuevos recursos gratuitos y vuelve a revisar los omitidos. Abre una pestaña de Fab en segundo plano si hace falta; Chrome debe estar abierto."
+LOC["es"]["stDailyChecking"] = "Comprobación diaria…"
+LOC["es"]["stDailyDone"] = "Comprobación diaria — {0} nuevos guardados"
+LOC["es"]["stDailyNoNew"] = "Comprobación diaria — sin novedades"
+LOC["pt_BR"]["dailyCheck"] = "Verificação diária de gratuidade por tempo limitado"
+LOC["pt_BR"]["dailyCheckHint"] = "Verifica diariamente novos itens gratuitos e reaponta os ignorados. Abre uma aba do Fab em segundo plano se necessário; o Chrome precisa estar em execução."
+LOC["pt_BR"]["stDailyChecking"] = "Verificação diária…"
+LOC["pt_BR"]["stDailyDone"] = "Verificação diária — {0} novos salvos"
+LOC["pt_BR"]["stDailyNoNew"] = "Verificação diária — nenhum item novo"
+LOC["ru"]["dailyCheck"] = "Ежедневная проверка временно бесплатных"
+LOC["ru"]["dailyCheckHint"] = "Ежедневно проверяет новые бесплатные ресурсы и повторно проверяет пропущенные. При необходимости открывает вкладку Fab в фоне; Chrome должен быть запущен."
+LOC["ru"]["stDailyChecking"] = "Ежедневная проверка…"
+LOC["ru"]["stDailyDone"] = "Ежедневная проверка завершена — сохранено {0}"
+LOC["ru"]["stDailyNoNew"] = "Ежедневная проверка завершена — новых нет"
+LOC["it"]["dailyCheck"] = "Controllo giornaliero degli elementi a tempo limitato"
+LOC["it"]["dailyCheckHint"] = "Controlla ogni giorno i nuovi elementi gratuiti e ricontrolla quelli saltati. Apre una scheda Fab in background se necessario; Chrome deve essere in esecuzione."
+LOC["it"]["stDailyChecking"] = "Controllo giornaliero…"
+LOC["it"]["stDailyDone"] = "Controllo giornaliero — {0} nuovi salvati"
+LOC["it"]["stDailyNoNew"] = "Controllo giornaliero — nessuna novità"
+LOC["pl"]["dailyCheck"] = "Codzienne sprawdzanie ofert czasowych"
+LOC["pl"]["dailyCheckHint"] = "Codziennie sprawdza nowe darmowe pozycje i ponownie sprawdza pominięte. W razie potrzeby otwiera kartę Fab w tle; Chrome musi działać."
+LOC["pl"]["stDailyChecking"] = "Codzienne sprawdzanie…"
+LOC["pl"]["stDailyDone"] = "Codzienne sprawdzanie zakończone — zapisano {0} nowych"
+LOC["pl"]["stDailyNoNew"] = "Codzienne sprawdzanie zakończone — brak nowych"
+LOC["tr"]["dailyCheck"] = "Günlük sınırlı ücretsiz kontrolü"
+LOC["tr"]["dailyCheckHint"] = "Her gün yeni ücretsiz öğeleri kontrol eder ve atlananları yeniden inceler. Gerekiyorsa arka planda bir Fab sekmesi açar; Chrome'un çalışması gerekir."
+LOC["tr"]["stDailyChecking"] = "Günlük kontrol…"
+LOC["tr"]["stDailyDone"] = "Günlük kontrol tamamlandı — {0} yeni kaydedildi"
+LOC["tr"]["stDailyNoNew"] = "Günlük kontrol tamamlandı — yeni öğe yok"
 
 EN["skippedPaid"] = "skipped non-free: {0}"
 LOC["zh_CN"]["skippedPaid"] = "已跳过非免费 {0} 个"
@@ -607,6 +716,146 @@ LOC["tr"]["retryFailedCount"] = "Başarısızları yeniden dene ({0})"
 LOC["tr"]["retryFailedHint"] = "Tüm başarısız öğeleri yeniden dene"
 LOC["tr"]["stRetryFailedRun"] = "{0} başarısız öğe yeniden deneniyor…"
 LOC["tr"]["stRetryFailedDone"] = "Tamam — {0} kaydedilen, {1} hâlâ başarısız."
+
+# 统计卡片：已扫描（与“已保存”分开）
+LOC["zh_CN"]["scanned"] = "已扫描"
+LOC["zh_TW"]["scanned"] = "已掃描"
+LOC["ja"]["scanned"] = "スキャン済み"
+LOC["ko"]["scanned"] = "스캔됨"
+LOC["fr"]["scanned"] = "Analysés"
+LOC["de"]["scanned"] = "Gescannt"
+LOC["es"]["scanned"] = "Escaneados"
+LOC["pt_BR"]["scanned"] = "Digitalizados"
+LOC["ru"]["scanned"] = "Просканировано"
+LOC["it"]["scanned"] = "Analizzati"
+LOC["pl"]["scanned"] = "Przeskanowano"
+LOC["tr"]["scanned"] = "Taranan"
+
+# 保活音频被自动播放策略拦截时的提示（1.1.18 新增）
+EN["stKeepAliveBlocked"] = "The browser blocked the silent keep-alive audio. Click or press a key once on this tab so Chrome won't throttle the background import."
+LOC["zh_CN"]["stKeepAliveBlocked"] = "浏览器阻止了静音保活音频。在本标签页上点击一下或按一次键，Chrome 才不会对后台入库降速。"
+LOC["zh_TW"]["stKeepAliveBlocked"] = "瀏覽器阻止了靜音保活音訊。在此分頁上點擊一下或按一次鍵，Chrome 才不會對背景入庫降速。"
+LOC["ja"]["stKeepAliveBlocked"] = "ブラウザがサイレントの維持音声をブロックしました。このタブで一度クリックまたはキーを押すと、Chrome がバックグラウンドの取り込みを速度制限しなくなります。"
+LOC["ko"]["stKeepAliveBlocked"] = "브라우저가 무음 유지 오디오를 차단했습니다. 이 탭을 한 번 클릭하거나 키를 누르면 Chrome이 백그라운드 가져오기를 속도 제한하지 않습니다."
+LOC["fr"]["stKeepAliveBlocked"] = "Le navigateur a bloqué l'audio de maintien silencieux. Cliquez ou appuyez sur une touche une fois dans cet onglet pour que Chrome ne ralentisse pas l'importation en arrière-plan."
+LOC["de"]["stKeepAliveBlocked"] = "Der Browser hat den stillen Halte-Audio blockiert. Klicke oder drücke einmal eine Taste in diesem Tab, damit Chrome den Import im Hintergrund nicht drosselt."
+LOC["es"]["stKeepAliveBlocked"] = "El navegador bloqueó el audio de mantenimiento silencioso. Haz clic o pulsa una tecla una vez en esta pestaña para que Chrome no reduzca la velocidad de la importación en segundo plano."
+LOC["pt_BR"]["stKeepAliveBlocked"] = "O navegador bloqueou o áudio silencioso de manutenção. Clique ou pressione uma tecla uma vez nesta aba para o Chrome não limitar a importação em segundo plano."
+LOC["ru"]["stKeepAliveBlocked"] = "Браузер заблокировал тихий звук поддержания активности. Один раз кликните или нажмите клавишу на этой вкладке, чтобы Chrome не замедлял фоновый импорт."
+LOC["it"]["stKeepAliveBlocked"] = "Il browser ha bloccato l'audio di mantenimento silenzioso. Fai clic o premi un tasto una volta in questa scheda perché Chrome non riduca la velocità dell'importazione in background."
+LOC["pl"]["stKeepAliveBlocked"] = "Przeglądarka zablokowała cichy dźwięk podtrzymujący aktywność. Kliknij lub naciśnij klawisz raz na tej karcie, aby Chrome nie ograniczał prędkości importu w tle."
+LOC["tr"]["stKeepAliveBlocked"] = "Tarayıcı sessiz canlı tutma sesini engelledi. Chrome arka plandaki içe aktarmayı yavaşlatmasın için bu sekmede bir kez tıklayın veya bir tuşa basın."
+
+# 移除废弃键 "added"：1.1.13 起 Saved 已改为本次扫描计数，代码不再引用该键
+del EN["added"]
+for _loc_table in LOC.values():
+    _loc_table.pop("added", None)
+
+# 数据悬停提示：写明每个显示数字的来源与口径（1.1.18）
+EN["tipSaved"] = "Resources newly added to your Fab library during the current scan; each add is confirmed by the server. Already-owned, non-free and failed items are not counted."
+EN["tipScanned"] = "Free listings examined during the current scan: +24 for every search results page fetched, including entries already in the local history that are skipped without extra requests. Resets when a new scan starts, the scope changes, or progress is reset."
+EN["tipFailed"] = "Listings whose add failed and are waiting to be retried. “Retry failed” adds them all again; each success lowers this count. Transient network and rate-limit failures are retried automatically."
+EN["tipProgress"] = "Progress bar = new saves this scan ÷ estimated catalogue size for the selected scope ({0} Megascans / {1} all free)."
+EN["tipScope"] = "Megascans: only the Quixel Megascans seller. All free: every free listing on Fab, including limited-time free items."
+EN["tipRate"] = "Target add rate in items per minute (20–100). When rate-limited the extension waits and lowers the rate automatically; the next run starts from this setting again. The measured speed shown while running comes from recent successful adds."
+EN["tipStatus"] = "Current run state. The figure on the right is the estimated time left, based on the measured speed and the remaining catalogue."
+
+LOC["zh_CN"]["tipSaved"] = "本次扫描新成功入库的资源数；每条均由服务器确认入库。已拥有、非免费和失败的条目不计入。"
+LOC["zh_CN"]["tipScanned"] = "本次扫描检查过的免费资源条目数：每抓取一页搜索结果 +24，包含命中本地历史、无需额外请求即跳过的条目。新一轮扫描开始、切换范围或重置进度时清零。"
+LOC["zh_CN"]["tipFailed"] = "入库失败、等待重试的条目数。“重试失败”会全部重新入库，每成功一条即减一；网络、限速等瞬时失败也会自动重试。"
+LOC["zh_CN"]["tipProgress"] = "进度条 = 本次扫描新入库数 ÷ 所选范围的目录估算总量（{0} Megascans / {1} 全站免费）。"
+LOC["zh_CN"]["tipScope"] = "Megascans：仅 Quixel Megascans 卖家。全站免费：Fab 上所有免费资源，含限时免费。"
+LOC["zh_CN"]["tipRate"] = "目标入库速率（条/分钟，20–100）。被限速时会自动等待并降速，下次运行从设定值重新开始；运行中显示的速率按最近成功入库实测。"
+LOC["zh_CN"]["tipStatus"] = "当前运行状态；右侧数字为按实测速率与剩余目录估算的剩余时间。"
+
+LOC["zh_TW"]["tipSaved"] = "本次掃描新成功入庫的資源數；每筆均由伺服器確認入庫。已擁有、非免費和失敗的項目不計入。"
+LOC["zh_TW"]["tipScanned"] = "本次掃描檢查過的免費資源項目數：每抓取一頁搜尋結果 +24，包含命中本地歷史、無需額外請求即跳過的項目。新一輪掃描開始、切換範圍或重設進度時清零。"
+LOC["zh_TW"]["tipFailed"] = "入庫失敗、等待重試的項目數。“重試失敗”會全部重新入庫，每成功一筆即減一；網路、限速等瞬時失敗也會自動重試。"
+LOC["zh_TW"]["tipProgress"] = "進度條 = 本次掃描新入庫數 ÷ 所選範圍的目錄估算總量（{0} Megascans / {1} 全站免費）。"
+LOC["zh_TW"]["tipScope"] = "Megascans：僅 Quixel Megascans 賣家。全站免費：Fab 上所有免費資源，含限時免費。"
+LOC["zh_TW"]["tipRate"] = "目標入庫速率（筆/分鐘，20–100）。被限速時會自動等待並降速，下次運行從設定值重新開始；運行中顯示的速率按最近成功入庫實測。"
+LOC["zh_TW"]["tipStatus"] = "當前運行狀態；右側數字為按實測速率與剩餘目錄估算的剩餘時間。"
+
+LOC["ja"]["tipSaved"] = "今回のスキャンで Fab ライブラリへ新規追加に成功したアセット数（1件ずつサーバーが確認）。既存所有・無料以外・失敗した項目は含みません。"
+LOC["ja"]["tipScanned"] = "今回のスキャンで確認した無料リスト数：検索結果を1ページ取得するごとに+24。ローカル履歴があり追加リクエストなしでスキップされた項目も含まれます。新しいスキャンの開始、スコープ変更、リセットで0に戻ります。"
+LOC["ja"]["tipFailed"] = "追加に失敗して再試行を待っている項目数。「失敗を再試行」ですべてを再追加します。成功するたびにこの数値は減ります。ネットワークやレート制限による一時的な失敗も自動で再試行されます。"
+LOC["ja"]["tipProgress"] = "進捗バー = 今回の新規保存数 ÷ スコープのカタログ推定総数（Megascans {0} / 全体無料 {1}）。"
+LOC["ja"]["tipScope"] = "Megascans：Quixel Megascans 出版社のみ。全体無料：Fab 上のすべての無料リスト（期間限定無料を含む）。"
+LOC["ja"]["tipRate"] = "目標追加速度（件/分、20–100）。レート制限時は自動で待機して減速し、次の実行では設定値に戻ります。実行中の速度は直近の成功から実測した値です。"
+LOC["ja"]["tipStatus"] = "現在の状態。右の数字は実測速度と残りカタログから推定した完了までの時間です。"
+
+LOC["ko"]["tipSaved"] = "현재 스캔에서 Fab 라이브러리에 새로 추가된 에셋 수(각 추가를 서버가 확인). 이미 소유한 항목, 무료가 아닌 항목, 실패한 항목은 포함하지 않습니다."
+LOC["ko"]["tipScanned"] = "현재 스캔에서 확인한 무료 목록 수: 검색 결과 한 페이지를 가져올 때마다 +24. 로컬 기록 때문에 추가 요청 없이 건너뛴 항목도 포함됩니다. 새 스캔 시작, 범위 변경, 초기화 시 0으로 돌아갑니다."
+LOC["ko"]["tipFailed"] = "추가에 실패해 재시도를 기다리는 항목 수. ‘실패 재시도’로 모두 다시 추가하며 성공할 때마다 이 숫자가 줄어듭니다. 네트워크/속도 제한으로 인한 일시적 실패도 자동으로 재시도됩니다."
+LOC["ko"]["tipProgress"] = "진행 표시줄 = 이번 스캔의 새로 저장한 수 ÷ 선택한 범위의 카탈로그 예상 총수(Megascans {0} / 전체 무료 {1})."
+LOC["ko"]["tipScope"] = "Megascans: Quixel Megascans 판매자만. 전체 무료: Fab의 모든 무료 목록(한정 시간 무료 포함)."
+LOC["ko"]["tipRate"] = "목표 추가 속도(건/분, 20–100). 속도 제한 시 자동으로 대기하며 속도를 낮추고, 다음 실행 때 이 설정값으로 돌아갑니다. 실행 중 표시되는 속도는 최근 성공 기준으로 측정한 값입니다."
+LOC["ko"]["tipStatus"] = "현재 실행 상태; 오른쪽 숫자는 측정된 속도와 남은 카탈로그로 추정한 남은 시간입니다."
+
+LOC["fr"]["tipSaved"] = "Ressources nouvellement ajoutées à votre bibliothèque Fab pendant l’analyse en cours ; chaque ajout est confirmé par le serveur. Les éléments déjà possédés, non gratuits ou en échec ne sont pas comptés."
+LOC["fr"]["tipScanned"] = "Annonces gratuites examinées pendant l’analyse en cours : +24 par page de résultats chargée, y compris celles déjà dans l’historique local et ignorées sans requête supplémentaire. Remis à zéro au démarrage d’une nouvelle analyse, au changement de périmètre ou de réinitialisation."
+LOC["fr"]["tipFailed"] = "Annonces dont l’ajout a échoué et attendent une nouvelle tentative. « Relancer les échecs » les replace toutes ; chaque succès réduit ce nombre. Les échecs réseau et de limitation de débit sont aussi relancés automatiquement."
+LOC["fr"]["tipProgress"] = "Barre de progression = nouveaux ajouts de cette analyse ÷ taille estimée du catalogue du périmètre choisi ({0} Megascans / {1} tous gratuits)."
+LOC["fr"]["tipScope"] = "Megascans : uniquement le vendeur Quixel Megascans. Tous gratuits : toutes les annonces gratuites de Fab, y compris les offres à durée limitée."
+LOC["fr"]["tipRate"] = "Vitesse d’ajout cible (éléments/min, 20–100). En cas de limitation, l’extension met en pause et réduit la vitesse automatiquement ; la prochaine reprise repart de ce réglage. La vitesse mesurée affichée vient des ajouts récents."
+LOC["fr"]["tipStatus"] = "État de l’exécution en cours. La valeur à droite est le temps restant estimé, d’après la vitesse mesurée et le catalogue restant."
+
+LOC["de"]["tipSaved"] = "In diesem Durchlauf neu zur Fab-Bibliothek hinzugefügte Assets; jede Hinzufügung ist vom Server bestätigt. Bereits vorhandene, nicht kostenlose und fehlgeschlagene Einträge zählen nicht mit."
+LOC["de"]["tipScanned"] = "In diesem Durchlauf geprüfte kostenlose Listings: +24 pro geladener Suchseite, auch Einträge, die über den lokalen Verlauf ohne zusätzliche Anfragen übersprungen werden. Wird bei neuem Durchlauf, Range-Wechsel oder Reset auf null gesetzt."
+LOC["de"]["tipFailed"] = "Listings, deren Hinzufügen fehlschlug und auf einen erneuten Versuch warten. „Fehler wiederholen“ fügt alle erneut hinzu; jeder Erfolg senkt diese Zahl. Vorübergehende Netzwerk- und Ratenlimit-Fehler werden automatisch wiederholt."
+LOC["de"]["tipProgress"] = "Fortschrittsbalken = neu gespeicherte Einträge dieses Durchlaufs ÷ geschätzte Kataloggröße der gewählten Range ({0} Megascans / {1} alles kostenlos)."
+LOC["de"]["tipScope"] = "Megascans: nur den Quixel-Megascans-Seller. Alles kostenlos: alle kostenlosen Listings auf Fab, auch zeitlich begrenzte."
+LOC["de"]["tipRate"] = "Zielrate pro Minute (20–100). Bei Ratenlimit wartet die Extension automatisch und drosselt; der nächste Durchlauf startet wieder mit dieser Einstellung. Die angezeigte gemessene Geschwindigkeit stammt aus den letzten erfolgreichen Hinzufügungen."
+LOC["de"]["tipStatus"] = "Aktueller Status. Die rechte Zahl ist die restliche Zeit, geschätzt aus gemessener Geschwindigkeit und übrigem Katalog."
+
+LOC["es"]["tipSaved"] = "Recursos recién añadidos a tu biblioteca Fab durante el análisis actual; cada adición queda confirmada por el servidor. No se cuentan los ya poseídos, los no gratuitos ni los fallidos."
+LOC["es"]["tipScanned"] = "Fichas gratuitas examinadas durante el análisis actual: +24 por cada página de resultados cargada, incluidas las ya registradas en el historial local que se omiten sin peticiones extra. Se reinicia al iniciar un análisis nuevo, al cambiar de alcance o al restablecer el progreso."
+LOC["es"]["tipFailed"] = "Fichas cuyo añadido falló y esperan reintento. «Reintentar fallidos» las vuelve a añadir todas; cada éxito reduce este número. Los fallos transitorios de red y de límite de velocidad también se reintentan automáticamente."
+LOC["es"]["tipProgress"] = "Barra de progreso = añadidos nuevos de este análisis ÷ tamaño estimado del catálogo del alcance elegido ({0} Megascans / {1} todos gratis)."
+LOC["es"]["tipScope"] = "Megascans: solo el vendedor Quixel Megascans. Todos gratis: todas las fichas gratuitas de Fab, incluidas las de tiempo limitado."
+LOC["es"]["tipRate"] = "Velocidad objetivo de adición (fichas/min, 20–100). Si hay límite de velocidad, la extensión hace una pausa y la reduce automáticamente; la próxima ejecución vuelve a este ajuste. La velocidad medida que se muestra proviene de las adiciones recientes."
+LOC["es"]["tipStatus"] = "Estado de la ejecución. La cifra de la derecha es el tiempo restante estimado según la velocidad medida y el catálogo pendiente."
+
+LOC["pt_BR"]["tipSaved"] = "Recursos recém-adicionados à sua biblioteca Fab durante a verificação atual; cada adição é confirmada pelo servidor. Itens já possuídos, não gratuitos e com falha não são contados."
+LOC["pt_BR"]["tipScanned"] = "Itens gratuitos verificados na verificação atual: +24 por página de resultados carregada, incluindo os já no histórico local e pulados sem requisições extras. Zera ao iniciar uma nova verificação, ao mudar o escopo ou ao redefinir o progresso."
+LOC["pt_BR"]["tipFailed"] = "Itens cuja adição falhou e aguardam nova tentativa. «Tentar falhas novamente» os reenvia todos; cada sucesso reduz este número. Falhas transitórias de rede e de limite de velocidade também são retentadas automaticamente."
+LOC["pt_BR"]["tipProgress"] = "Barra de progresso = novos salvos nesta verificação ÷ tamanho estimado do catálogo do escopo escolhido ({0} Megascans / {1} todos grátis)."
+LOC["pt_BR"]["tipScope"] = "Megascans: apenas o vendedor Quixel Megascans. Todos grátis: todos os itens gratuitos da Fab, incluindo ofertas por tempo limitado."
+LOC["pt_BR"]["tipRate"] = "Taxa alvo de adição (itens/min, 20–100). Em limite de velocidade, a extensão faz uma pausa e a reduz automaticamente; a próxima execução volta a esta configuração. A velocidade medida exibida vem das adições recentes."
+LOC["pt_BR"]["tipStatus"] = "Estado da execução. O número à direita é o tempo restante estimado pela velocidade medida e pelo catálogo restante."
+
+LOC["ru"]["tipSaved"] = "Ресурсы, вновь добавленные в вашу библиотеку Fab во время текущего сканирования; каждое добавление подтверждено сервером. Уже имеющиеся, платные и завершившиеся ошибкой записи не учитываются."
+LOC["ru"]["tipScanned"] = "Бесплатные записи, просмотренные во время текущего сканирования: +24 за каждую загруженную страницу результатов, включая записи, уже имеющиеся в локальной истории и пропускаемые без дополнительных запросов. Сбрасывается при новом сканировании, смене области или сбросе прогресса."
+LOC["ru"]["tipFailed"] = "Записи, добавление которых не удалось и которые ждут повтора. «Повторить ошибки» добавит их снова; каждый успех уменьшает этот счётчик. Временные сетевые сбои и ограничения скорости тоже повторяются автоматически."
+LOC["ru"]["tipProgress"] = "Полоса прогресса = новые сохранения этого сканирования ÷ оценка размера каталога выбранной области ({0} Megascans / {1} всё бесплатное)."
+LOC["ru"]["tipScope"] = "Megascans: только продавец Quixel Megascans. Всё бесплатное: все бесплатные записи Fab, включая ограниченные по времени предложения."
+LOC["ru"]["tipRate"] = "Целевая скорость добавления (записей/мин, 20–100). При ограничении скорости расширение делает паузу и автоматически её снижает; следующий запуск начинается с этой настройки. Показанная измеренная скорость берётся из последних успешных добавлений."
+LOC["ru"]["tipStatus"] = "Текущее состояние запуска. Число справа — расчётное оставшееся время по измеренной скорости и остатку каталога."
+
+LOC["it"]["tipSaved"] = "Risorse appena aggiunte alla tua libreria Fab durante la scansione corrente; ogni aggiunta è confermata dal server. Gli elementi già posseduti, non gratuiti e falliti non sono contati."
+LOC["it"]["tipScanned"] = "Voci gratuite esaminate durante la scansione corrente: +24 per ogni pagina di risultati caricata, incluse quelle già nella cronologia locale e saltate senza richieste extra. Si azzera all’avvio di una nuova scansione, al cambio di ambito o al reset dei progressi."
+LOC["it"]["tipFailed"] = "Voci il cui inserimento è fallito e sono in attesa di un nuovo tentativo. «Riprova falliti» le reinserisce tutte; ogni successo riduce questo numero. Anche i fallimenti transitori di rete e di limite di velocità vengono ritentati automaticamente."
+LOC["it"]["tipProgress"] = "Barra di avanzamento = nuovi salvataggi di questa scansione ÷ dimensione stimata del catalogo dell’ambito scelto ({0} Megascans / {1} tutti gratuiti)."
+LOC["it"]["tipScope"] = "Megascans: solo il venditore Quixel Megascans. Tutti gratuiti: tutte le voci gratuite di Fab, incluse le offerte a tempo limitato."
+LOC["it"]["tipRate"] = "Velocità target di aggiunta (voci/min, 20–100). In caso di limite di velocità l’estensione mette in pausa e la riduce automaticamente; la prossima esecuzione riparte da questa impostazione. La velocità misurata mostrata deriva dalle aggiunte recenti."
+LOC["it"]["tipStatus"] = "Stato corrente. Il numero a destra è il tempo restante stimato in base alla velocità misurata e al catalogo residuo."
+
+LOC["pl"]["tipSaved"] = "Zasoby nowo dodane do biblioteki Fab podczas bieżącego skanowania; każde dodanie jest potwierdzane przez serwer. Już posiadane, niebezpłatne i nieudane wpisy nie są liczone."
+LOC["pl"]["tipScanned"] = "Bezpłatne wpisy sprawdzone podczas bieżącego skanowania: +24 za każdą wczytaną stronę wyników, łącznie z tymi, które są już w lokalnej historii i pomijane bez dodatkowych żądań. Zeruje się przy nowym skanowaniu, zmianie zakresu lub resecie postępu."
+LOC["pl"]["tipFailed"] = "Wpisy, których dodanie nie powiodło się i czekają na ponowną próbę. «Ponów nieudane» doda je wszystkie ponownie; każdy sukces zmniejsza tę liczbę. Przechodzące błędy sieci i limity prędkości są też ponawiane automatycznie."
+LOC["pl"]["tipProgress"] = "Pasek postępu = nowe zapisy tego skanowania ÷ szacowana wielkość katalogu wybranego zakresu ({0} Megascans / {1} wszystko za darmo)."
+LOC["pl"]["tipScope"] = "Megascans: tylko sprzedawca Quixel Megascans. Wszystko za darmo: wszystkie bezpłatne wpisy na Fab, w tym oferty czasowe."
+LOC["pl"]["tipRate"] = "Docelowa szybkość dodawania (wpisów/min, 20–100). Przy ograniczeniu szybkości rozszerzenie pauzuje i automatycznie ją obniża; kolejne uruchomienie zaczyna od tego ustawienia. Wyświetlana zmierzona szybkość pochodzi z ostatnich udanych dodań."
+LOC["pl"]["tipStatus"] = "Bieżący stan uruchomienia. Liczba po prawej to szacowany pozostały czas na podstawie zmierzonej szybkości i pozostałego katalogu."
+
+LOC["tr"]["tipSaved"] = "Bu taramada Fab kitaplığınıza yeni eklenen kaynaklar; her ekleme sunucu tarafından onaylanır. Zaten sahip olunanlar, ücretsiz olmayanlar ve başarısız olanlar sayılmaz."
+LOC["tr"]["tipScanned"] = "Bu taramada incelenen ücretsiz ilanlar: yüklenen her sonuç sayfası için +24; yerel geçmişte olup ek istem yapılmadan atlananları da içerir. Yeni tarama başlatıldığında, kapsam değiştiğinde veya ilerleme sıfırlandığında sıfırlanır."
+LOC["tr"]["tipFailed"] = "Eklenmesi başarısız olup yeniden deneme bekleyen ilanlar. «Başarısızları yeniden dene» tümünü yeniden dener; her başarı bu sayıyı azaltır. Geçici ağ ve hız sınırı hataları da otomatik olarak yeniden denenir."
+LOC["tr"]["tipProgress"] = "İlerleme çubuğu = bu taramadaki yeni kaydedilenler ÷ seçilen kapsamın tahmini katalog büyüklüğü ({0} Megascans / {1} tümü ücretsiz)."
+LOC["tr"]["tipScope"] = "Megascans: yalnızca Quixel Megascans satıcısı. Tüm ücretsiz: Fab'daki tüm ücretsiz ilanlar, süreyle sınırlı ücretsizler dahil."
+LOC["tr"]["tipRate"] = "Hedef ekleme hızı (öğe/dakika, 20–100). Hız sınırı geldiğinde uzantı otomatik olarak bekler ve hızı düşürür; sonraki çalıştırma bu ayara döner. Çalışırken gösterilen ölçülen hız, son başarılı eklemelerden gelir."
+LOC["tr"]["tipStatus"] = "Geçerli çalıştırma durumu. Sağdaki sayı, ölçülen hıza ve kalan kataloga göre tahmin edilen kalan süredir."
+
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 root = os.path.join(BASE, "_locales")

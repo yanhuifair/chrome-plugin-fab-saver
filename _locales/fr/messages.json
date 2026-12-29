@@ -8,14 +8,14 @@
   "panelTitle": {
     "message": "Fab Saver"
   },
-  "added": {
-    "message": "Ajoutés"
-  },
   "owned": {
     "message": "Enregistrés"
   },
   "failed": {
     "message": "Échecs"
+  },
+  "scanned": {
+    "message": "Analysés"
   },
   "start": {
     "message": "Démarrer"
@@ -30,7 +30,7 @@
     "message": "Réinitialiser"
   },
   "resetConfirm": {
-    "message": "Effacer la progression du scan et recommencer ?"
+    "message": "Effacer la progression du scan et l'historique d'import, puis recommencer ?"
   },
   "scopeLabel": {
     "message": "Portée"
@@ -116,11 +116,35 @@
   "stAutoResume": {
     "message": "Progression inachevée détectée — reprise dans 2 s…"
   },
+  "stCheckingNew": {
+    "message": "Recherche de nouvelles ressources…"
+  },
+  "stNewSaved": {
+    "message": "{0} nouvelles ressources enregistrées"
+  },
+  "stUpToDate": {
+    "message": "Aucune nouvelle ressource — à jour"
+  },
   "stReset": {
     "message": "Progression effacée"
   },
   "stStopping": {
     "message": "Arrêt…"
+  },
+  "dailyCheck": {
+    "message": "Vérification quotidienne des offres limitées"
+  },
+  "dailyCheckHint": {
+    "message": "Vérifie chaque jour les nouvelles ressources gratuites et réexamine celles ignorées. Ouvre un onglet Fab en arrière-plan si nécessaire ; Chrome doit rester ouvert."
+  },
+  "stDailyChecking": {
+    "message": "Vérification quotidienne…"
+  },
+  "stDailyDone": {
+    "message": "Vérification terminée — {0} nouvelles ressources enregistrées"
+  },
+  "stDailyNoNew": {
+    "message": "Vérification terminée — rien de nouveau"
   },
   "skippedPaid": {
     "message": "non gratuits ignorés : {0}"
@@ -163,5 +187,29 @@
   },
   "stRetryFailedDone": {
     "message": "Terminé — {0} enregistrés, {1} encore en échec."
+  },
+  "stKeepAliveBlocked": {
+    "message": "Le navigateur a bloqué l'audio de maintien silencieux. Cliquez ou appuyez sur une touche une fois dans cet onglet pour que Chrome ne ralentisse pas l'importation en arrière-plan."
+  },
+  "tipSaved": {
+    "message": "Ressources nouvellement ajoutées à votre bibliothèque Fab pendant l’analyse en cours ; chaque ajout est confirmé par le serveur. Les éléments déjà possédés, non gratuits ou en échec ne sont pas comptés."
+  },
+  "tipScanned": {
+    "message": "Annonces gratuites examinées pendant l’analyse en cours : +24 par page de résultats chargée, y compris celles déjà dans l’historique local et ignorées sans requête supplémentaire. Remis à zéro au démarrage d’une nouvelle analyse, au changement de périmètre ou de réinitialisation."
+  },
+  "tipFailed": {
+    "message": "Annonces dont l’ajout a échoué et attendent une nouvelle tentative. « Relancer les échecs » les replace toutes ; chaque succès réduit ce nombre. Les échecs réseau et de limitation de débit sont aussi relancés automatiquement."
+  },
+  "tipProgress": {
+    "message": "Barre de progression = nouveaux ajouts de cette analyse ÷ taille estimée du catalogue du périmètre choisi ({0} Megascans / {1} tous gratuits)."
+  },
+  "tipScope": {
+    "message": "Megascans : uniquement le vendeur Quixel Megascans. Tous gratuits : toutes les annonces gratuites de Fab, y compris les offres à durée limitée."
+  },
+  "tipRate": {
+    "message": "Vitesse d’ajout cible (éléments/min, 20–100). En cas de limitation, l’extension met en pause et réduit la vitesse automatiquement ; la prochaine reprise repart de ce réglage. La vitesse mesurée affichée vient des ajouts récents."
+  },
+  "tipStatus": {
+    "message": "État de l’exécution en cours. La valeur à droite est le temps restant estimé, d’après la vitesse mesurée et le catalogue restant."
   }
 }

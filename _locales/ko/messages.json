@@ -8,14 +8,14 @@
   "panelTitle": {
     "message": "Fab Saver"
   },
-  "added": {
-    "message": "추가됨"
-  },
   "owned": {
     "message": "저장됨"
   },
   "failed": {
     "message": "실패"
+  },
+  "scanned": {
+    "message": "스캔됨"
   },
   "start": {
     "message": "시작"
@@ -30,7 +30,7 @@
     "message": "진행 초기화"
   },
   "resetConfirm": {
-    "message": "스캔 진행을 지우고 처음부터 시작할까요?"
+    "message": "스캔 진행과 가져오기 기록을 지우고 처음부터 시작할까요?"
   },
   "scopeLabel": {
     "message": "범위"
@@ -116,11 +116,35 @@
   "stAutoResume": {
     "message": "미완료 진행을 감지했습니다. 2초 후 자동 재개…"
   },
+  "stCheckingNew": {
+    "message": "새 항목 확인 중…"
+  },
+  "stNewSaved": {
+    "message": "이번 실행에서 {0}개 새로 저장됨"
+  },
+  "stUpToDate": {
+    "message": "새 항목 없음 — 최신 상태"
+  },
   "stReset": {
     "message": "진행 기록을 지웠습니다"
   },
   "stStopping": {
     "message": "중지 중…"
+  },
+  "dailyCheck": {
+    "message": "매일 한정 무료 확인"
+  },
+  "dailyCheckHint": {
+    "message": "매일 새 무료 항목과 이전에 건너뛴 항목을 다시 확인합니다. 필요하면 Fab 탭을 백그라운드로 엽니다. Chrome이 실행 중이어야 합니다."
+  },
+  "stDailyChecking": {
+    "message": "매일 확인 중…"
+  },
+  "stDailyDone": {
+    "message": "매일 확인 완료 — {0}개 새로 저장"
+  },
+  "stDailyNoNew": {
+    "message": "매일 확인 완료 — 새 항목 없음"
   },
   "skippedPaid": {
     "message": "무료 아님 {0}개 건너뜀"
@@ -163,5 +187,29 @@
   },
   "stRetryFailedDone": {
     "message": "재시도 완료 — {0}개 저장, {1}개 실패."
+  },
+  "stKeepAliveBlocked": {
+    "message": "브라우저가 무음 유지 오디오를 차단했습니다. 이 탭을 한 번 클릭하거나 키를 누르면 Chrome이 백그라운드 가져오기를 속도 제한하지 않습니다."
+  },
+  "tipSaved": {
+    "message": "현재 스캔에서 Fab 라이브러리에 새로 추가된 에셋 수(각 추가를 서버가 확인). 이미 소유한 항목, 무료가 아닌 항목, 실패한 항목은 포함하지 않습니다."
+  },
+  "tipScanned": {
+    "message": "현재 스캔에서 확인한 무료 목록 수: 검색 결과 한 페이지를 가져올 때마다 +24. 로컬 기록 때문에 추가 요청 없이 건너뛴 항목도 포함됩니다. 새 스캔 시작, 범위 변경, 초기화 시 0으로 돌아갑니다."
+  },
+  "tipFailed": {
+    "message": "추가에 실패해 재시도를 기다리는 항목 수. ‘실패 재시도’로 모두 다시 추가하며 성공할 때마다 이 숫자가 줄어듭니다. 네트워크/속도 제한으로 인한 일시적 실패도 자동으로 재시도됩니다."
+  },
+  "tipProgress": {
+    "message": "진행 표시줄 = 이번 스캔의 새로 저장한 수 ÷ 선택한 범위의 카탈로그 예상 총수(Megascans {0} / 전체 무료 {1})."
+  },
+  "tipScope": {
+    "message": "Megascans: Quixel Megascans 판매자만. 전체 무료: Fab의 모든 무료 목록(한정 시간 무료 포함)."
+  },
+  "tipRate": {
+    "message": "목표 추가 속도(건/분, 20–100). 속도 제한 시 자동으로 대기하며 속도를 낮추고, 다음 실행 때 이 설정값으로 돌아갑니다. 실행 중 표시되는 속도는 최근 성공 기준으로 측정한 값입니다."
+  },
+  "tipStatus": {
+    "message": "현재 실행 상태; 오른쪽 숫자는 측정된 속도와 남은 카탈로그로 추정한 남은 시간입니다."
   }
 }

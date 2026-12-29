@@ -8,14 +8,14 @@
   "panelTitle": {
     "message": "Fab Saver"
   },
-  "added": {
-    "message": "Aggiunti"
-  },
   "owned": {
     "message": "Salvati"
   },
   "failed": {
     "message": "Errori"
+  },
+  "scanned": {
+    "message": "Analizzati"
   },
   "start": {
     "message": "Avvia"
@@ -30,7 +30,7 @@
     "message": "Azzera progresso"
   },
   "resetConfirm": {
-    "message": "Cancellare il progresso della scansione e ricominciare?"
+    "message": "Cancellare il progresso della scansione e la cronologia di importazione e ricominciare?"
   },
   "scopeLabel": {
     "message": "Ambito"
@@ -116,11 +116,35 @@
   "stAutoResume": {
     "message": "Trovata un'esecuzione incompleta — ripresa tra 2 s…"
   },
+  "stCheckingNew": {
+    "message": "Controllo di nuovi elementi…"
+  },
+  "stNewSaved": {
+    "message": "{0} nuovi salvati in questa esecuzione"
+  },
+  "stUpToDate": {
+    "message": "Nessun nuovo elemento — aggiornato"
+  },
   "stReset": {
     "message": "Progresso cancellato"
   },
   "stStopping": {
     "message": "Arresto…"
+  },
+  "dailyCheck": {
+    "message": "Controllo giornaliero degli elementi a tempo limitato"
+  },
+  "dailyCheckHint": {
+    "message": "Controlla ogni giorno i nuovi elementi gratuiti e ricontrolla quelli saltati. Apre una scheda Fab in background se necessario; Chrome deve essere in esecuzione."
+  },
+  "stDailyChecking": {
+    "message": "Controllo giornaliero…"
+  },
+  "stDailyDone": {
+    "message": "Controllo giornaliero — {0} nuovi salvati"
+  },
+  "stDailyNoNew": {
+    "message": "Controllo giornaliero — nessuna novità"
   },
   "skippedPaid": {
     "message": "non gratuiti saltati: {0}"
@@ -163,5 +187,29 @@
   },
   "stRetryFailedDone": {
     "message": "Fatto — {0} salvati, {1} ancora falliti."
+  },
+  "stKeepAliveBlocked": {
+    "message": "Il browser ha bloccato l'audio di mantenimento silenzioso. Fai clic o premi un tasto una volta in questa scheda perché Chrome non riduca la velocità dell'importazione in background."
+  },
+  "tipSaved": {
+    "message": "Risorse appena aggiunte alla tua libreria Fab durante la scansione corrente; ogni aggiunta è confermata dal server. Gli elementi già posseduti, non gratuiti e falliti non sono contati."
+  },
+  "tipScanned": {
+    "message": "Voci gratuite esaminate durante la scansione corrente: +24 per ogni pagina di risultati caricata, incluse quelle già nella cronologia locale e saltate senza richieste extra. Si azzera all’avvio di una nuova scansione, al cambio di ambito o al reset dei progressi."
+  },
+  "tipFailed": {
+    "message": "Voci il cui inserimento è fallito e sono in attesa di un nuovo tentativo. «Riprova falliti» le reinserisce tutte; ogni successo riduce questo numero. Anche i fallimenti transitori di rete e di limite di velocità vengono ritentati automaticamente."
+  },
+  "tipProgress": {
+    "message": "Barra di avanzamento = nuovi salvataggi di questa scansione ÷ dimensione stimata del catalogo dell’ambito scelto ({0} Megascans / {1} tutti gratuiti)."
+  },
+  "tipScope": {
+    "message": "Megascans: solo il venditore Quixel Megascans. Tutti gratuiti: tutte le voci gratuite di Fab, incluse le offerte a tempo limitato."
+  },
+  "tipRate": {
+    "message": "Velocità target di aggiunta (voci/min, 20–100). In caso di limite di velocità l’estensione mette in pausa e la riduce automaticamente; la prossima esecuzione riparte da questa impostazione. La velocità misurata mostrata deriva dalle aggiunte recenti."
+  },
+  "tipStatus": {
+    "message": "Stato corrente. Il numero a destra è il tempo restante stimato in base alla velocità misurata e al catalogo residuo."
   }
 }

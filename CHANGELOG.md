@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.1.18 (2026-12-29)
+
+- Scope and rate settings now persist in a dedicated `fabMegSettings:v1` storage key, so changes in the toolbar popup or in-page panel survive reloads and browser restarts instead of being overwritten by progress-state saves.
+- Split the per-scan counters: **Saved** shows only new successful adds during the current scan (already-owned items are excluded), **Scanned** shows the current scan's total items, and **Failed** remains the pending-failure count.
+- Removed the orphaned library-total machinery: since 1.1.13 "Saved" shows the current scan's new adds, but the extension still paginated `/i/library/search` (up to ~2,000 requests per refresh) on every fab.com page load and scraped `/library` for a number nothing displayed. The counter, the DOM scrape and the related state fields are gone; stale fields from older versions are dropped on load.
+- Hardened CSRF handling: a `403` on a request that uses the token now drops the cached token, re-fetches it and retries once before falling back to rate-limit backoff; the `/i/csrf` fallback only caches successful, non-HTML responses; a malformed `fab_csrftoken` cookie value no longer throws.
+- `run()` now fetches the CSRF token and waits for the history load inside its try/finally, so an unexpected error can no longer leave the importer stuck in "Running" with Start unresponsive.
+- Transient detail/recheck failures (network, 429, 5xx) are retried and no longer recorded as "not free" skips, which used to postpone rechecks by 24 hours; detail failures without a hint offer now count as failures and stay unknown for the next scan.
+- Keep-alive audio now retries playback on the first pointer/key interaction with the page (covers starting from the toolbar popup, where the Fab tab has no user activation yet) and shows a localized note when the browser blocks it.
+- The daily check no longer consumes its 24-hour slot when the content script reports busy; it retries at the next alarm.
+- Added hover tooltips explaining what every displayed figure counts and where it comes from: the Saved/Scanned/Failed cards, the progress bar, the scope and rate controls, and the status/ETA line, in all 13 locales.
+- Reset also clears rate-limit backoff state; idle tabs merge the processed-asset record written by other tabs; storage write failures are logged instead of being swallowed; the popup hint clears after a successful command; status messages format numbers with the active locale; the unused `added` string was removed; `window.__fabMeg` no longer exposes start/stop/reset/retry controls to page scripts (read-only state remains).
+
+## 1.1.17 (2026-12-15)
+
+- Added a daily limited-time free check (on by default, toggle in the toolbar popup). A `chrome.alarms` event in a new MV3 service worker fires every 24 hours, reuses an open Fab tab or opens one in the background, and asks the content script to run the check. Chrome must be running; the check starts only after the initial full scan has completed.
+- Each daily check runs the incremental head scan and additionally rechecks up to 200 previously skipped non-free listings (oldest skipped first, 24h TTL), so listings that later become free are claimed. Recheck results are recorded in the same local history and respect the rate limit and Pause/Reset.
+- Added 13-locale strings for the daily-check toggle and status, and documented the background worker in both READMEs.
+
+## 1.1.16 (2026-12-15)
+
+- The extension version (e.g. `v1.1.16`) is now shown after the title in both the in-page panel header and the toolbar popup header, read live from the manifest.
+
+## 1.1.15 (2026-12-15)
+
+- Added a local record of processed assets (`fabMegHistory:v1`): saved, already-owned and non-free-skipped items are skipped on later runs without re-querying ownership, detail or add endpoints; non-free skips are rechecked after 24 hours.
+- Made rescans incremental: after a completed run, Start checks from the top for new listings and stops at the first page where every item is already known, instead of walking the whole catalogue again. The oldest-first backfill pass runs only until it has been completed once.
+- Pausing or hitting the per-run cap mid-page no longer advances the cursor past unprocessed items; the next run resumes on the same page and skips the items already recorded.
+- Reset now also clears the processed-asset record, and its confirmation text was updated in all 13 locales.
+- Completion status now reports newly saved items or that no new listings were found on incremental checks.
+
 ## 1.1.14 (2026-12-13)
 
 - Renamed the English start/resume buttons to "Start save" / "Resume save" (other locale translations unchanged).

@@ -8,14 +8,14 @@
   "panelTitle": {
     "message": "Fab Saver"
   },
-  "added": {
-    "message": "Hinzugefügt"
-  },
   "owned": {
     "message": "Gespeichert"
   },
   "failed": {
     "message": "Fehler"
+  },
+  "scanned": {
+    "message": "Gescannt"
   },
   "start": {
     "message": "Starten"
@@ -30,7 +30,7 @@
     "message": "Fortschritt löschen"
   },
   "resetConfirm": {
-    "message": "Scanfortschritt löschen und neu beginnen?"
+    "message": "Scanfortschritt und Importverlauf löschen und neu beginnen?"
   },
   "scopeLabel": {
     "message": "Umfang"
@@ -116,11 +116,35 @@
   "stAutoResume": {
     "message": "Unvollständiger Lauf gefunden — Fortsetzung in 2 s…"
   },
+  "stCheckingNew": {
+    "message": "Suche nach neuen Einträgen…"
+  },
+  "stNewSaved": {
+    "message": "{0} neue in diesem Lauf gespeichert"
+  },
+  "stUpToDate": {
+    "message": "Keine neuen Einträge — aktuell"
+  },
   "stReset": {
     "message": "Fortschritt gelöscht"
   },
   "stStopping": {
     "message": "Wird gestoppt…"
+  },
+  "dailyCheck": {
+    "message": "Täglicher Check für zeitlich begrenzt kostenlose Assets"
+  },
+  "dailyCheckHint": {
+    "message": "Prüft täglich neue kostenlose Listings und überprüft zuvor übersprungene erneut. Öffnet bei Bedarf einen Fab-Tab im Hintergrund; Chrome muss laufen."
+  },
+  "stDailyChecking": {
+    "message": "Täglicher Check…"
+  },
+  "stDailyDone": {
+    "message": "Täglicher Check abgeschlossen — {0} neu gespeichert"
+  },
+  "stDailyNoNew": {
+    "message": "Täglicher Check abgeschlossen — nichts Neues"
   },
   "skippedPaid": {
     "message": "nicht kostenlos übersprungen: {0}"
@@ -163,5 +187,29 @@
   },
   "stRetryFailedDone": {
     "message": "Fertig — {0} gespeichert, {1} weiterhin fehlgeschlagen."
+  },
+  "stKeepAliveBlocked": {
+    "message": "Der Browser hat den stillen Halte-Audio blockiert. Klicke oder drücke einmal eine Taste in diesem Tab, damit Chrome den Import im Hintergrund nicht drosselt."
+  },
+  "tipSaved": {
+    "message": "In diesem Durchlauf neu zur Fab-Bibliothek hinzugefügte Assets; jede Hinzufügung ist vom Server bestätigt. Bereits vorhandene, nicht kostenlose und fehlgeschlagene Einträge zählen nicht mit."
+  },
+  "tipScanned": {
+    "message": "In diesem Durchlauf geprüfte kostenlose Listings: +24 pro geladener Suchseite, auch Einträge, die über den lokalen Verlauf ohne zusätzliche Anfragen übersprungen werden. Wird bei neuem Durchlauf, Range-Wechsel oder Reset auf null gesetzt."
+  },
+  "tipFailed": {
+    "message": "Listings, deren Hinzufügen fehlschlug und auf einen erneuten Versuch warten. „Fehler wiederholen“ fügt alle erneut hinzu; jeder Erfolg senkt diese Zahl. Vorübergehende Netzwerk- und Ratenlimit-Fehler werden automatisch wiederholt."
+  },
+  "tipProgress": {
+    "message": "Fortschrittsbalken = neu gespeicherte Einträge dieses Durchlaufs ÷ geschätzte Kataloggröße der gewählten Range ({0} Megascans / {1} alles kostenlos)."
+  },
+  "tipScope": {
+    "message": "Megascans: nur den Quixel-Megascans-Seller. Alles kostenlos: alle kostenlosen Listings auf Fab, auch zeitlich begrenzte."
+  },
+  "tipRate": {
+    "message": "Zielrate pro Minute (20–100). Bei Ratenlimit wartet die Extension automatisch und drosselt; der nächste Durchlauf startet wieder mit dieser Einstellung. Die angezeigte gemessene Geschwindigkeit stammt aus den letzten erfolgreichen Hinzufügungen."
+  },
+  "tipStatus": {
+    "message": "Aktueller Status. Die rechte Zahl ist die restliche Zeit, geschätzt aus gemessener Geschwindigkeit und übrigem Katalog."
   }
 }

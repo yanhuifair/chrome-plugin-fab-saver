@@ -8,14 +8,14 @@
   "panelTitle": {
     "message": "Fab Saver"
   },
-  "added": {
-    "message": "Dodane"
-  },
   "owned": {
     "message": "Zapisane"
   },
   "failed": {
     "message": "Błędy"
+  },
+  "scanned": {
+    "message": "Przeskanowano"
   },
   "start": {
     "message": "Start"
@@ -30,7 +30,7 @@
     "message": "Wyczyść postęp"
   },
   "resetConfirm": {
-    "message": "Wyczyścić postęp skanowania i zacząć od nowa?"
+    "message": "Wyczyścić postęp skanowania i historię importu i zacząć od nowa?"
   },
   "scopeLabel": {
     "message": "Zakres"
@@ -116,11 +116,35 @@
   "stAutoResume": {
     "message": "Znaleziono niedokończone uruchomienie — wznowienie za 2 s…"
   },
+  "stCheckingNew": {
+    "message": "Sprawdzanie nowych pozycji…"
+  },
+  "stNewSaved": {
+    "message": "Zapisano nowych w tym uruchomieniu: {0}"
+  },
+  "stUpToDate": {
+    "message": "Brak nowych pozycji — wszystko aktualne"
+  },
   "stReset": {
     "message": "Wyczyszczono postęp"
   },
   "stStopping": {
     "message": "Zatrzymywanie…"
+  },
+  "dailyCheck": {
+    "message": "Codzienne sprawdzanie ofert czasowych"
+  },
+  "dailyCheckHint": {
+    "message": "Codziennie sprawdza nowe darmowe pozycje i ponownie sprawdza pominięte. W razie potrzeby otwiera kartę Fab w tle; Chrome musi działać."
+  },
+  "stDailyChecking": {
+    "message": "Codzienne sprawdzanie…"
+  },
+  "stDailyDone": {
+    "message": "Codzienne sprawdzanie zakończone — zapisano {0} nowych"
+  },
+  "stDailyNoNew": {
+    "message": "Codzienne sprawdzanie zakończone — brak nowych"
   },
   "skippedPaid": {
     "message": "pominięto płatne: {0}"
@@ -163,5 +187,29 @@
   },
   "stRetryFailedDone": {
     "message": "Gotowe — {0} zapisane, {1} nadal nieudane."
+  },
+  "stKeepAliveBlocked": {
+    "message": "Przeglądarka zablokowała cichy dźwięk podtrzymujący aktywność. Kliknij lub naciśnij klawisz raz na tej karcie, aby Chrome nie ograniczał prędkości importu w tle."
+  },
+  "tipSaved": {
+    "message": "Zasoby nowo dodane do biblioteki Fab podczas bieżącego skanowania; każde dodanie jest potwierdzane przez serwer. Już posiadane, niebezpłatne i nieudane wpisy nie są liczone."
+  },
+  "tipScanned": {
+    "message": "Bezpłatne wpisy sprawdzone podczas bieżącego skanowania: +24 za każdą wczytaną stronę wyników, łącznie z tymi, które są już w lokalnej historii i pomijane bez dodatkowych żądań. Zeruje się przy nowym skanowaniu, zmianie zakresu lub resecie postępu."
+  },
+  "tipFailed": {
+    "message": "Wpisy, których dodanie nie powiodło się i czekają na ponowną próbę. «Ponów nieudane» doda je wszystkie ponownie; każdy sukces zmniejsza tę liczbę. Przechodzące błędy sieci i limity prędkości są też ponawiane automatycznie."
+  },
+  "tipProgress": {
+    "message": "Pasek postępu = nowe zapisy tego skanowania ÷ szacowana wielkość katalogu wybranego zakresu ({0} Megascans / {1} wszystko za darmo)."
+  },
+  "tipScope": {
+    "message": "Megascans: tylko sprzedawca Quixel Megascans. Wszystko za darmo: wszystkie bezpłatne wpisy na Fab, w tym oferty czasowe."
+  },
+  "tipRate": {
+    "message": "Docelowa szybkość dodawania (wpisów/min, 20–100). Przy ograniczeniu szybkości rozszerzenie pauzuje i automatycznie ją obniża; kolejne uruchomienie zaczyna od tego ustawienia. Wyświetlana zmierzona szybkość pochodzi z ostatnich udanych dodań."
+  },
+  "tipStatus": {
+    "message": "Bieżący stan uruchomienia. Liczba po prawej to szacowany pozostały czas na podstawie zmierzonej szybkości i pozostałego katalogu."
   }
 }

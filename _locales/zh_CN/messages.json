@@ -8,14 +8,14 @@
   "panelTitle": {
     "message": "Fab Saver"
   },
-  "added": {
-    "message": "已入库"
-  },
   "owned": {
     "message": "已保存"
   },
   "failed": {
     "message": "失败"
+  },
+  "scanned": {
+    "message": "已扫描"
   },
   "start": {
     "message": "开始入库"
@@ -30,7 +30,7 @@
     "message": "重置进度"
   },
   "resetConfirm": {
-    "message": "清空扫描进度并从头开始？"
+    "message": "清空扫描进度与入库记录并从头开始？"
   },
   "scopeLabel": {
     "message": "范围"
@@ -116,11 +116,35 @@
   "stAutoResume": {
     "message": "检测到未完成的进度，2 秒后自动继续…"
   },
+  "stCheckingNew": {
+    "message": "正在检查新资源…"
+  },
+  "stNewSaved": {
+    "message": "本次新入库 {0} 个"
+  },
+  "stUpToDate": {
+    "message": "没有新资源，已是最新"
+  },
   "stReset": {
     "message": "进度已重置"
   },
   "stStopping": {
     "message": "停止中…"
+  },
+  "dailyCheck": {
+    "message": "每日自动检查限时免费"
+  },
+  "dailyCheckHint": {
+    "message": "每天自动检查新上架的免费资源，并复查之前跳过的资源。必要时会后台打开 Fab 标签页；需保持 Chrome 运行。"
+  },
+  "stDailyChecking": {
+    "message": "每日检查中…"
+  },
+  "stDailyDone": {
+    "message": "每日检查完成：新入库 {0} 个"
+  },
+  "stDailyNoNew": {
+    "message": "每日检查完成：没有新资源"
   },
   "skippedPaid": {
     "message": "已跳过非免费 {0} 个"
@@ -163,5 +187,29 @@
   },
   "stRetryFailedDone": {
     "message": "重试完成：{0} 个已保存，{1} 个仍失败"
+  },
+  "stKeepAliveBlocked": {
+    "message": "浏览器阻止了静音保活音频。在本标签页上点击一下或按一次键，Chrome 才不会对后台入库降速。"
+  },
+  "tipSaved": {
+    "message": "本次扫描新成功入库的资源数；每条均由服务器确认入库。已拥有、非免费和失败的条目不计入。"
+  },
+  "tipScanned": {
+    "message": "本次扫描检查过的免费资源条目数：每抓取一页搜索结果 +24，包含命中本地历史、无需额外请求即跳过的条目。新一轮扫描开始、切换范围或重置进度时清零。"
+  },
+  "tipFailed": {
+    "message": "入库失败、等待重试的条目数。“重试失败”会全部重新入库，每成功一条即减一；网络、限速等瞬时失败也会自动重试。"
+  },
+  "tipProgress": {
+    "message": "进度条 = 本次扫描新入库数 ÷ 所选范围的目录估算总量（{0} Megascans / {1} 全站免费）。"
+  },
+  "tipScope": {
+    "message": "Megascans：仅 Quixel Megascans 卖家。全站免费：Fab 上所有免费资源，含限时免费。"
+  },
+  "tipRate": {
+    "message": "目标入库速率（条/分钟，20–100）。被限速时会自动等待并降速，下次运行从设定值重新开始；运行中显示的速率按最近成功入库实测。"
+  },
+  "tipStatus": {
+    "message": "当前运行状态；右侧数字为按实测速率与剩余目录估算的剩余时间。"
   }
 }

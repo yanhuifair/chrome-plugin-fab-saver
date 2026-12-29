@@ -36,8 +36,10 @@
   .dot.err { background: var(--critical); }
   .dot.done { background: var(--success); }
   .ttl { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ver { flex: 0 0 auto; margin-left: -3px; font-size: 10px; font-weight: 500; line-height: 1;
+         color: var(--fg-3); font-variant-numeric: tabular-nums; letter-spacing: .1px; white-space: nowrap; }
   .bd { padding: 11px 12px 12px; }
-  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
   .st { background: var(--fill-faint); border-radius: var(--radius); padding: 6px 8px 5px; min-width: 0; }
   .st b { display: block; font-size: 15px; font-weight: 600; line-height: 1.2;
          font-variant-numeric: tabular-nums; color: var(--fg-1);
@@ -46,6 +48,8 @@
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .st.own b { color: #84e076; }
   .st.own.zero b { color: var(--fg-3); }
+  .st.scan b { color: var(--accent-2); }
+  .st.scan.zero b { color: var(--fg-3); }
   .st.err b { color: var(--critical); }
   .st.err.zero b { color: var(--fg-3); }
 
@@ -71,6 +75,7 @@
   }
   .cfg select:hover, .cfg input:hover { border-color: hsla(0, 0%, 100%, .65); }
   .cfg select:focus, .cfg input:focus { border-color: #fff; background: var(--fill-subdued); }
+  .cfg select:disabled { opacity: .55; cursor: not-allowed; }
   .cfg select {
     appearance: none; -webkit-appearance: none; padding-right: 24px; cursor: pointer;
     text-overflow: ellipsis;
@@ -107,15 +112,17 @@
   <div class="hd">
     <span class="dot" id="dot"></span>
     <span class="ttl" id="ttl"></span>
+    <span class="ver" id="ver"></span>
   </div>
 
   <div class="bd">
     <div class="stats">
       <div class="st own zero" id="card-owned"><b id="n-owned">0</b><span id="k-owned"></span></div>
+      <div class="st scan zero" id="card-scanned"><b id="n-scanned">0</b><span id="k-scanned"></span></div>
       <div class="st err zero" id="card-failed"><b id="n-failed">0</b><span id="k-failed"></span></div>
     </div>
-    <div class="bar"><div class="fill" id="fill"></div></div>
-    <div class="ln"><span class="s" id="status"></span><span class="r" id="eta"></span></div>
+    <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+    <div class="ln" id="ln"><span class="s" id="status"></span><span class="r" id="eta"></span></div>
     <div class="msg" id="msg"></div>
 
     <div class="cfg">
@@ -130,6 +137,7 @@
 
     <label class="showpanel"><input id="showpanel" type="checkbox" /><span id="k-showpanel"></span></label>
     <label class="showpanel"><input id="keepalive" type="checkbox" /><span id="k-keepalive"></span></label>
+    <label class="showpanel"><input id="dailycheck" type="checkbox" /><span id="k-dailycheck"></span></label>
 
     <div class="acts">
       <button id="start"></button>
