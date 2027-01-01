@@ -550,11 +550,14 @@
       free.push({ offerId: l.offerId, slug: l.slug, limited, name: l.name });
     }
     if (!free.length) return null;
-    // 永久免费优先，其次 professional 档
-    const perm = free.find((x) => !x.limited && /professional/i.test(x.slug || "")) ||
-                 free.find((x) => !x.limited) ||
-                 free.find((x) => /professional/i.test(x.slug || ""));
-    return perm || free[0];
+    const isPro = (x) => /professional/i.test(x.slug || "") || /professional/i.test(x.name || "");
+    // 挑选优先级：限时免费 professional 档 > 限时免费其他档 > 永久免费 professional 档 > 永久免费其他档
+    // （限时免费资源若有多个许可档，按用户要求选 Professional）
+    return free.find((x) => x.limited && isPro(x)) ||
+           free.find((x) => x.limited) ||
+           free.find((x) => !x.limited && isPro(x)) ||
+           free.find((x) => !x.limited) ||
+           free[0];
   }
 
   async function offerOf(uid, hint) {

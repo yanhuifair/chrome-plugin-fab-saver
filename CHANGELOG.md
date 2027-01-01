@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.19 (2027-01-01)
+
+- Limited-time-free listings with multiple license tiers now prefer the **Professional** license when claiming. The pick order is now: limited-time-free Professional > limited-time-free (other) > permanently-free Professional > permanently-free (other). License matching also checks the license `name` field, not just the slug.
+
 ## 1.1.18 (2026-12-29)
 
 - Scope and rate settings now persist in a dedicated `fabMegSettings:v1` storage key, so changes in the toolbar popup or in-page panel survive reloads and browser restarts instead of being overwritten by progress-state saves.
